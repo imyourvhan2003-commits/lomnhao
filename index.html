@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="th" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOMNHAO STORE — รับทำป้าย ตารางชีต & งานออกแบบครบวงจร</title>
+    <!-- Google Fonts: Prompt (Thai) & Quicksand (English) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        display: ['Quicksand', 'Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            blue: '#B6E6FF',
+                            blueLight: '#E8F7FF',
+                            blueDark: '#5AB9EA',
+                            pink: '#FFBCE3',
+                            pinkLight: '#FFF0F8',
+                            pinkDark: '#F48FB1',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 8px 30px -6px rgba(148, 163, 184, 0.14)',
+                        'pill': '0 12px 35px -5px rgba(100, 116, 139, 0.18)',
+                        'dark-soft': '0 8px 30px -6px rgba(0, 0, 0, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Dot Grid Background Pattern */
+        body {
+            background-color: #F9FAFC;
+            background-image: radial-gradient(#DCE4EE 1.45px, transparent 1.45px);
+            background-size: 22px 22px;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        html.dark body {
+            background-color: #0F141F;
+            background-image: radial-gradient(#1E2738 1.45px, transparent 1.45px);
+            background-size: 22px 22px;
+        }
+
+        /* Smooth Page Transitions */
+        .page-section {
+            display: none;
+            animation: fadeSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Floating Animation for Avatar */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .avatar-float {
+            animation: gentleFloat 4s ease-in-out infinite;
+        }
+
+        /* Hide Scrollbar cleanly while allowing scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800 dark:text-slate-100 antialiased selection:bg-pastel-blue selection:text-slate-900 pb-32 min-h-screen relative">
+
+    <!-- Top Floating Action Buttons (Theme Toggle & Admin Profile) -->
+    <header class="fixed top-0 left-0 right-0 z-40 pointer-events-none">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 flex items-center justify-between">
+            <!-- Left: Light/Dark Mode Toggle -->
+            <button id="themeToggleBtn" aria-label="สลับโหมดมืด/สว่าง"
+                class="pointer-events-auto w-11 h-11 rounded-full bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/80 shadow-soft flex items-center justify-center text-slate-600 dark:text-pastel-blue hover:scale-105 active:scale-95 transition-all">
+                <!-- Moon Icon (Shown in Light Mode) -->
+                <svg id="iconMoon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                </svg>
+                <!-- Sun Icon (Shown in Dark Mode) -->
+                <svg id="iconSun" class="w-5 h-5 hidden text-amber-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                </svg>
+            </button>
+
+            <!-- Right: Admin / Store Settings Button -->
+            <button id="adminModalBtn" aria-label="โหมดแอดมิน / ตั้งค่าร้าน"
+                class="pointer-events-auto relative w-11 h-11 rounded-full bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/80 shadow-soft flex items-center justify-center text-slate-600 dark:text-slate-200 hover:scale-105 active:scale-95 transition-all">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"></path>
+                </svg>
+                <span id="adminActiveDot" class="hidden absolute top-0 right-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-white dark:border-slate-800"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Centered Container -->
+    <main class="max-w-[520px] mx-auto px-4 pt-12 sm:pt-14">
+
+        <!-- ==========================================
+             PAGE 1: HOME (หน้าแรก)
+        =========================================== -->
+        <section id="page-home" class="page-section active space-y-4">
+            
+            <!-- Profile Avatar Header -->
+            <div class="flex flex-col items-center text-center pt-2 pb-1">
+                <div class="relative avatar-float mb-4">
+                    <!-- Outer Soft Ring -->
+                    <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1.5 bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 shadow-soft">
+                        <!-- Custom Cute Anime/Pastel Bunny Mascot SVG Avatar -->
+                        <div class="w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-[#E8F4FF] to-[#F7EEFF] dark:from-slate-700 dark:to-slate-800 flex items-center justify-center relative">
+                            <svg viewBox="0 0 200 200" class="w-full h-full">
+                                <!-- Soft Background Sparkles -->
+                                <circle cx="38" cy="48" r="3" fill="#B6E6FF" opacity="0.8"/>
+                                <circle cx="164" cy="56" r="4" fill="#FFBCE3" opacity="0.8"/>
+                                <circle cx="152" cy="145" r="2.5" fill="#B6E6FF" opacity="0.8"/>
+                                <!-- Bunny Ears -->
+                                <path d="M68 78 C55 30, 82 22, 88 68" fill="#FFFFFF" stroke="#64748B" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M72 72 C64 40, 80 36, 84 66" fill="#FFD6EC"/>
+                                <path d="M132 78 C145 30, 118 22, 112 68" fill="#FFFFFF" stroke="#64748B" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M128 72 C136 40, 120 36, 116 66" fill="#FFD6EC"/>
+                                <!-- Hair Back -->
+                                <path d="M46 115 C42 155, 62 178, 100 178 C138 178, 158 155, 154 115 C152 75, 130 58, 100 58 C70 58, 48 75, 46 115 Z" fill="#3B4254"/>
+                                <!-- Shoulders / Sweater -->
+                                <path d="M55 182 C60 156, 80 148, 100 148 C120 148, 140 156, 145 182 Z" fill="#E0F2FE" stroke="#64748B" stroke-width="3"/>
+                                <path d="M88 150 L100 164 L112 150" fill="none" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+                                <!-- Face -->
+                                <path d="M64 102 C64 134, 80 146, 100 146 C120 146, 136 134, 136 102 C136 78, 120 68, 100 68 C80 68, 64 78, 64 102 Z" fill="#FFF7F5" stroke="#64748B" stroke-width="3"/>
+                                <!-- Bangs / Front Hair -->
+                                <path d="M62 104 C64 74, 82 64, 100 64 C118 64, 136 74, 138 104 C132 90, 122 86, 116 98 C110 84, 102 84, 98 98 C92 84, 82 86, 76 98 C70 88, 65 94, 62 104 Z" fill="#475569"/>
+                                <!-- Sleep Mask on Forehead -->
+                                <rect x="66" y="64" width="68" height="22" rx="11" fill="#CBEAFF" stroke="#64748B" stroke-width="2.8"/>
+                                <path d="M82 75 Q87 70 92 75" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+                                <path d="M108 75 Q113 70 118 75" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+                                <!-- Eyes & Blush -->
+                                <ellipse cx="83" cy="112" rx="5.5" ry="6.5" fill="#334155"/>
+                                <circle cx="81.5" cy="110" r="2" fill="#FFFFFF"/>
+                                <ellipse cx="117" cy="112" rx="5.5" ry="6.5" fill="#334155"/>
+                                <circle cx="115.5" cy="110" r="2" fill="#FFFFFF"/>
+                                <!-- Cute Glasses -->
+                                <circle cx="83" cy="113" r="11" fill="none" stroke="#94A3B8" stroke-width="1.8"/>
+                                <circle cx="117" cy="113" r="11" fill="none" stroke="#94A3B8" stroke-width="1.8"/>
+                                <line x1="94" y1="113" x2="106" y2="113" stroke="#94A3B8" stroke-width="1.8"/>
+                                <!-- Blush & Smile -->
+                                <ellipse cx="74" cy="122" rx="5" ry="2.8" fill="#FFBCE3" opacity="0.8"/>
+                                <ellipse cx="126" cy="122" rx="5" ry="2.8" fill="#FFBCE3" opacity="0.8"/>
+                                <path d="M96 125 Q100 129 104 125" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- Bottom-Right Heart Badge -->
+                    <div class="w-8 h-8 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-center absolute bottom-0 right-1">
+                        <svg class="w-4 h-4 text-[#93C5FD] fill-current" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Shop Name & Subtitle -->
+                <h1 id="displayShopName" class="font-display font-bold text-2xl sm:text-[26px] tracking-wider text-slate-800 dark:text-white">
+                    LOMNHAO STORE
+                </h1>
+                <p id="displayShopBio" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 font-normal">
+                    รับทำป้าย / ตารางชีต / เว็บสำเร็จรูป & งานออกแบบครบวงจร
+                </p>
+
+                <!-- Social Icons Row (Facebook, LINE, Discord) -->
+                <div class="flex items-center justify-center gap-3 mt-4">
+                    <button onclick="copySocial('Facebook: LOMNHAO STORE')" title="Facebook"
+                        class="w-10 h-10 rounded-full bg-slate-800 dark:bg-slate-700 text-white flex items-center justify-center hover:bg-pastel-blueDark dark:hover:bg-pastel-blue dark:hover:text-slate-900 hover:-translate-y-0.5 transition-all shadow-sm">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                            <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+                        </svg>
+                    </button>
+                    <button onclick="copySocial('LINE ID: @lomnhao.store')" title="LINE Official"
+                        class="w-10 h-10 rounded-full bg-slate-800 dark:bg-slate-700 text-white flex items-center justify-center hover:bg-emerald-500 hover:-translate-y-0.5 transition-all shadow-sm">
+                        <span class="font-display font-bold text-[10px] tracking-tighter bg-white text-slate-800 px-1.5 py-0.5 rounded-full">LINE</span>
+                    </button>
+                    <button onclick="copySocial('Discord: lomnhao#0001')" title="Discord"
+                        class="w-10 h-10 rounded-full bg-slate-800 dark:bg-slate-700 text-white flex items-center justify-center hover:bg-indigo-500 hover:-translate-y-0.5 transition-all shadow-sm">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Open / Close Hours Pill Row (Exact Match to Screenshot) -->
+            <div class="grid grid-cols-2 gap-3 pt-1">
+                <!-- Open Pill -->
+                <div class="bg-white/95 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-full p-2.5 flex items-center gap-3 shadow-soft">
+                    <div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-700/80 flex items-center justify-center text-slate-600 dark:text-amber-300 shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path stroke-linecap="round" d="M12 3v2m0 14v2M5.64 5.64l1.41 1.41m9.9 9.9l1.41 1.41M3 12h2m14 0h2M5.64 18.36l1.41-1.41m9.9-9.9l1.41-1.41"></path>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="text-[11px] text-slate-400 dark:text-slate-400 block">เปิด</span>
+                        <span id="displayOpenTime" class="text-sm font-medium text-slate-700 dark:text-slate-100">10:00 น.</span>
+                    </div>
+                </div>
+
+                <!-- Close Pill -->
+                <div class="bg-white/95 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-full p-2.5 flex items-center gap-3 shadow-soft">
+                    <div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-700/80 flex items-center justify-center text-slate-600 dark:text-pastel-blue shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="text-[11px] text-slate-400 dark:text-slate-400 block">ปิด</span>
+                        <span id="displayCloseTime" class="text-sm font-medium text-slate-700 dark:text-slate-100">00:00 น.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Welcome Message Pill Card -->
+            <div class="bg-white/95 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-[28px] px-6 py-4 shadow-soft">
+                <div class="flex items-center justify-between mb-1">
+                    <p class="font-display font-semibold text-sm sm:text-[15px] text-slate-800 dark:text-white">
+                        Welcome ようこそ
+                    </p>
+                    <span id="shopStatusBadge" class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        เปิดรับคิวงาน
+                    </span>
+                </div>
+                <p id="displayWelcomeText" class="text-xs sm:text-sm text-slate-500 dark:text-slate-300">
+                    หากสนใจสั่งหรือสอบถามทักแชทได้เลยนะค้าบ ✨
+                </p>
+            </div>
+
+            <!-- Navigation Action Pill Cards -->
+            <div class="space-y-3 pt-0.5">
+                <!-- Card 1: Check Queue -->
+                <button onclick="switchPage('queue')"
+                    class="w-full text-left bg-white/95 dark:bg-slate-800/90 hover:bg-pastel-blueLight/50 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 rounded-full px-4 py-3.5 shadow-soft flex items-center justify-between group transition-all hover:-translate-y-0.5">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-2xl bg-slate-100/90 dark:bg-slate-700/80 group-hover:bg-pastel-blue/40 flex items-center justify-center text-slate-600 dark:text-pastel-blue transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-display font-semibold text-sm sm:text-[15px] text-slate-800 dark:text-white">Check Queue</span>
+                                <span id="homeQueueCountBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-pastel-blue/50 dark:bg-sky-900/60 text-sky-800 dark:text-sky-200 font-medium">4 คิว</span>
+                            </div>
+                            <span class="text-xs text-slate-400 dark:text-slate-400 block">ตรวจเช็กสถานะคิวงานปัจจุบัน</span>
+                        </div>
+                    </div>
+                    <svg class="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
+                    </svg>
+                </button>
+
+                <!-- Card 2: Portfolio & Rates -->
+                <button onclick="switchPage('group')"
+                    class="w-full text-left bg-white/95 dark:bg-slate-800/90 hover:bg-pastel-pinkLight/60 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 rounded-full px-4 py-3.5 shadow-soft flex items-center justify-between group transition-all hover:-translate-y-0.5">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-2xl bg-slate-100/90 dark:bg-slate-700/80 group-hover:bg-pastel-pink/40 flex items-center justify-center text-slate-600 dark:text-pastel-pink transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-medium text-sm sm:text-[15px] text-slate-800 dark:text-white block">ตัวอย่างงานป้าย & เรทราคา</span>
+                            <span class="text-xs text-slate-400 dark:text-slate-400 block">จิ้มเพื่อดูตัวอย่างงานและแพ็กเกจราคา</span>
+                        </div>
+                    </div>
+                    <svg class="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
+                    </svg>
+                </button>
+
+                <!-- Card 3: Customer Reviews (Credit) -->
+                <button onclick="switchPage('credit')"
+                    class="w-full text-left bg-white/95 dark:bg-slate-800/90 hover:bg-pastel-blueLight/50 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 rounded-full px-4 py-3.5 shadow-soft flex items-center justify-between group transition-all hover:-translate-y-0.5">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-2xl bg-slate-100/90 dark:bg-slate-700/80 group-hover:bg-amber-100/70 flex items-center justify-center text-slate-600 dark:text-amber-300 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-medium text-sm sm:text-[15px] text-slate-800 dark:text-white block">รีวิว & เครดิตลูกค้า (Credit)</span>
+                            <span class="text-xs text-slate-400 dark:text-slate-400 block">ความประทับใจจากลูกค้าที่สั่งงานจริง</span>
+                        </div>
+                    </div>
+                    <svg class="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
+                    </svg>
+                </button>
+
+                <!-- Card 4: Terms & Order Guide -->
+                <button onclick="openModal('termsModal')"
+                    class="w-full text-left bg-white/95 dark:bg-slate-800/90 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 rounded-full px-4 py-3.5 shadow-soft flex items-center justify-between group transition-all hover:-translate-y-0.5">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-2xl bg-slate-100/90 dark:bg-slate-700/80 flex items-center justify-center text-slate-600 dark:text-slate-300">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-medium text-sm sm:text-[15px] text-slate-800 dark:text-white block">กฎการสั่งงาน & ขั้นตอนชำระเงิน</span>
+                            <span class="text-xs text-slate-400 dark:text-slate-400 block">อ่านรายละเอียดก่อนเริ่มบรีฟงาน</span>
+                        </div>
+                    </div>
+                    <svg class="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             PAGE 2: QUEUE (หน้าเช็กคิวงาน)
+        =========================================== -->
+        <section id="page-queue" class="page-section space-y-4">
+            <!-- Header Card -->
+            <div class="bg-white/95 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-[28px] p-5 shadow-soft text-center">
+                <span class="inline-block text-xs font-display font-semibold px-3 py-1 rounded-full bg-pastel-blueLight dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 mb-2">
+                    QUEUE TRACKER
+                </span>
+                <h2 class="text-xl font-bold text-slate-800 dark:text-white">ตารางเช็กคิวงานปัจจุบัน</h2>
+                <p class="text-xs text-slate-400 mt-1">อัปเดตสถานะงานแบบเรียลไทม์ ตรวจสอบชื่อลูกค้าได้เลยค่ะ</p>
+
+                <!-- Mini Stats Row -->
+                <div class="grid grid-cols-3 gap-2.5 mt-4">
+                    <div class="bg-slate-50 dark:bg-slate-900/60 rounded-2xl p-2.5 border border-slate-100 dark:border-slate-700/60">
+                        <span id="statWaiting" class="text-lg font-display font-bold text-amber-500 block">1</span>
+                        <span class="text-[11px] text-slate-500 dark:text-slate-400">รอคิว</span>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-900/60 rounded-2xl p-2.5 border border-slate-100 dark:border-slate-700/60">
+                        <span id="statDoing" class="text-lg font-display font-bold text-sky-500 block">2</span>
+                        <span class="text-[11px] text-slate-500 dark:text-slate-400">กำลังทำ</span>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-900/60 rounded-2xl p-2.5 border border-slate-100 dark:border-slate-700/60">
+                        <span id="statDone" class="text-lg font-display font-bold text-emerald-500 block">1</span>
+                        <span class="text-[11px] text-slate-500 dark:text-slate-400">เสร็จแล้ว</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search & Filter Pill Controls -->
+            <div class="space-y-2.5">
+                <div class="relative">
+                    <input id="queueSearchInput" type="text" placeholder="ค้นหาชื่อลูกค้า หรือประเภทงาน..."
+                        oninput="renderQueueList()"
+                        class="w-full bg-white/95 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-full pl-11 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-pastel-blueDark shadow-soft">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path>
+                    </svg>
+                </div>
+
+                <!-- Status Filter Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <button onclick="setQueueFilter('all')" data-qfilter="all" class="q-filter-btn active px-4 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-white dark:bg-pastel-blue dark:text-slate-900 transition-all shrink-0">ทั้งหมด</button>
+                    <button onclick="setQueueFilter('รอคิว')" data-qfilter="รอคิว" class="q-filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all shrink-0">รอคิว</button>
+                    <button onclick="setQueueFilter('กำลังทำ')" data-qfilter="กำลังทำ" class="q-filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all shrink-0">กำลังทำ</button>
+                    <button onclick="setQueueFilter('เสร็จแล้ว')" data-qfilter="เสร็จแล้ว" class="q-filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all shrink-0">เสร็จแล้ว</button>
+                </div>
+            </div>
+
+            <!-- Admin Quick Add Queue Bar (Visible when Admin Mode is ON) -->
+            <div id="adminQueuePanel" class="hidden bg-pastel-blueLight/70 dark:bg-slate-800 border border-pastel-blueDark/40 rounded-[26px] p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold text-sky-800 dark:text-pastel-blue flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        โหมดแอดมิน: เพิ่มคิวงานใหม่
+                    </span>
+                    <span class="text-[11px] text-slate-500">คลิกที่ป้ายสถานะด้านล่างเพื่อเปลี่ยนสถานะได้ทันที</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <input id="newQueueCustomer" type="text" placeholder="ชื่อลูกค้า (เช่น คุณฟ้า)" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-full px-3.5 py-2 text-xs">
+                    <input id="newQueueWork" type="text" placeholder="งาน (เช่น ป้ายบัญชี)" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-full px-3.5 py-2 text-xs">
+                </div>
+                <button onclick="addNewQueue()" class="w-full py-2 rounded-full bg-slate-800 dark:bg-pastel-blue text-white dark:text-slate-900 text-xs font-medium hover:opacity-90 transition">
+                    + เพิ่มเข้าตารางคิว
+                </button>
+            </div>
+
+            <!-- Queue Items Container -->
+            <div id="queueListContainer" class="space-y-2.5">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- ==========================================
+             PAGE 3: GROUP (หมวดหมู่ตัวอย่างงาน & เรทราคา)
+        =========================================== -->
+        <section id="page-group" class="page-section space-y-4">
+            <!-- Header Card -->
+            <div class="bg-white/95 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-[28px] p-5 shadow-soft text-center">
+                <span class="inline-block text-xs font-display font-semibold px-3 py-1 rounded-full bg-pastel-pinkLight dark:bg-pink-950/60 text-pink-600 dark:text-pastel-pink mb-2">
+                    PORTFOLIO & RATES
+                </span>
+                <h2 class="text-xl font-bold text-slate-800 dark:text-white">ตัวอย่างงาน & เรทราคา</h2>
+                <p class="text-xs text-slate-400 mt-1">เลือกดูหมวดหมู่ผลงานที่สนใจ จิ้มที่การ์ดเพื่อดูรายละเอียด</p>
+            </div>
+
+            <!-- Category Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <button onclick="setGroupCategory('all')" data-gcat="all" class="g-cat-btn active px-4 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-white dark:bg-pastel-pink dark:text-slate-900 transition-all shrink-0">ทั้งหมด</button>
+                <button onclick="setGroupCategory('banner')" data-gcat="banner" class="g-cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all shrink-0">ป้ายร้าน/บัญชี</button>
+                <button onclick="setGroupCategory('sheet')" data-gcat="sheet" class="g-cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all shrink-0">ตารางชีต/คิวงาน</button>
+                <button onclick="setGroupCategory('web')" data-gcat="web" class="g-cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all shrink-0">เว็บสำเร็จรูป</button>
+            </div>
+
+            <!-- 2-Column Portfolio Grid -->
+            <div id="portfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- ==========================================
+             PAGE 4: CREDIT (หน้ารีวิวและเครดิตลูกค้า)
+        =========================================== -->
+        <section id="page-credit" class="page-section space-y-4">
+            <!-- Rating Summary Pill Card -->
+            <div class="bg-white/95 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-[28px] p-5 shadow-soft flex items-center justify-between">
+                <div>
+                    <span class="text-xs font-display font-semibold text-amber-500 uppercase tracking-wider">VERIFIED CREDIT</span>
+                    <h2 class="text-xl font-bold text-slate-800 dark:text-white mt-0.5">รีวิวจากลูกค้าจริง</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">ส่งงานตรงเวลา แก้ไขงานได้ตามบรีฟ</p>
+                </div>
+                <div class="text-right bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200/70 dark:border-amber-800/50 rounded-2xl px-4 py-2.5">
+                    <div class="font-display font-bold text-xl text-amber-500">5.0 ★</div>
+                    <div id="reviewCountLabel" class="text-[11px] text-slate-500 dark:text-slate-400">จาก 4 รีวิว</div>
+                </div>
+            </div>
+
+            <!-- Write Review Button -->
+            <button onclick="openModal('reviewModal')"
+                class="w-full py-3 rounded-full bg-white/95 dark:bg-slate-800/90 hover:bg-pastel-blueLight/50 border border-dashed border-slate-300 dark:border-slate-600 text-xs font-medium text-slate-600 dark:text-slate-300 flex items-center justify-center gap-2 transition-all">
+                <span>✍️ เขียนรีวิวให้กำลังใจร้านค้า (Demo)</span>
+            </button>
+
+            <!-- Reviews List -->
+            <div id="reviewsContainer" class="space-y-3">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         FLOATING PILL BOTTOM NAVIGATION BAR
+         (Exact visual replica of screenshot)
+    =========================================== -->
+    <nav aria-label="เมนูหลักด้านล่าง" class="fixed bottom-5 left-0 right-0 z-40 px-4 pointer-events-none">
+        <div class="max-w-[400px] mx-auto pointer-events-auto bg-white/95 dark:bg-slate-800/95 backdrop-blur-md border border-slate-200/90 dark:border-slate-700/90 rounded-full shadow-pill px-4 py-2.5 flex items-center justify-around">
+            
+            <!-- Tab 1: Home -->
+            <button onclick="switchPage('home')" data-nav="home"
+                class="nav-item active flex flex-col items-center justify-center w-16 py-1 rounded-2xl text-slate-900 dark:text-white transition-all">
+                <svg class="w-5 h-5 mb-0.5 nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"></path>
+                </svg>
+                <span class="font-display text-[11px] font-semibold">Home</span>
+            </button>
+
+            <!-- Tab 2: Queue -->
+            <button onclick="switchPage('queue')" data-nav="queue"
+                class="nav-item flex flex-col items-center justify-center w-16 py-1 rounded-2xl text-slate-400 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-all">
+                <svg class="w-5 h-5 mb-0.5 nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"></path>
+                </svg>
+                <span class="font-display text-[11px] font-medium">Queue</span>
+            </button>
+
+            <!-- Tab 3: Group -->
+            <button onclick="switchPage('group')" data-nav="group"
+                class="nav-item flex flex-col items-center justify-center w-16 py-1 rounded-2xl text-slate-400 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-all">
+                <svg class="w-5 h-5 mb-0.5 nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"></path>
+                </svg>
+                <span class="font-display text-[11px] font-medium">Group</span>
+            </button>
+
+            <!-- Tab 4: Credit -->
+            <button onclick="switchPage('credit')" data-nav="credit"
+                class="nav-item flex flex-col items-center justify-center w-16 py-1 rounded-2xl text-slate-400 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-all">
+                <svg class="w-5 h-5 mb-0.5 nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"></path>
+                </svg>
+                <span class="font-display text-[11px] font-medium">Credit</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==========================================
+         MODALS (Terms, Portfolio Detail, Add Review, Admin Settings)
+    =========================================== -->
+
+    <!-- 1. Terms & Rules Modal -->
+    <div id="termsModal" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-[30px] max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-bold text-lg text-slate-800 dark:text-white">📋 กฎและขั้นตอนการสั่งงาน</h3>
+                <button onclick="closeModal('termsModal')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-500">✕</button>
+            </div>
+            <div class="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <div class="p-3 rounded-2xl bg-pastel-blueLight/60 dark:bg-slate-900/60">
+                    <strong class="text-slate-800 dark:text-pastel-blue block mb-0.5">1. ส่งรายละเอียดบรีฟงาน</strong>
+                    แจ้งโทนสี ข้อความ ตัวการ์ตูน/รูปภาพที่ต้องการใส่ และขนาดงานที่ต้องการใช้งาน
+                </div>
+                <div class="p-3 rounded-2xl bg-pastel-pinkLight/60 dark:bg-slate-900/60">
+                    <strong class="text-slate-800 dark:text-pastel-pink block mb-0.5">2. ชำระเงินเพื่อจองคิว</strong>
+                    โอนชำระเต็มจำนวนหรือมัดจำ 50% เพื่อเริ่มลงคิวงาน (ระยะเวลาทำ 1-3 วันตามคิว)
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/60">
+                    <strong class="text-slate-800 dark:text-white block mb-0.5">3. แก้ไขงาน & ส่งไฟล์คมชัด</strong>
+                    แก้ฟรี 2 ครั้ง (สี/ข้อความ) ส่งงานผ่าน Google Drive หรือ LINE เพื่อความคมชัดสูงสุด
+                </div>
+            </div>
+            <button onclick="closeModal('termsModal'); copySocial('LINE ID: @lomnhao.store')" class="w-full py-3 rounded-full bg-slate-800 dark:bg-pastel-blue text-white dark:text-slate-900 text-xs font-semibold">
+                คัดลอกไอดีไลน์เพื่อสั่งงาน
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. Portfolio Item Detail Modal -->
+    <div id="portfolioDetailModal" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-[30px] max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <span id="modalItemTag" class="text-[11px] font-medium px-3 py-1 rounded-full bg-pastel-blueLight dark:bg-sky-900/60 text-sky-700 dark:text-sky-200">หมวดหมู่</span>
+                <button onclick="closeModal('portfolioDetailModal')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-500">✕</button>
+            </div>
+            <div id="modalItemPreview" class="w-full h-44 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-700"></div>
+            <div>
+                <div class="flex items-center justify-between">
+                    <h3 id="modalItemTitle" class="font-bold text-lg text-slate-800 dark:text-white">ชื่องาน</h3>
+                    <span id="modalItemPrice" class="font-display font-bold text-base text-pink-500 dark:text-pastel-pink">เริ่มต้น 59.-</span>
+                </div>
+                <p id="modalItemDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-300 mt-1.5 leading-relaxed">รายละเอียด</p>
+            </div>
+            <div class="flex gap-2 pt-1">
+                <button onclick="closeModal('portfolioDetailModal'); copySocial('สนใจสั่งทำแพ็กเกจนี้ — LINE: @lomnhao.store')" class="flex-1 py-3 rounded-full bg-slate-800 dark:bg-pastel-blue text-white dark:text-slate-900 text-xs font-semibold">
+                    สั่งทำแบบนี้เลย
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Add Review Modal -->
+    <div id="reviewModal" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-[30px] max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-bold text-lg text-slate-800 dark:text-white">💖 เขียนรีวิวความประทับใจ</h3>
+                <button onclick="closeModal('reviewModal')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-500">✕</button>
+            </div>
+            <div class="space-y-3">
+                <input id="revCustomerName" type="text" placeholder="ชื่อของคุณ (เช่น คุณพลอย)" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-full px-4 py-2.5 text-sm">
+                <input id="revOrderType" type="text" placeholder="รายการที่สั่ง (เช่น ป้ายบัญชีร้านค้า)" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-full px-4 py-2.5 text-sm">
+                <textarea id="revComment" rows="3" placeholder="พิมพ์ข้อความรีวิว..." class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-2.5 text-sm"></textarea>
+            </div>
+            <button onclick="submitNewReview()" class="w-full py-3 rounded-full bg-slate-800 dark:bg-pastel-pink text-white dark:text-slate-900 text-xs font-semibold">
+                ส่งรีวิวขึ้นหน้าเว็บ
+            </button>
+        </div>
+    </div>
+
+    <!-- 4. Admin / Store Customize Modal -->
+    <div id="adminModal" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-[30px] max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-bold text-lg text-slate-800 dark:text-white">⚙️ ตั้งค่าร้าน & โหมดแอดมิน</h3>
+                <button onclick="closeModal('adminModal')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-500">✕</button>
+            </div>
+
+            <!-- Toggle Admin Queue Edit Mode -->
+            <div class="p-3.5 rounded-2xl bg-pastel-blueLight/70 dark:bg-slate-900/80 border border-pastel-blueDark/30 flex items-center justify-between">
+                <div>
+                    <span class="text-xs font-bold text-slate-800 dark:text-white block">โหมดจัดการคิวงาน (Admin Mode)</span>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400">เปิดเพื่อเพิ่มคิว หรือกดเปลี่ยนสถานะคิวในหน้า Queue</span>
+                </div>
+                <button id="toggleAdminModeBtn" onclick="toggleAdminMode()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-300 dark:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+                    ปิดอยู่
+                </button>
+            </div>
+
+            <!-- Customize Store Info -->
+            <div class="space-y-2.5 pt-1">
+                <label class="text-xs font-medium text-slate-500 block">แก้ไขข้อมูลหน้าร้าน (บันทึกอัตโนมัติ)</label>
+                <input id="editShopNameInput" type="text" placeholder="ชื่อร้าน" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-full px-4 py-2 text-xs">
+                <input id="editShopBioInput" type="text" placeholder="คำอธิบายใต้ชื่อร้าน" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-full px-4 py-2 text-xs">
+                <div class="grid grid-cols-2 gap-2">
+                    <input id="editOpenTimeInput" type="text" placeholder="เวลาเปิด" class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-full px-4 py-2 text-xs">
+                    <input id="editCloseTimeInput" type="text" placeholder="เวลาปิด" class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-full px-4 py-2 text-xs">
+                </div>
+            </div>
+
+            <div class="flex gap-2">
+                <button onclick="saveStoreSettings()" class="flex-1 py-2.5 rounded-full bg-slate-800 dark:bg-pastel-blue text-white dark:text-slate-900 text-xs font-semibold">
+                    บันทึกการแก้ไข
+                </button>
+                <button onclick="resetDemoData()" class="px-4 py-2.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs">
+                    รีเซ็ตค่าเริ่มต้น
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Toast Notification -->
+    <div id="toastNotification" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+        <div class="bg-slate-800/95 dark:bg-white/95 text-white dark:text-slate-900 text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-pastel-blueDark"></span>
+            <span id="toastMessage">คัดลอกเรียบร้อยแล้ว!</span>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // STATE & INITIAL MOCK DATA
+        // ==========================================
+        const defaultStoreInfo = {
+            name: 'LOMNHAO STORE',
+            bio: 'รับทำป้าย / ตารางชีต / เว็บสำเร็จรูป & งานออกแบบครบวงจร',
+            openTime: '10:00 น.',
+            closeTime: '00:00 น.'
+        };
+
+        const defaultQueues = [
+            { id: 'Q-01', customer: 'คุณเมย์ (May)', work: 'ป้ายบัญชีโทนฟ้าพาสเทล', status: 'เสร็จแล้ว', date: 'วันนี้' },
+            { id: 'Q-02', customer: 'คุณมายด์ (Mild)', work: 'ตารางเช็กคิวงาน + ป้ายโปรโมท', status: 'กำลังทำ', date: 'วันนี้' },
+            { id: 'Q-03', customer: 'คุณไนซ์ (Nice)', work: 'เว็บ Bio-Link สำเร็จรูป', status: 'กำลังทำ', date: 'วันนี้' },
+            { id: 'Q-04', customer: 'คุณชมพู่', work: 'ป้ายเรทราคาร้านเติมเกม', status: 'รอคิว', date: 'คิวถัดไป' }
+        ];
+
+        const portfolioItems = [
+            {
+                id: 1,
+                category: 'banner',
+                categoryLabel: 'ป้ายร้าน/บัญชี',
+                title: 'ป้ายบัญชีโอนเงิน (Payment Card)',
+                price: 'เริ่มต้น 59.-',
+                desc: 'ออกแบบป้ายเลขบัญชีพร้อม QR Code ใส่รูปมาสคอตหรือโลโก้ร้านได้ ปรับโทนสีพาสเทลได้ตามใจชอบ คมชัดระดับ HD',
+                bgClass: 'from-sky-100 to-blue-200 dark:from-sky-900/60 dark:to-slate-800',
+                accent: '#38BDF8',
+                mockupType: 'payment'
+            },
+            {
+                id: 2,
+                category: 'sheet',
+                categoryLabel: 'ตารางชีต/คิวงาน',
+                title: 'ตารางเช็กคิวงาน (Queue Sheet)',
+                price: 'เริ่มต้น 89.-',
+                desc: 'ป้ายตารางอัปเดตสถานะคิวงาน พร้อมไฟล์แยกเลเยอร์หรือเทมเพลตที่นำไปพิมพ์ชื่อลูกค้าเพิ่มเองได้ง่ายๆ',
+                bgClass: 'from-pink-100 to-rose-200 dark:from-pink-950/60 dark:to-slate-800',
+                accent: '#F472B6',
+                mockupType: 'sheet'
+            },
+            {
+                id: 3,
+                category: 'web',
+                categoryLabel: 'เว็บสำเร็จรูป',
+                title: 'เว็บหน้าร้าน Bio-Link แบบนี้',
+                price: 'เริ่มต้น 250.-',
+                desc: 'เว็บไซต์รวมช่องทางติดต่อ เช็กคิวงาน ตัวอย่างงาน และรีวิวลูกค้า รองรับมือถือ 100% พร้อมโหมดมืด/สว่าง',
+                bgClass: 'from-indigo-100 to-purple-200 dark:from-indigo-950/60 dark:to-slate-800',
+                accent: '#818CF8',
+                mockupType: 'web'
+            },
+            {
+                id: 4,
+                category: 'banner',
+                categoryLabel: 'ป้ายร้าน/บัญชี',
+                title: 'ป้ายโปรโมท / ป้ายเรทราคา',
+                price: 'เริ่มต้น 79.-',
+                desc: 'ป้ายแจ้งเรทราคาสินค้า/บริการ จัดวางตัวอักษรอ่านง่าย น่ารักสะดุดตา ช่วยเพิ่มความน่าเชื่อถือให้ร้านค้า',
+                bgClass: 'from-emerald-100 to-teal-200 dark:from-emerald-950/60 dark:to-slate-800',
+                accent: '#34D399',
+                mockupType: 'promo'
+            }
+        ];
+
+        const defaultReviews = [
+            { id: 1, name: 'คุณเมย์', item: 'ป้ายบัญชีพาสเทล', comment: 'งานน่ารักมากกก ตรงบรีฟสุดๆ แม่ค้าใจดีตอบไวมากค่ะ ไว้มาอุดหนุนอีกแน่นอน 💙', date: '2 วันที่แล้ว' },
+            { id: 2, name: 'คุณมายด์', item: 'ตารางเช็กคิวงาน', comment: 'ได้งานไวมากค่ะ สีละมุนสบายตามาก ลูกค้าชมเต็มเลยว่าตารางคิวน่ารัก', date: '4 วันที่แล้ว' },
+            { id: 3, name: 'คุณไนซ์', item: 'เว็บ Bio-Link ร้านค้า', comment: 'ใช้งานง่ายมาก เปิดในมือถือลื่นสุดๆ คุ้มราคามากครับ แนะนำร้านนี้เลย', date: '1 สัปดาห์ที่แล้ว' },
+            { id: 4, name: 'คุณข้าวหอม', item: 'ป้ายโปรโมทร้าน', comment: 'เก็บรายละเอียดดีมากค่ะ แก้ไขจุดเล็กๆ น้อยๆ ให้ไวมาก ประทับใจสุดๆ ✨', date: '2 สัปดาห์ที่แล้ว' }
+        ];
+
+        let storeInfo = JSON.parse(localStorage.getItem('lomnhao_store')) || defaultStoreInfo;
+        let queues = JSON.parse(localStorage.getItem('lomnhao_queues')) || defaultQueues;
+        let reviews = JSON.parse(localStorage.getItem('lomnhao_reviews')) || defaultReviews;
+        let currentQueueFilter = 'all';
+        let currentGroupCat = 'all';
+        let isAdminMode = false;
+
+        // ==========================================
+        // NAVIGATION & THEME TOGGLE
+        // ==========================================
+        function switchPage(pageId) {
+            // Hide all sections
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            // Show target section
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) target.classList.add('active');
+
+            // Update bottom nav active state
+            document.querySelectorAll('.nav-item').forEach(btn => {
+                const isTarget = btn.getAttribute('data-nav') === pageId;
+                if (isTarget) {
+                    btn.classList.remove('text-slate-400', 'dark:text-slate-400');
+                    btn.classList.add('text-slate-900', 'dark:text-white');
+                    btn.querySelector('span').classList.add('font-semibold');
+                } else {
+                    btn.classList.add('text-slate-400', 'dark:text-slate-400');
+                    btn.classList.remove('text-slate-900', 'dark:text-white');
+                    btn.querySelector('span').classList.remove('font-semibold');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Dark / Light Mode Toggle
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const iconMoon = document.getElementById('iconMoon');
+        const iconSun = document.getElementById('iconSun');
+
+        function applyTheme(isDark) {
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+                iconMoon.classList.add('hidden');
+                iconSun.classList.remove('hidden');
+            } else {
+                document.documentElement.classList.remove('dark');
+                iconMoon.classList.remove('hidden');
+                iconSun.classList.add('hidden');
+            }
+        }
+
+        const savedTheme = localStorage.getItem('lomnhao_theme');
+        if (savedTheme === 'dark') applyTheme(true);
+
+        themeToggleBtn.addEventListener('click', () => {
+            const isCurrentlyDark = document.documentElement.classList.contains('dark');
+            applyTheme(!isCurrentlyDark);
+            localStorage.setItem('lomnhao_theme', !isCurrentlyDark ? 'dark' : 'light');
+        });
+
+        // ==========================================
+        // STORE INFO & TOAST HELPER
+        // ==========================================
+        function renderStoreInfo() {
+            document.getElementById('displayShopName').textContent = storeInfo.name;
+            document.getElementById('displayShopBio').textContent = storeInfo.bio;
+            document.getElementById('displayOpenTime').textContent = storeInfo.openTime;
+            document.getElementById('displayCloseTime').textContent = storeInfo.closeTime;
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2500);
+        }
+
+        function copySocial(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`คัดลอก "${text}" แล้ว!`);
+        }
+
+        // ==========================================
+        // QUEUE PAGE LOGIC
+        // ==========================================
+        function setQueueFilter(filter) {
+            currentQueueFilter = filter;
+            document.querySelectorAll('.q-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-qfilter') === filter) {
+                    btn.className = 'q-filter-btn active px-4 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-white dark:bg-pastel-blue dark:text-slate-900 transition-all shrink-0';
+                } else {
+                    btn.className = 'q-filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all shrink-0';
+                }
+            });
+            renderQueueList();
+        }
+
+        function getStatusBadgeStyle(status) {
+            if (status === 'เสร็จแล้ว') {
+                return 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800/60';
+            } else if (status === 'กำลังทำ') {
+                return 'bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-300 border-sky-200/80 dark:border-sky-800/60';
+            } else {
+                return 'bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-300 border-amber-200/80 dark:border-amber-800/60';
+            }
+        }
+
+        function cycleQueueStatus(index) {
+            if (!isAdminMode) return;
+            const order = ['รอคิว', 'กำลังทำ', 'เสร็จแล้ว'];
+            const current = queues[index].status;
+            const next = order[(order.indexOf(current) + 1) % order.length];
+            queues[index].status = next;
+            localStorage.setItem('lomnhao_queues', JSON.stringify(queues));
+            renderQueueList();
+            showToast(`อัปเดตสถานะเป็น "${next}" แล้ว`);
+        }
+
+        function addNewQueue() {
+            const cust = document.getElementById('newQueueCustomer').value.trim();
+            const work = document.getElementById('newQueueWork').value.trim();
+            if (!cust || !work) {
+                showToast('กรุณากรอกชื่อลูกค้าและประเภทงาน');
+                return;
+            }
+            const nextNum = String(queues.length + 1).padStart(2, '0');
+            queues.push({
+                id: `Q-${nextNum}`,
+                customer: cust,
+                work: work,
+                status: 'รอคิว',
+                date: 'เพิ่มใหม่'
+            });
+            localStorage.setItem('lomnhao_queues', JSON.stringify(queues));
+            document.getElementById('newQueueCustomer').value = '';
+            document.getElementById('newQueueWork').value = '';
+            renderQueueList();
+            showToast('เพิ่มคิวงานใหม่เรียบร้อย!');
+        }
+
+        function renderQueueList() {
+            const searchTerm = document.getElementById('queueSearchInput').value.toLowerCase();
+            const container = document.getElementById('queueListContainer');
+
+            // Update counts
+            const waiting = queues.filter(q => q.status === 'รอคิว').length;
+            const doing = queues.filter(q => q.status === 'กำลังทำ').length;
+            const done = queues.filter(q => q.status === 'เสร็จแล้ว').length;
+
+            document.getElementById('statWaiting').textContent = waiting;
+            document.getElementById('statDoing').textContent = doing;
+            document.getElementById('statDone').textContent = done;
+            document.getElementById('homeQueueCountBadge').textContent = `${waiting + doing} คิวกำลังรัน`;
+
+            const filtered = queues.map((item, idx) => ({ ...item, originalIndex: idx }))
+                .filter(q => {
+                    const matchFilter = currentQueueFilter === 'all' || q.status === currentQueueFilter;
+                    const matchSearch = q.customer.toLowerCase().includes(searchTerm) || q.work.toLowerCase().includes(searchTerm);
+                    return matchFilter && matchSearch;
+                });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white/80 dark:bg-slate-800/80 rounded-[26px] p-8 text-center border border-slate-200/70 dark:border-slate-700/70">
+                        <p class="text-sm text-slate-400">ไม่พบข้อมูลคิวงานที่ค้นหา</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(q => `
+                <div class="bg-white/95 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-full px-4 py-3 shadow-soft flex items-center justify-between gap-3 transition-all">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-700/80 font-display font-bold text-xs text-slate-600 dark:text-pastel-blue flex items-center justify-center shrink-0">
+                            ${q.id}
+                        </span>
+                        <div class="truncate">
+                            <p class="font-medium text-sm text-slate-800 dark:text-white truncate">${q.customer}</p>
+                            <p class="text-xs text-slate-400 truncate">${q.work}</p>
+                        </div>
+                    </div>
+                    <button onclick="cycleQueueStatus(${q.originalIndex})"
+                        title="${isAdminMode ? 'คลิกเพื่อเปลี่ยนสถานะ' : 'สถานะงาน'}"
+                        class="px-3 py-1 rounded-full text-[11px] font-medium border shrink-0 transition-transform ${isAdminMode ? 'cursor-pointer hover:scale-105 ring-2 ring-pastel-blue/50' : 'cursor-default'} ${getStatusBadgeStyle(q.status)}">
+                        ${q.status}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // GROUP / PORTFOLIO PAGE LOGIC
+        // ==========================================
+        function setGroupCategory(cat) {
+            currentGroupCat = cat;
+            document.querySelectorAll('.g-cat-btn').forEach(btn => {
+                if (btn.getAttribute('data-gcat') === cat) {
+                    btn.className = 'g-cat-btn active px-4 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-white dark:bg-pastel-pink dark:text-slate-900 transition-all shrink-0';
+                } else {
+                    btn.className = 'g-cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all shrink-0';
+                }
+            });
+            renderPortfolioGrid();
+        }
+
+        function createMockupGraphic(item) {
+            // Clean illustrated SVG card preview so zero external image URLs fail
+            return `
+                <div class="w-full h-full bg-gradient-to-br ${item.bgClass} p-3 flex flex-col justify-between relative overflow-hidden">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2 py-0.5 rounded-full bg-white/85 dark:bg-slate-900/70 text-[10px] font-display font-semibold text-slate-700 dark:text-slate-200">
+                            SAMPLE #0${item.id}
+                        </span>
+                        <span class="w-5 h-5 rounded-full bg-white/80 flex items-center justify-center text-[10px]">✨</span>
+                    </div>
+                    <!-- Decorative Miniature UI Card -->
+                    <div class="bg-white/90 dark:bg-slate-900/85 backdrop-blur-sm rounded-2xl p-2.5 shadow-sm border border-white/60 dark:border-slate-700/60 my-auto">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <div class="w-6 h-6 rounded-full" style="background:${item.accent}33"></div>
+                            <div class="space-y-1 flex-1">
+                                <div class="h-2 w-2/3 rounded-full bg-slate-200 dark:bg-slate-700"></div>
+                                <div class="h-1.5 w-1/2 rounded-full bg-slate-100 dark:bg-slate-800"></div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <div class="h-4 rounded-full bg-slate-100 dark:bg-slate-800"></div>
+                            <div class="h-4 rounded-full" style="background:${item.accent}44"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openPortfolioDetail(id) {
+            const item = portfolioItems.find(p => p.id === id);
+            if (!item) return;
+            document.getElementById('modalItemTag').textContent = item.categoryLabel;
+            document.getElementById('modalItemPreview').innerHTML = createMockupGraphic(item);
+            document.getElementById('modalItemTitle').textContent = item.title;
+            document.getElementById('modalItemPrice').textContent = item.price;
+            document.getElementById('modalItemDesc').textContent = item.desc;
+            openModal('portfolioDetailModal');
+        }
+
+        function renderPortfolioGrid() {
+            const grid = document.getElementById('portfolioGrid');
+            const filtered = portfolioItems.filter(p => currentGroupCat === 'all' || p.category === currentGroupCat);
+
+            grid.innerHTML = filtered.map(item => `
+                <div onclick="openPortfolioDetail(${item.id})"
+                    class="cursor-pointer bg-white/95 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-[26px] p-3 shadow-soft hover:-translate-y-1 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="h-32 rounded-2xl overflow-hidden mb-3">
+                            ${createMockupGraphic(item)}
+                        </div>
+                        <span class="text-[10px] font-medium text-slate-400 block">${item.categoryLabel}</span>
+                        <h3 class="font-semibold text-sm text-slate-800 dark:text-white mt-0.5 group-hover:text-sky-500 transition-colors">${item.title}</h3>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-700/60">
+                        <span class="font-display font-bold text-xs text-pink-500 dark:text-pastel-pink">${item.price}</span>
+                        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 px-2.5 py-1 rounded-full">
+                            ดูรายละเอียด
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // CREDIT / REVIEWS PAGE LOGIC
+        // ==========================================
+        function renderReviews() {
+            const container = document.getElementById('reviewsContainer');
+            document.getElementById('reviewCountLabel').textContent = `จาก ${reviews.length} รีวิว`;
+
+            container.innerHTML = reviews.map(rev => `
+                <div class="bg-white/95 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-[26px] p-4 shadow-soft space-y-2">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-pastel-blue to-pastel-pink flex items-center justify-center font-bold text-xs text-slate-800">
+                                ${rev.name.replace('คุณ', '').charAt(0) || '★'}
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-slate-800 dark:text-white">${rev.name}</p>
+                                <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300">${rev.item}</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-amber-400 text-xs block">★★★★★</span>
+                            <span class="text-[10px] text-slate-400">${rev.date}</span>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
+                        "${rev.comment}"
+                    </p>
+                </div>
+            `).join('');
+        }
+
+        function submitNewReview() {
+            const name = document.getElementById('revCustomerName').value.trim();
+            const item = document.getElementById('revOrderType').value.trim() || 'งานออกแบบ';
+            const comment = document.getElementById('revComment').value.trim();
+
+            if (!name || !comment) {
+                showToast('กรุณากรอกชื่อและข้อความรีวิว');
+                return;
+            }
+
+            reviews.unshift({
+                id: Date.now(),
+                name: name.startsWith('คุณ') ? name : `คุณ${name}`,
+                item,
+                comment,
+                date: 'เมื่อสักครู่'
+            });
+
+            localStorage.setItem('lomnhao_reviews', JSON.stringify(reviews));
+            document.getElementById('revCustomerName').value = '';
+            document.getElementById('revOrderType').value = '';
+            document.getElementById('revComment').value = '';
+            closeModal('reviewModal');
+            renderReviews();
+            showToast('ขอบคุณสำหรับรีวิวนะค้าบ 💖');
+        }
+
+        // ==========================================
+        // MODALS & ADMIN MODE CONTROLS
+        // ==========================================
+        function openModal(modalId) {
+            if (modalId === 'adminModal') {
+                document.getElementById('editShopNameInput').value = storeInfo.name;
+                document.getElementById('editShopBioInput').value = storeInfo.bio;
+                document.getElementById('editOpenTimeInput').value = storeInfo.openTime;
+                document.getElementById('editCloseTimeInput').value = storeInfo.closeTime;
+            }
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        document.getElementById('adminModalBtn').addEventListener('click', () => openModal('adminModal'));
+
+        function toggleAdminMode() {
+            isAdminMode = !isAdminMode;
+            const btn = document.getElementById('toggleAdminModeBtn');
+            const dot = document.getElementById('adminActiveDot');
+            const panel = document.getElementById('adminQueuePanel');
+
+            if (isAdminMode) {
+                btn.textContent = 'เปิดใช้งานอยู่';
+                btn.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500 text-white transition';
+                dot.classList.remove('hidden');
+                panel.classList.remove('hidden');
+                showToast('เปิดโหมดแอดมินแล้ว! ไปที่หน้า Queue เพื่อจัดการคิวได้เลย');
+            } else {
+                btn.textContent = 'ปิดอยู่';
+                btn.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-300 dark:bg-slate-700 text-slate-700 dark:text-slate-200 transition';
+                dot.classList.add('hidden');
+                panel.classList.add('hidden');
+            }
+            renderQueueList();
+        }
+
+        function saveStoreSettings() {
+            storeInfo.name = document.getElementById('editShopNameInput').value.trim() || defaultStoreInfo.name;
+            storeInfo.bio = document.getElementById('editShopBioInput').value.trim() || defaultStoreInfo.bio;
+            storeInfo.openTime = document.getElementById('editOpenTimeInput').value.trim() || defaultStoreInfo.openTime;
+            storeInfo.closeTime = document.getElementById('editCloseTimeInput').value.trim() || defaultStoreInfo.closeTime;
+
+            localStorage.setItem('lomnhao_store', JSON.stringify(storeInfo));
+            renderStoreInfo();
+            closeModal('adminModal');
+            showToast('บันทึกข้อมูลร้านเรียบร้อยแล้ว!');
+        }
+
+        function resetDemoData() {
+            localStorage.removeItem('lomnhao_store');
+            localStorage.removeItem('lomnhao_queues');
+            localStorage.removeItem('lomnhao_reviews');
+            storeInfo = { ...defaultStoreInfo };
+            queues = [...defaultQueues];
+            reviews = [...defaultReviews];
+            renderStoreInfo();
+            renderQueueList();
+            renderReviews();
+            closeModal('adminModal');
+            showToast('รีเซ็ตข้อมูลกลับเป็นค่าเริ่มต้นแล้ว');
+        }
+
+        // Initialize App on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderStoreInfo();
+            renderQueueList();
+            renderPortfolioGrid();
+            renderReviews();
+        });
+    </script>
+</body>
+</html>
