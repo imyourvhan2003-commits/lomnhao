@@ -3,988 +3,1548 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ChalinBunny — ร้านรับทำป้ายและงานออกแบบ</title>
+  <title>LOMNHAO STORE</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Prompt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    :root {
-      --bg-color: #f6f9ff;
-      --dot-color: rgba(140, 175, 225, 0.35);
-      --card-bg: rgba(255, 255, 255, 0.92);
-      --card-border: #dbe7f8;
-      --text-main: #243046;
-      --text-sub: #64748b;
-      --accent: #5b9bf8;
-      --accent-soft: #e8f1ff;
-      --nav-bg: rgba(255, 255, 255, 0.95);
-      --shadow: 0 8px 24px rgba(79, 125, 196, 0.08);
-    }
-
-    body.dark {
-      --bg-color: #111622;
-      --dot-color: rgba(120, 155, 215, 0.14);
-      --card-bg: rgba(24, 32, 48, 0.92);
-      --card-border: #2c3b57;
-      --text-main: #f1f5f9;
-      --text-sub: #94a3b8;
-      --accent: #74a9fa;
-      --accent-soft: rgba(116, 169, 250, 0.15);
-      --nav-bg: rgba(22, 30, 46, 0.95);
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-    }
-
-    body.theme-pink {
-      --bg-color: #fff6fa;
-      --dot-color: rgba(235, 145, 185, 0.32);
-      --card-border: #fad2e4;
-      --accent: #ec6ca4;
-      --accent-soft: #ffe6f1;
-    }
-
-    body.theme-purple {
-      --bg-color: #f9f6ff;
-      --dot-color: rgba(175, 140, 235, 0.32);
-      --card-border: #e4d4fc;
-      --accent: #9668f0;
-      --accent-soft: #efe6ff;
-    }
-
-    body.theme-mint {
-      --bg-color: #f4fbf9;
-      --dot-color: rgba(110, 195, 175, 0.32);
-      --card-border: #cbece4;
-      --accent: #2ea88d;
-      --accent-soft: #dff6f0;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    }
-
+    * { font-family: 'Prompt', sans-serif; box-sizing: border-box; }
     body {
-      min-height: 100vh;
-      background-color: var(--bg-color);
-      background-image: radial-gradient(var(--dot-color) 1.4px, transparent 1.4px);
-      background-size: 18px 18px;
-      color: var(--text-main);
-      padding: 20px 16px 104px;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      background: linear-gradient(180deg, #FDEFFA 0%, #FFE5EE 50%, #FFD9E8 100%);
+      background-attachment: fixed;
+      color: #6D3854;
+      transition: background 0.3s ease, color 0.3s ease;
     }
-
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
+    body.dark-mode {
+      background: linear-gradient(180deg, #24121D 0%, #2F1726 50%, #1D0E17 100%);
+      background-attachment: fixed;
+      color: #FCE7F3;
     }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
+    .card-outline {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid #FFBCE6;
+      box-shadow: 0 4px 16px rgba(255, 142, 199, 0.12);
+      transition: all 0.22s ease;
     }
-
-    .icon-btn {
-      width: 42px;
-      height: 42px;
+    .card-outline:hover {
+      border-color: #FF8EC7;
+      transform: translateY(-1.5px);
+      box-shadow: 0 8px 22px rgba(255, 142, 199, 0.2);
+    }
+    body.dark-mode .card-outline {
+      background: rgba(48, 23, 38, 0.88);
+      border-color: #693351;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+    body.dark-mode .card-outline:hover {
+      border-color: #F472B6;
+    }
+    .icon-box {
+      background: #FFE8F3;
+      color: #8A4B6C;
+    }
+    body.dark-mode .icon-box {
+      background: #421F34;
+      color: #F9A8D4;
+      border: 1px solid #693351;
+    }
+    /* Custom Pink Range Slider for Music Player */
+    input[type="range"].pink-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 999px;
+      background: #FAD1E6;
+      outline: none;
+    }
+    body.dark-mode input[type="range"].pink-slider {
+      background: #572943;
+    }
+    input[type="range"].pink-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      border: 1px solid var(--card-border);
-      background: var(--card-bg);
-      color: var(--text-main);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-      font-size: 18px;
-    }
-
-    .profile-header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .avatar-wrap {
-      position: relative;
-      width: 112px;
-      height: 112px;
-      margin: 0 auto 12px;
-    }
-
-    .avatar-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 3px solid var(--card-bg);
-      box-shadow: var(--shadow);
-      background: #e2e8f0;
-    }
-
-    .heart-badge {
-      position: absolute;
-      right: 2px;
-      bottom: 2px;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      box-shadow: var(--shadow);
-    }
-
-    .shop-name {
-      font-size: 24px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .shop-desc {
-      font-size: 14px;
-      color: var(--text-sub);
-      margin-bottom: 14px;
-    }
-
-    .social-row {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .social-pill {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--card-border);
-      background: var(--card-bg);
-      color: var(--text-main);
-      font-size: 13px;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-    }
-
-    .pill-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 24px;
-      padding: 16px 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
-    }
-
-    .hours-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .hour-box {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 999px;
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      box-shadow: var(--shadow);
-    }
-
-    .nav-row-card {
-      width: 100%;
-      text-align: left;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 22px;
-      padding: 15px 20px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: var(--text-main);
-      cursor: pointer;
-      box-shadow: var(--shadow);
-    }
-
-    .nav-row-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .page-section {
-      display: none;
-    }
-
-    .page-section.active {
-      display: block;
-    }
-
-    .section-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .chip {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--card-border);
-      background: var(--card-bg);
-      color: var(--text-main);
-      font-size: 13px;
+      background: #FFFFFF;
+      border: 2px solid #FF9EC9;
+      box-shadow: 0 2px 6px rgba(138, 75, 108, 0.28);
       cursor: pointer;
     }
-
-    .chip.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    .work-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    .work-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      padding: 12px;
-    }
-
-    .work-card img {
-      width: 100%;
-      height: 160px;
-      object-fit: cover;
-      border-radius: 14px;
-      margin-bottom: 10px;
-      background: #e2e8f0;
-    }
-
-    .btn {
-      padding: 8px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--card-border);
-      background: var(--accent-soft);
-      color: var(--text-main);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .queue-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 16px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      margin-bottom: 10px;
-      box-shadow: var(--shadow);
-    }
-
-    .badge {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      width: 100%;
-      max-width: 620px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--bg-color);
-      border: 1px solid var(--card-border);
-      border-radius: 24px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--card-border);
-      background: var(--card-bg);
-      color: var(--text-main);
-      margin-bottom: 10px;
-      font-size: 14px;
-    }
-
-    .bottom-nav {
-      position: fixed;
-      left: 50%;
-      bottom: 16px;
-      transform: translateX(-50%);
-      background: var(--nav-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 999px;
-      padding: 8px 18px;
-      display: flex;
-      gap: 24px;
-      box-shadow: 0 12px 30px rgba(30, 41, 59, 0.14);
-      z-index: 30;
-    }
-
-    .nav-tab {
-      border: none;
-      background: transparent;
-      color: var(--text-sub);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .nav-tab.active {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .toast {
-      position: fixed;
-      top: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1e293b;
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      display: none;
-      z-index: 90;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body>
-  <div id="toast" class="toast"></div>
+<body class="min-h-screen pb-32 antialiased relative overflow-x-hidden">
 
-  <div class="container">
-    <div class="top-bar">
-      <button class="icon-btn" onclick="toggleDarkMode()" title="สลับโหมดมืด/สว่าง">🌙</button>
-      <button class="icon-btn" onclick="openAdminModal()" title="ระบบหลังบ้านแอดมิน">👤</button>
+  <!-- Soft Snowfall Canvas Background -->
+  <canvas id="snowCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Toast Message Box -->
+  <div id="toastBox" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 transition-all duration-300">
+    <div class="bg-[#6D3854] text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 border border-[#FFBCE6]">
+      <span class="w-2 h-2 rounded-full bg-[#FF8EC7]"></span>
+      <span id="toastText">บันทึกเรียบร้อย</span>
     </div>
+  </div>
 
-    <div class="profile-header">
-      <div class="avatar-wrap">
-        <img id="shopAvatar" src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=300&auto=format&fit=crop&q=60" alt="Profile" />
-        <div class="heart-badge">♥</div>
+  <!-- Top Controls -->
+  <div class="relative z-10 max-w-xl mx-auto px-5 pt-6 flex items-center justify-between">
+    <button onclick="toggleDarkMode()" title="สลับโหมดมืด/สว่าง"
+      class="w-10 h-10 rounded-full card-outline flex items-center justify-center shadow-sm active:scale-95 text-[#8A4B6C] dark:text-pink-300">
+      <i data-lucide="moon" id="themeIcon" class="w-4 h-4"></i>
+    </button>
+    <button onclick="openAdminModal()" title="ระบบหลังบ้าน (Admin)"
+      class="w-10 h-10 rounded-full card-outline flex items-center justify-center shadow-sm active:scale-95 text-[#8A4B6C] dark:text-pink-300">
+      <i data-lucide="user" class="w-4 h-4"></i>
+    </button>
+  </div>
+
+  <!-- Profile Header -->
+  <header class="relative z-10 max-w-xl mx-auto px-5 pt-2 pb-5 text-center">
+    <div class="relative inline-block mb-3 group">
+      <div class="w-28 h-28 rounded-full p-1 bg-white dark:bg-[#3A1B2E] border-2 border-[#FFBCE6] dark:border-[#833D64] shadow-md mx-auto overflow-hidden flex items-center justify-center">
+        <img id="storeAvatar" src="" alt="Store Avatar" class="w-full h-full object-cover rounded-full" onerror="this.src=defaultAvatar" />
       </div>
-      <h1 id="shopName" class="shop-name">ChalinBunny</h1>
-      <p id="shopDesc" class="shop-desc">รับทำป้าย/ตารางชีต เว็บสำเร็จและเซิร์ฟดิสสำเร็จ</p>
-      <div class="social-row">
-        <button class="social-pill" onclick="copyText('fb')">Facebook</button>
-        <button class="social-pill" onclick="copyText('line')">LINE</button>
-        <button class="social-pill" onclick="copyText('discord')">Discord</button>
-      </div>
+      <!-- Quick Change Avatar Button (opens admin avatar tab) -->
+      <button onclick="openAdminModal('home')" title="เปลี่ยนรูปร้าน"
+        class="absolute bottom-1 right-1 w-7 h-7 rounded-full bg-white dark:bg-[#3A1B2E] border border-[#FFBCE6] dark:border-[#833D64] flex items-center justify-center shadow-sm hover:scale-110 transition">
+        <span class="text-[#FF7EB9] text-xs">♥</span>
+      </button>
     </div>
+    <h1 id="storeName" class="text-xl font-bold tracking-wide uppercase text-[#6D3854] dark:text-pink-100">LOMNHAO STORE</h1>
+    <p id="storeBio" class="text-xs text-[#9C6280] dark:text-pink-300/80 mt-1">รับทำป้าย / ตารางชีต / เว็บสำเร็จรูป & งานออกแบบครบวงจร</p>
 
-    <!-- หน้า HOME -->
-    <section id="page-home" class="page-section active">
-      <div class="hours-grid">
-        <div class="hour-box">
-          <span>☀️</span>
-          <div>
-            <div style="font-size:12px;color:var(--text-sub);">เปิด</div>
-            <strong id="openTime">10:00 น.</strong>
+    <!-- Social Icons -->
+    <div id="socialLinksContainer" class="flex items-center justify-center gap-3 mt-4"></div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="relative z-10 max-w-xl mx-auto px-4">
+
+    <!-- PAGE 1: HOME -->
+    <section id="page-home" class="space-y-3.5">
+      <!-- Open / Close Hours -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="card-outline rounded-[28px] px-4 py-3.5 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl icon-box flex items-center justify-center shrink-0">
+            <i data-lucide="sun" class="w-5 h-5"></i>
+          </div>
+          <div class="text-left">
+            <div class="text-xs text-[#9C6280] dark:text-pink-300/75">เปิด</div>
+            <div id="homeOpenTime" class="text-base font-medium leading-tight mt-0.5">10:00 น.</div>
           </div>
         </div>
-        <div class="hour-box">
-          <span>🌙</span>
-          <div>
-            <div style="font-size:12px;color:var(--text-sub);">ปิด</div>
-            <strong id="closeTime">00:00 น.</strong>
+        <div class="card-outline rounded-[28px] px-4 py-3.5 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl icon-box flex items-center justify-center shrink-0">
+            <i data-lucide="moon" class="w-5 h-5"></i>
+          </div>
+          <div class="text-left">
+            <div class="text-xs text-[#9C6280] dark:text-pink-300/75">ปิด</div>
+            <div id="homeCloseTime" class="text-base font-medium leading-tight mt-0.5">00:00 น.</div>
           </div>
         </div>
       </div>
 
-      <div class="pill-card">
-        <div id="welcomeTitle" style="font-weight:700;margin-bottom:4px;">Welcome ようこそ</div>
-        <div id="welcomeBody" style="font-size:14px;color:var(--text-sub);">หากสนใจสั่งหรือสอบถามทักแชทได้เลยนะค้าบ</div>
+      <!-- Welcome Card -->
+      <div class="card-outline rounded-[28px] px-6 py-5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="homeWelcomeTitle" class="text-base font-medium">Welcome ようこそ</h2>
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#FFE4F1] dark:bg-[#4D223B] text-[#C24B85] dark:text-pink-300 font-medium">
+            ❄ เปิดรับคิวงาน
+          </span>
+        </div>
+        <p id="homeWelcomeDesc" class="text-sm text-[#8A4B6C] dark:text-pink-200/90 mt-1.5">
+          หากสนใจสั่งหรือสอบถามทักแชทได้เลยนะค้าบ
+        </p>
       </div>
 
-      <button class="nav-row-card" onclick="switchPage('queue')">
-        <div class="nav-row-left">
-          <span>📋</span>
-          <div>
-            <div style="font-weight:700;">Check Queue</div>
-            <div style="font-size:13px;color:var(--text-sub);">ตรวจคิวงาน</div>
+      <!-- PASTEL MUSIC PLAYER CARD (ดีไซน์ตามภาพ melody ♡) -->
+      <div class="card-outline rounded-[30px] p-3.5 flex items-center gap-3.5 bg-white/95 dark:bg-[#321727]/95">
+        <!-- Square Rounded Album Cover -->
+        <div class="w-20 h-20 rounded-[20px] overflow-hidden border border-[#FFD6EB] dark:border-[#693351] shrink-0 bg-[#FFF0F7] shadow-xs">
+          <img id="musicCover" src="" alt="Track Cover" class="w-full h-full object-cover" onerror="this.src=defaultMusicCover" />
+        </div>
+
+        <!-- Track Info & Controls -->
+        <div class="flex-1 min-w-0 pr-1">
+          <!-- Title -->
+          <div class="flex items-center justify-center gap-1.5 text-sm font-semibold text-[#8A4B6C] dark:text-pink-200 truncate">
+            <span id="musicTitle" class="truncate">melody ♡</span>
+          </div>
+
+          <!-- Buttons Row: Prev, Play/Pause Circle (#FF9EC9), Next, Repeat -->
+          <div class="flex items-center justify-center gap-4 my-2">
+            <button onclick="prevTrack()" title="เพลงก่อนหน้า" class="text-[#9E5A7B] dark:text-pink-300 hover:scale-110 transition active:scale-95">
+              <i data-lucide="skip-back" class="w-4 h-4"></i>
+            </button>
+            <button onclick="togglePlayMusic()" id="playPauseBtn" title="เล่น / หยุดเพลง"
+              class="w-10 h-10 rounded-full bg-[#FF9EC9] hover:bg-[#ff8bc0] text-[#6D3854] flex items-center justify-center shadow-sm hover:scale-105 transition active:scale-95">
+              <i data-lucide="play" id="playPauseIcon" class="w-4 h-4 fill-current"></i>
+            </button>
+            <button onclick="nextTrack()" title="เพลงถัดไป" class="text-[#D48CB0] dark:text-pink-400/75 hover:text-[#9E5A7B] hover:scale-110 transition active:scale-95">
+              <i data-lucide="skip-forward" class="w-4 h-4"></i>
+            </button>
+            <button onclick="toggleRepeatMusic()" id="repeatBtn" title="เล่นวนซ้ำ"
+              class="text-[#FF9EC9] hover:scale-110 transition active:scale-95">
+              <i data-lucide="repeat" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Progress Bar & Timestamps -->
+          <div class="flex items-center gap-2 text-[11px] font-medium text-[#9E5A7B] dark:text-pink-300/80">
+            <span id="musicCurrentTime" class="w-8 text-right tabular-nums">0:00</span>
+            <input type="range" id="musicProgress" min="0" max="100" value="0" oninput="seekMusic(this.value)"
+              class="pink-slider flex-1 cursor-pointer" />
+            <span id="musicDuration" class="w-9 tabular-nums">2:45</span>
           </div>
         </div>
-        <span>›</span>
+      </div>
+
+      <!-- Home Action Buttons -->
+      <div id="homeButtonsList" class="space-y-3"></div>
+
+      <!-- Customer Review Summary Card -->
+      <div onclick="switchTab('credit')" class="card-outline rounded-[28px] px-6 py-5 cursor-pointer">
+        <div class="flex items-center gap-2 text-base font-medium">
+          <i data-lucide="heart" class="w-4 h-4 text-[#FF7EB9] fill-[#FF7EB9]"></i>
+          <span>รีวิวจากลูกค้า</span>
+        </div>
+        <div class="mt-3 flex items-baseline justify-between">
+          <div>
+            <span id="homeAvgRating" class="text-3xl font-semibold">5.0</span><span class="text-sm text-[#9C6280] dark:text-pink-300/75 ml-0.5">/5</span>
+          </div>
+          <span class="text-xs text-[#9C6280] dark:text-pink-300/75 flex items-center gap-1">
+            ดูรีวิวทั้งหมด (<span id="homeReviewCount">0</span>) <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: QUEUE -->
+    <section id="page-queue" class="hidden space-y-4">
+      <div class="px-1">
+        <h2 class="text-xl font-bold">Check Queue</h2>
+        <p class="text-xs text-[#9C6280] dark:text-pink-300/80 mt-0.5">ตรวจเช็กสถานะคิวงานปัจจุบัน</p>
+      </div>
+
+      <div class="card-outline rounded-full px-4 py-2.5 flex items-center gap-2.5">
+        <i data-lucide="search" class="w-4 h-4 text-[#C284A3]"></i>
+        <input type="text" id="queueSearchInput" oninput="renderQueue()" placeholder="ค้นหาชื่อลูกค้า / รายละเอียดงาน..."
+          class="w-full bg-transparent text-sm focus:outline-none placeholder-[#C284A3]/70" />
+      </div>
+
+      <div id="queueStatusFilters" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      <div id="queueListContainer" class="space-y-2.5"></div>
+    </section>
+
+    <!-- PAGE 3: GROUP / EXAMPLES -->
+    <section id="page-group" class="hidden space-y-4">
+      <div class="px-1">
+        <h2 id="groupPageTitle" class="text-xl font-bold">รวมตัวอย่างงาน & เรทราคา</h2>
+        <p id="groupPageSubtitle" class="text-xs text-[#9C6280] dark:text-pink-300/80 mt-0.5">สนใจรายการไหนกดดูตัวอย่างได้เลย</p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="scrollCategories(-150)" class="w-8 h-8 rounded-full card-outline flex items-center justify-center shrink-0">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+        </button>
+        <div id="groupCategoriesBar" class="flex gap-2 overflow-x-auto no-scrollbar py-1 flex-1"></div>
+        <button onclick="scrollCategories(150)" class="w-8 h-8 rounded-full card-outline flex items-center justify-center shrink-0">
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="text-xs text-[#9C6280] dark:text-pink-300/80 px-1"><span id="groupItemCount">0</span> Items</div>
+      <div id="groupGridContainer" class="grid grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- PAGE 4: CREDIT / REVIEWS -->
+    <section id="page-credit" class="hidden space-y-4">
+      <div class="px-1">
+        <h2 class="text-xl font-bold">จิ้มคำว่า ‘เขียนรีวิว’ เพื่อรีวิวค้าบ</h2>
+        <p class="text-xs text-[#9C6280] dark:text-pink-300/80 mt-0.5">Thanks for your review! It means a lot. ♡</p>
+      </div>
+
+      <div class="card-outline rounded-[28px] p-5 flex items-center gap-5">
+        <div class="text-center shrink-0 pr-3 border-r border-[#FFD6EB] dark:border-[#693351]">
+          <div id="creditBigScore" class="text-4xl font-bold">5.0</div>
+          <div class="text-sm tracking-widest mt-1 text-[#FF7EB9]">♥♥♥♥♥</div>
+          <div class="text-[11px] text-[#9C6280] dark:text-pink-300/80 mt-1">รีวิวทั้งหมด <span id="creditTotalCount">0</span> รายการ</div>
+        </div>
+        <div id="creditBarsContainer" class="flex-1 space-y-1.5 text-xs"></div>
+      </div>
+
+      <button onclick="openReviewModal()"
+        class="w-full py-3 rounded-full bg-[#FFD6EA] hover:bg-[#ffc4e1] text-[#6D3854] font-medium text-sm transition shadow-sm">
+        เขียนรีวิว
       </button>
 
-      <button class="nav-row-card" onclick="switchPage('group')">
-        <div class="nav-row-left">
-          <span>♡</span>
-          <div>
-            <div style="font-weight:700;">ตัวอย่างงานป้าย & เรทราคา</div>
-            <div style="font-size:13px;color:var(--text-sub);">จิ้มเพื่อดูตัวอย่างงาน เพลง และลิงก์เพิ่ม</div>
-          </div>
-        </div>
-        <span>›</span>
+      <div id="reviewsListContainer" class="space-y-3"></div>
+    </section>
+
+  </main>
+
+  <!-- Floating Bottom Nav -->
+  <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md">
+    <div class="card-outline rounded-full px-4 py-2.5 shadow-lg flex items-center justify-around">
+      <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center gap-0.5 text-[#6D3854] dark:text-pink-200 font-medium">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span class="text-[11px]">Home</span>
       </button>
-    </section>
-
-    <!-- หน้า QUEUE -->
-    <section id="page-queue" class="page-section">
-      <h2 class="section-title">เช็กคิวงาน (Queue)</h2>
-      <div id="queueList"></div>
-    </section>
-
-    <!-- หน้า GROUP -->
-    <section id="page-group" class="page-section">
-      <h2 class="section-title">ตัวอย่างงาน & เรทราคา (Group)</h2>
-      <div id="categoryChips" class="filter-row"></div>
-      <div id="workGrid" class="work-grid"></div>
-    </section>
-
-    <!-- หน้า CREDIT -->
-    <section id="page-credit" class="page-section">
-      <h2 class="section-title">รีวิวลูกค้า (Credit)</h2>
-      <div id="creditList"></div>
-    </section>
-  </div>
-
-  <!-- โมดอลดูรายละเอียดผลงาน -->
-  <div id="workModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('workModal')">
-    <div class="modal-box" id="workModalContent"></div>
-  </div>
-
-  <!-- โมดอลระบบหลังบ้าน -->
-  <div id="adminModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('adminModal')">
-    <div class="modal-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <h3>ระบบหลังบ้าน (Admin CMS)</h3>
-        <button class="btn" onclick="closeModal('adminModal')">ปิด</button>
-      </div>
-
-      <div id="adminLoginBox">
-        <p style="font-size:13px;color:var(--text-sub);margin-bottom:8px;">กรอกรหัสผ่านแอดมิน (เริ่มต้น: 1234)</p>
-        <input id="adminPassInput" type="password" placeholder="รหัสผ่าน" />
-        <button class="btn btn-primary" onclick="loginAdmin()">เข้าสู่ระบบหลังบ้าน</button>
-      </div>
-
-      <div id="adminPanelBox" style="display:none;">
-        <div class="filter-row">
-          <button class="chip active" onclick="switchAdminTab('shop', this)">ตั้งค่าร้าน & ธีม</button>
-          <button class="chip" onclick="switchAdminTab('queue', this)">คิวงาน</button>
-          <button class="chip" onclick="switchAdminTab('group', this)">Group (รูป/ลิงก์/เพลง)</button>
-          <button class="chip" onclick="switchAdminTab('credit', this)">รีวิว</button>
-        </div>
-
-        <div id="admin-tab-shop">
-          <label>ชื่อร้าน</label>
-          <input id="inpShopName" type="text" />
-          <label>คำอธิบายใต้ชื่อ</label>
-          <input id="inpShopDesc" type="text" />
-          <label>ลิงก์รูปโปรไฟล์</label>
-          <input id="inpShopAvatar" type="text" />
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div>
-              <label>เวลาเปิด</label>
-              <input id="inpOpenTime" type="text" />
-            </div>
-            <div>
-              <label>เวลาปิด</label>
-              <input id="inpCloseTime" type="text" />
-            </div>
-          </div>
-          <label>ธีมสี</label>
-          <select id="inpTheme">
-            <option value="default">ฟ้าพาสเทล</option>
-            <option value="theme-pink">ชมพูพาสเทล</option>
-            <option value="theme-purple">ม่วงพาสเทล</option>
-            <option value="theme-mint">เขียวมินต์</option>
-          </select>
-          <button class="btn btn-primary" onclick="saveShopSettings()">บันทึกการตั้งค่าร้าน</button>
-        </div>
-
-        <div id="admin-tab-queue" style="display:none;">
-          <input id="inpQueueName" type="text" placeholder="ชื่อลูกค้า / รายการงาน" />
-          <select id="inpQueueStatus">
-            <option value="รอคิว">รอคิว</option>
-            <option value="ร่างภาพ">ร่างภาพ</option>
-            <option value="เช็กงาน">เช็กงาน</option>
-            <option value="ลงสี">ลงสี</option>
-            <option value="เสร็จแล้ว">เสร็จแล้ว</option>
-          </select>
-          <button class="btn btn-primary" onclick="addQueueItem()">+ เพิ่มคิวงาน</button>
-          <div id="adminQueueList" style="margin-top:12px;"></div>
-        </div>
-
-        <div id="admin-tab-group" style="display:none;">
-          <input id="inpWorkTitle" type="text" placeholder="ชื่อแพ็กเกจ / ตัวอย่างงาน" />
-          <input id="inpWorkCat" type="text" placeholder="หมวดหมู่ เช่น ป้ายร้าน, ตารางชีต" />
-          <input id="inpWorkPrice" type="text" placeholder="ราคา เช่น ฿59" />
-          <textarea id="inpWorkDesc" rows="2" placeholder="รายละเอียดผลงาน"></textarea>
-
-          <div style="margin-bottom:8px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <label style="margin:0;">ลิงก์รูปตัวอย่าง (ใส่ได้หลายรูป)</label>
-              <button type="button" class="btn" onclick="addImageField()">+ เพิ่มช่องรูป</button>
-            </div>
-            <div id="workImagesContainer"></div>
-          </div>
-
-          <input id="inpExtraLinkLabel" type="text" placeholder="ข้อความปุ่มลิงก์ตัวอย่างเพิ่ม เช่น ดูตัวอย่างเต็มใน Drive" />
-          <input id="inpExtraLinkUrl" type="text" placeholder="ลิงก์ตัวอย่างเพิ่มเติม (https://...)" />
-          <input id="inpAudioUrl" type="text" placeholder="ลิงก์ไฟล์เพลงประกอบ (.mp3 / .wav / .ogg)" />
-
-          <button class="btn btn-primary" onclick="addWorkItem()">+ บันทึกรายการใน Group</button>
-          <div id="adminWorkList" style="margin-top:12px;"></div>
-        </div>
-
-        <div id="admin-tab-credit" style="display:none;">
-          <input id="inpCreditName" type="text" placeholder="ชื่อผู้รีวิว" />
-          <textarea id="inpCreditText" rows="2" placeholder="ข้อความรีวิว"></textarea>
-          <button class="btn btn-primary" onclick="addCreditItem()">+ เพิ่มรีวิว</button>
-          <div id="adminCreditList" style="margin-top:12px;"></div>
-        </div>
-      </div>
+      <button onclick="switchTab('queue')" data-tab="queue" class="nav-btn flex flex-col items-center gap-0.5 text-[#C284A3]">
+        <i data-lucide="list-checks" class="w-5 h-5"></i>
+        <span class="text-[11px]">Queue</span>
+      </button>
+      <button onclick="switchTab('group')" data-tab="group" class="nav-btn flex flex-col items-center gap-0.5 text-[#C284A3]">
+        <i data-lucide="layout-grid" class="w-5 h-5"></i>
+        <span class="text-[11px]">Group</span>
+      </button>
+      <button onclick="switchTab('credit')" data-tab="credit" class="nav-btn flex flex-col items-center gap-0.5 text-[#C284A3]">
+        <i data-lucide="heart" class="w-5 h-5"></i>
+        <span class="text-[11px]">Credit</span>
+      </button>
     </div>
-  </div>
-
-  <!-- แถบเมนูลอยด้านล่าง -->
-  <nav class="bottom-nav">
-    <button class="nav-tab active" data-page="home" onclick="switchPage('home')">
-      <span>🏠</span><span>Home</span>
-    </button>
-    <button class="nav-tab" data-page="queue" onclick="switchPage('queue')">
-      <span>📋</span><span>Queue</span>
-    </button>
-    <button class="nav-tab" data-page="group" onclick="switchPage('group')">
-      <span>⊞</span><span>Group</span>
-    </button>
-    <button class="nav-tab" data-page="credit" onclick="switchPage('credit')">
-      <span>♡</span><span>Credit</span>
-    </button>
   </nav>
 
+  <!-- Hidden HTML5 Audio Element for Custom MP3 URLs/Uploads -->
+  <audio id="htmlAudioPlayer" preload="metadata"></audio>
+
+  <!-- Write Review Modal -->
+  <div id="reviewModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-[#FFF9FC] dark:bg-[#2C1523] border border-[#FFBCE6] dark:border-[#693351] rounded-3xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base">เขียนรีวิวให้ร้านค้า</h3>
+        <button onclick="closeReviewModal()" class="p-1.5 rounded-full hover:bg-pink-100 dark:hover:bg-pink-950">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div>
+        <label class="text-xs text-[#9C6280] block mb-1">ชื่อของคุณ</label>
+        <input type="text" id="revName" placeholder="เช่น :3 หรือชื่อเล่น"
+          class="w-full px-3.5 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-sm" />
+      </div>
+      <div>
+        <label class="text-xs text-[#9C6280] block mb-1">ให้คะแนนหัวใจ (1 - 5)</label>
+        <select id="revStars" class="w-full px-3.5 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-sm">
+          <option value="5">♥♥♥♥♥ (5 ดวง)</option>
+          <option value="4">♥♥♥♥ (4 ดวง)</option>
+          <option value="3">♥♥♥ (3 ดวง)</option>
+          <option value="2">♥♥ (2 ดวง)</option>
+          <option value="1">♥ (1 ดวง)</option>
+        </select>
+      </div>
+      <div>
+        <label class="text-xs text-[#9C6280] block mb-1">ข้อความรีวิว</label>
+        <textarea id="revText" rows="3" placeholder="งานไวมากคับ น่ารักมาก >—<"
+          class="w-full px-3.5 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-sm"></textarea>
+      </div>
+      <button onclick="submitReview()" class="w-full py-2.5 rounded-full bg-[#FF8EC7] text-white font-medium text-sm shadow-sm">
+        ส่งรีวิว
+      </button>
+    </div>
+  </div>
+
+  <!-- ADMIN MODAL -->
+  <div id="adminModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden items-center justify-center p-3">
+    <div class="bg-[#FFF9FC] dark:bg-[#26121E] border border-[#FFBCE6] dark:border-[#693351] rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <!-- Admin Header -->
+      <div class="px-5 py-4 border-b border-[#FFD6EB] dark:border-[#572943] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FF8EC7]"></span>
+          <h3 class="font-bold text-base">ระบบหลังบ้าน LOMNHAO STORE</h3>
+        </div>
+        <button onclick="closeAdminModal()" class="p-1.5 rounded-full hover:bg-pink-100 dark:hover:bg-pink-950">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Admin Login View -->
+      <div id="adminLoginBox" class="p-6 space-y-4 text-center">
+        <p class="text-sm text-[#8A4B6C] dark:text-pink-200">กรอกรหัสผ่านผู้ดูแลระบบ (รหัสเริ่มต้น: <b>1234</b>)</p>
+        <input type="password" id="adminPassInput" onkeydown="if(event.key==='Enter') checkAdminLogin()" placeholder="••••"
+          class="max-w-xs mx-auto w-full text-center px-4 py-2.5 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-base" />
+        <div>
+          <button onclick="checkAdminLogin()" class="px-8 py-2.5 rounded-full bg-[#FF8EC7] text-white text-sm font-medium shadow-sm">
+            เข้าสู่ระบบหลังบ้าน
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Dashboard Content -->
+      <div id="adminDashboardBox" class="hidden flex-1 flex flex-col overflow-hidden">
+        <!-- Admin Tabs -->
+        <div class="flex gap-1.5 px-4 py-2.5 bg-[#FFF0F7] dark:bg-[#321727] border-b border-[#FFD6EB] dark:border-[#572943] overflow-x-auto no-scrollbar text-xs shrink-0">
+          <button onclick="switchAdminTab('home')" data-atab="home" class="atab-btn px-3.5 py-1.5 rounded-full bg-[#FF8EC7] text-white font-medium whitespace-nowrap">1. รูปร้าน & หน้าแรก</button>
+          <button onclick="switchAdminTab('music')" data-atab="music" class="atab-btn px-3.5 py-1.5 rounded-full bg-white dark:bg-[#3A1B2E] text-[#8A4B6C] dark:text-pink-200 whitespace-nowrap">2. เครื่องเล่นเพลง</button>
+          <button onclick="switchAdminTab('queue')" data-atab="queue" class="atab-btn px-3.5 py-1.5 rounded-full bg-white dark:bg-[#3A1B2E] text-[#8A4B6C] dark:text-pink-200 whitespace-nowrap">3. คิวงาน & สถานะ</button>
+          <button onclick="switchAdminTab('group')" data-atab="group" class="atab-btn px-3.5 py-1.5 rounded-full bg-white dark:bg-[#3A1B2E] text-[#8A4B6C] dark:text-pink-200 whitespace-nowrap">4. ตัวอย่างงาน & Drive</button>
+          <button onclick="switchAdminTab('credit')" data-atab="credit" class="atab-btn px-3.5 py-1.5 rounded-full bg-white dark:bg-[#3A1B2E] text-[#8A4B6C] dark:text-pink-200 whitespace-nowrap">5. รีวิวลูกค้า</button>
+        </div>
+
+        <!-- Admin Scrollable Body -->
+        <div class="p-5 overflow-y-auto space-y-5 flex-1 text-sm">
+
+          <!-- ADMIN TAB 1: AVATAR, HOME & LINK BUTTONS -->
+          <div id="atab-home" class="space-y-5">
+            <!-- เปลี่ยนรูปร้านเองได้ทั้งอัปโหลดไฟล์และใส่ลิงก์ -->
+            <div class="p-4 rounded-2xl bg-[#FFF0F7] dark:bg-[#321727] space-y-3 border border-[#FFBCE6] dark:border-[#693351]">
+              <h4 class="font-semibold text-sm">เปลี่ยนรูปร้าน & ข้อมูลโปรไฟล์</h4>
+              <div class="flex flex-col sm:flex-row items-center gap-4">
+                <img id="admAvatarPreview" src="" alt="Preview" class="w-20 h-20 rounded-full object-cover border-2 border-[#FF8EC7] bg-white shrink-0" />
+                <div class="flex-1 w-full space-y-2">
+                  <label class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FF8EC7] text-white text-xs font-medium cursor-pointer hover:bg-[#ff79bd] transition">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                    <span>เลือกรูปโปรไฟล์ร้านจากเครื่อง</span>
+                    <input type="file" accept="image/*" onchange="uploadStoreAvatar(this)" class="hidden" />
+                  </label>
+                  <div>
+                    <label class="text-[11px] text-[#9C6280] block">หรือวางลิงก์รูปโปรไฟล์ (URL)</label>
+                    <input type="text" id="admStoreAvatar" oninput="document.getElementById('admAvatarPreview').src=this.value||defaultAvatar"
+                      class="w-full mt-0.5 px-3 py-1.5 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <div>
+                  <label class="text-xs text-[#9C6280]">ชื่อร้าน</label>
+                  <input type="text" id="admStoreName" class="w-full mt-1 px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E]" />
+                </div>
+                <div>
+                  <label class="text-xs text-[#9C6280]">คำโปรยใต้ชื่อร้าน</label>
+                  <input type="text" id="admStoreBio" class="w-full mt-1 px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E]" />
+                </div>
+                <div>
+                  <label class="text-xs text-[#9C6280]">เวลาเปิด</label>
+                  <input type="text" id="admOpenTime" class="w-full mt-1 px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E]" />
+                </div>
+                <div>
+                  <label class="text-xs text-[#9C6280]">เวลาปิด</label>
+                  <input type="text" id="admCloseTime" class="w-full mt-1 px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E]" />
+                </div>
+                <div>
+                  <label class="text-xs text-[#9C6280]">หัวข้อการ์ดต้อนรับ</label>
+                  <input type="text" id="admWelcomeTitle" class="w-full mt-1 px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E]" />
+                </div>
+                <div>
+                  <label class="text-xs text-[#9C6280]">ข้อความการ์ดต้อนรับ</label>
+                  <input type="text" id="admWelcomeDesc" class="w-full mt-1 px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E]" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                <div>
+                  <label class="text-xs text-[#9C6280]">ลิงก์ Facebook</label>
+                  <input type="text" id="admFbUrl" placeholder="https://facebook.com/..." class="w-full mt-1 px-3 py-1.5 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                </div>
+                <div>
+                  <label class="text-xs text-[#9C6280]">ลิงก์ LINE</label>
+                  <input type="text" id="admLineUrl" placeholder="https://line.me/..." class="w-full mt-1 px-3 py-1.5 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                </div>
+                <div>
+                  <label class="text-xs text-[#9C6280]">ลิงก์ Discord</label>
+                  <input type="text" id="admDiscordUrl" placeholder="https://discord.gg/..." class="w-full mt-1 px-3 py-1.5 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                </div>
+              </div>
+              <button onclick="saveHomeGeneral()" class="px-5 py-2 rounded-full bg-[#FF8EC7] text-white text-xs font-medium shadow-sm">
+                บันทึกข้อมูลโปรไฟล์ & หน้าแรก
+              </button>
+            </div>
+
+            <!-- จัดการปุ่มเมนูหน้าแรก -->
+            <div class="p-4 rounded-2xl bg-white dark:bg-[#321727] space-y-3 border border-[#FFBCE6] dark:border-[#693351]">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h4 class="font-semibold text-sm">จัดการปุ่มเมนูหน้าแรก (จิ้มแล้วเด้งไปที่ลิงก์)</h4>
+                  <p class="text-xs text-[#9C6280]">แก้ไขหัวข้อ ข้อความย่อย ไอคอน และใส่ลิงก์ปลายทางของแต่ละปุ่ม</p>
+                </div>
+                <button onclick="addHomeButton()" class="px-3.5 py-1.5 rounded-full bg-[#FF8EC7] text-white text-xs font-medium shrink-0">
+                  + เพิ่มปุ่มใหม่
+                </button>
+              </div>
+              <div id="admHomeButtonsContainer" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <!-- ADMIN TAB 2: MUSIC PLAYER MANAGEMENT -->
+          <div id="atab-music" class="hidden space-y-4">
+            <div class="p-4 rounded-2xl bg-[#FFF0F7] dark:bg-[#321727] space-y-3 border border-[#FFBCE6] dark:border-[#693351]">
+              <h4 class="font-semibold text-sm">เพิ่มเพลงใหม่ลงเครื่องเล่นหน้าเว็บ</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="text-xs text-[#9C6280]">ชื่อเพลง</label>
+                  <input type="text" id="mTitle" placeholder="เช่น melody ♡" class="w-full mt-1 px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                </div>
+                <div>
+                  <label class="text-xs text-[#9C6280]">รูปแบบเสียงเพลง</label>
+                  <select id="mType" onchange="toggleMusicSourceInput()" class="w-full mt-1 px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs">
+                    <option value="synth">ทำนองกล่องดนตรีพาสเทลในตัว (เล่นได้ทันที)</option>
+                    <option value="url">ใส่ลิงก์ไฟล์เพลง (.mp3 / Audio URL)</option>
+                  </select>
+                </div>
+                <div id="mUrlBox" class="hidden sm:col-span-2">
+                  <label class="text-xs text-[#9C6280]">ลิงก์ไฟล์เสียง MP3 หรืออัปโหลดไฟล์เสียงจากเครื่อง</label>
+                  <div class="flex gap-2 mt-1">
+                    <input type="url" id="mAudioUrl" placeholder="https://example.com/song.mp3" class="flex-1 px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                    <label class="px-3 py-2 rounded-xl bg-[#FFD6EA] text-[#6D3854] text-xs font-medium cursor-pointer shrink-0">
+                      อัปโหลด MP3
+                      <input type="file" accept="audio/*" onchange="uploadAudioFile(this)" class="hidden" />
+                    </label>
+                  </div>
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="text-xs text-[#9C6280]">รูปปกเพลง (URL หรืออัปโหลดจากเครื่อง)</label>
+                  <div class="flex gap-2 mt-1">
+                    <input type="text" id="mCoverUrl" placeholder="วางลิงก์รูปปกเพลง..." class="flex-1 px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                    <label class="px-3 py-2 rounded-xl bg-[#FFD6EA] text-[#6D3854] text-xs font-medium cursor-pointer shrink-0">
+                      เลือกรูปปก
+                      <input type="file" accept="image/*" onchange="uploadMusicCover(this)" class="hidden" />
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <button onclick="addNewTrack()" class="px-5 py-2 rounded-full bg-[#FF8EC7] text-white text-xs font-medium shadow-sm">
+                + เพิ่มเพลงในเพลย์ลิสต์
+              </button>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="font-semibold text-xs text-[#9C6280]">รายการเพลงทั้งหมด (คลิกเพื่อเลือกเล่น)</h4>
+              <div id="admTracksList" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- ADMIN TAB 3: QUEUE & EDITABLE STATUSES -->
+          <div id="atab-queue" class="hidden space-y-5">
+            <div class="p-4 rounded-2xl bg-[#FFF0F7] dark:bg-[#321727] space-y-3 border border-[#FFBCE6] dark:border-[#693351]">
+              <div class="flex items-center justify-between">
+                <h4 class="font-semibold text-sm">แก้ไขคำสถานะคิวงาน</h4>
+                <button onclick="addCustomStatus()" class="px-3 py-1 rounded-full bg-[#FF8EC7] text-white text-xs">+ เพิ่มสถานะ</button>
+              </div>
+              <div id="admStatusList" class="space-y-2"></div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white dark:bg-[#321727] space-y-3 border border-[#FFBCE6] dark:border-[#693351]">
+              <h4 class="font-semibold text-sm">เพิ่มคิวงานใหม่</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <input type="text" id="newQCustomer" placeholder="ชื่อลูกค้า" class="px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-[#FFF9FC] dark:bg-[#3A1B2E] text-xs" />
+                <input type="text" id="newQDetail" placeholder="รายละเอียดงาน (เช่น ป้ายบัญชี)" class="px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-[#FFF9FC] dark:bg-[#3A1B2E] text-xs" />
+                <select id="newQStatus" class="px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-[#FFF9FC] dark:bg-[#3A1B2E] text-xs"></select>
+              </div>
+              <button onclick="addNewQueue()" class="px-5 py-2 rounded-full bg-[#FF8EC7] text-white text-xs font-medium">+ เพิ่มคิวงาน</button>
+            </div>
+
+            <div id="admQueueList" class="space-y-2"></div>
+          </div>
+
+          <!-- ADMIN TAB 4: GROUP & DRIVE LINKS -->
+          <div id="atab-group" class="hidden space-y-4">
+            <div class="p-4 rounded-2xl bg-[#FFF0F7] dark:bg-[#321727] space-y-3 border border-[#FFBCE6] dark:border-[#693351]">
+              <h4 class="font-semibold text-sm">เพิ่ม / แก้ไขรายการตัวอย่างงาน</h4>
+              <input type="hidden" id="editGroupId" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input type="text" id="gTitle" placeholder="ชื่องาน / ชื่อกลุ่ม" class="px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                <input type="text" id="gPrice" placeholder="ราคา (เช่น 99)" class="px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                <input type="text" id="gCategory" placeholder="หมวดหมู่ (เช่น ป้าย, ชีต, ตูน)" class="px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                <input type="text" id="gTag" placeholder="ป้ายมุมขวา (เช่น ยังอัพอยู่)" class="px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                <input type="url" id="gImage" placeholder="ลิงก์รูปภาพปก (URL)" class="sm:col-span-2 px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                <div class="sm:col-span-2">
+                  <label class="text-xs font-medium text-[#C24B85] dark:text-pink-300">ลิงก์ตัวอย่างงาน Google Drive (สำหรับปุ่ม Example)</label>
+                  <input type="url" id="gDriveLink" placeholder="https://drive.google.com/..." class="w-full mt-1 px-3 py-2 rounded-xl border border-[#FF8EC7] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                </div>
+              </div>
+              <button onclick="saveGroupItem()" class="px-5 py-2 rounded-full bg-[#FF8EC7] text-white text-xs font-medium">บันทึกรายการ</button>
+            </div>
+            <div id="admGroupList" class="space-y-2"></div>
+          </div>
+
+          <!-- ADMIN TAB 5: REVIEWS -->
+          <div id="atab-credit" class="hidden space-y-2">
+            <div id="admReviewList" class="space-y-2"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const STORAGE_KEY = "chalinbunny_cms_v1";
-    const defaultData = {
-      pass: "1234",
-      dark: false,
-      theme: "default",
-      shop: {
-        name: "ChalinBunny",
-        desc: "รับทำป้าย/ตารางชีต เว็บสำเร็จและเซิร์ฟดิสสำเร็จ",
-        avatar: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=300&auto=format&fit=crop&q=60",
+    // Cute Pink Bunny Mascot SVG Data URL
+    const defaultAvatar = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+        <rect width="200" height="200" fill="#FFE8F3"/>
+        <circle cx="100" cy="108" r="52" fill="#FFD1E6"/>
+        <path d="M62 75 Q52 20 75 22 Q92 24 88 72" fill="#6D3854"/>
+        <path d="M138 75 Q148 20 125 22 Q108 24 112 72" fill="#6D3854"/>
+        <path d="M52 105 C52 62 148 62 148 105 L148 145 L52 145 Z" fill="#4A253A"/>
+        <circle cx="100" cy="112" r="36" fill="#FFF5F9"/>
+        <circle cx="85" cy="110" r="9" fill="none" stroke="#8A4B6C" stroke-width="2.5"/>
+        <circle cx="115" cy="110" r="9" fill="none" stroke="#8A4B6C" stroke-width="2.5"/>
+        <line x1="94" y1="110" x2="106" y2="110" stroke="#8A4B6C" stroke-width="2.5"/>
+        <circle cx="85" cy="110" r="2.5" fill="#6D3854"/>
+        <circle cx="115" cy="110" r="2.5" fill="#6D3854"/>
+        <circle cx="75" cy="119" r="4" fill="#FF9EC9" opacity="0.6"/>
+        <circle cx="125" cy="119" r="4" fill="#FF9EC9" opacity="0.6"/>
+        <path d="M96 123 Q100 127 104 123" fill="none" stroke="#FF5C9D" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M65 165 Q100 140 135 165 L145 200 L55 200 Z" fill="#FFBCE6"/>
+      </svg>
+    `);
+
+    // Cute Anime Bunny Girl Album Cover SVG (ตามภาพ melody ♡)
+    const defaultMusicCover = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+        <defs>
+          <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFF0F7"/>
+            <stop offset="100%" stop-color="#FFD9EC"/>
+          </linearGradient>
+        </defs>
+        <rect width="200" height="200" fill="url(#bgGrad)"/>
+        <!-- Bunny Hood -->
+        <path d="M55 68 Q35 15 68 20 Q88 25 84 68" fill="#FFFFFF" stroke="#F4B8D8" stroke-width="3"/>
+        <path d="M145 68 Q165 15 132 20 Q112 25 116 68" fill="#FFFFFF" stroke="#F4B8D8" stroke-width="3"/>
+        <circle cx="100" cy="108" r="54" fill="#FFFFFF" stroke="#F4B8D8" stroke-width="3"/>
+        <!-- Hair & Face -->
+        <circle cx="100" cy="115" r="40" fill="#FFF7FA"/>
+        <path d="M62 110 C62 72 138 72 138 110 C130 92 115 95 100 105 C85 95 70 92 62 110 Z" fill="#F9E8F0"/>
+        <!-- Pink Ribbon -->
+        <path d="M88 64 L100 72 L88 80 Z" fill="#FFB3D9"/>
+        <path d="M112 64 L100 72 L112 80 Z" fill="#FFB3D9"/>
+        <circle cx="100" cy="72" r="4" fill="#FF8EC7"/>
+        <!-- Closed Happy Eyes -->
+        <path d="M78 118 Q85 123 92 118" fill="none" stroke="#8A4B6C" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M108 118 Q115 123 122 118" fill="none" stroke="#8A4B6C" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Blush & Smile -->
+        <ellipse cx="77" cy="126" rx="7" ry="4" fill="#FF9EC9" opacity="0.55"/>
+        <ellipse cx="123" cy="126" rx="7" ry="4" fill="#FF9EC9" opacity="0.55"/>
+        <path d="M97 130 Q100 133 103 130" fill="none" stroke="#C26D96" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    `);
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      document.getElementById("toastText").textContent = msg;
+      box.classList.remove("opacity-0");
+      setTimeout(() => box.classList.add("opacity-0"), 2300);
+    }
+
+    const defaultState = {
+      password: "1234",
+      profile: {
+        name: "LOMNHAO STORE",
+        bio: "รับทำป้าย / ตารางชีต / เว็บสำเร็จรูป & งานออกแบบครบวงจร",
+        avatar: defaultAvatar,
         openTime: "10:00 น.",
         closeTime: "00:00 น.",
         welcomeTitle: "Welcome ようこそ",
-        welcomeBody: "หากสนใจสั่งหรือสอบถามทักแชทได้เลยนะค้าบ",
-        fb: "ChalinBunny Shop",
-        line: "@chalinbunny",
-        discord: "chalinbunny"
+        welcomeDesc: "หากสนใจสั่งหรือสอบถามทักแชทได้เลยนะค้าบ",
+        fbUrl: "https://facebook.com",
+        lineUrl: "https://line.me",
+        discordUrl: "https://discord.com"
       },
-      queues: [
-        { id: 1, name: "คุณมายด์ — ป้ายต้อนรับ", status: "ลงสี" },
-        { id: 2, name: "คุณเมย์ — ตารางชีตออเดอร์", status: "รอคิว" }
-      ],
-      works: [
+      tracks: [
         {
-          id: 1,
-          title: "ป้ายร้านมินิมอลพาสเทล",
-          category: "ป้ายร้าน",
-          price: "฿79",
-          desc: "ไฟล์คมชัดพร้อมใช้งาน แต่งโทนสีตามร้านได้",
-          images: [
-            "https://images.unsplash.com/photo-1557683316-973673baf926?w=600&auto=format&fit=crop&q=60",
-            "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=600&auto=format&fit=crop&q=60"
-          ],
-          extraLinkLabel: "ดูตัวอย่างขนาดเต็ม",
-          extraLinkUrl: "https://example.com",
-          audioUrl: ""
+          id: "t1",
+          title: "melody ♡",
+          type: "synth",
+          melodyPreset: 0,
+          duration: 168,
+          cover: defaultMusicCover,
+          url: ""
+        },
+        {
+          id: "t2",
+          title: "sakura snow music box ❄",
+          type: "synth",
+          melodyPreset: 1,
+          duration: 145,
+          cover: defaultMusicCover,
+          url: ""
         }
       ],
-      credits: [
-        { id: 1, name: "คุณเอิร์ธ", text: "งานสวยตรงบรีฟ ส่งไวมากค่ะ แนะนำเลย!" }
+      homeButtons: [
+        {
+          id: "btn-1",
+          icon: "list-checks",
+          title: "Check Queue",
+          subtitle: "ตรวจคิวงาน",
+          actionType: "tab",
+          targetTab: "queue",
+          url: ""
+        },
+        {
+          id: "btn-2",
+          icon: "heart",
+          title: "ตัวอย่างงานป้าย",
+          subtitle: "จิ้มเพื่อดูตัวอย่างงาน",
+          actionType: "link",
+          targetTab: "group",
+          url: "https://drive.google.com"
+        },
+        {
+          id: "btn-3",
+          icon: "layout-template",
+          title: "ตัวอย่างงานชีต",
+          subtitle: "จิ้มเพื่อดูตัวอย่างงาน",
+          actionType: "link",
+          targetTab: "group",
+          url: "https://drive.google.com"
+        },
+        {
+          id: "btn-4",
+          icon: "image",
+          title: "เลือกตูน/บล็อก/ของตกแต่ง",
+          subtitle: "แคปแจ้งตามขั้นตอน",
+          actionType: "link",
+          targetTab: "group",
+          url: "https://drive.google.com"
+        }
+      ],
+      statuses: [
+        { id: "s1", label: "รอคิว", color: "#FFE8F3", text: "#9D2B63" },
+        { id: "s2", label: "ร่างภาพ", color: "#FCE7F3", text: "#831843" },
+        { id: "s3", label: "เช็คงาน", color: "#F3E8FF", text: "#6B21A8" },
+        { id: "s4", label: "ลงสี", color: "#FFE4E6", text: "#9F1239" },
+        { id: "s5", label: "เสร็จแล้ว", color: "#DCFCE7", text: "#166534" }
+      ],
+      queues: [
+        { id: "q1", customer: "คุณมายด์", detail: "ป้ายบัญชี + ป้ายรีวิว", status: "ลงสี", date: "10 Dec 2026" },
+        { id: "q2", customer: "คุณพีช", detail: "ตารางชีตเช็คคิวพาสเทล", status: "เช็คงาน", date: "10 Dec 2026" },
+        { id: "q3", customer: "คุณนัท", detail: "เว็บหน้าร้านสำเร็จรูป", status: "รอคิว", date: "10 Dec 2026" }
+      ],
+      groups: [
+        {
+          id: "g1",
+          title: "JubyJellToon",
+          price: "99",
+          category: "ตูน",
+          tag: "ยังอัพอยู่",
+          image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500&q=80",
+          driveLink: "https://drive.google.com"
+        },
+        {
+          id: "g2",
+          title: "Flavour Lab",
+          price: "389",
+          category: "บล็อก",
+          tag: "ยังอัพอยู่",
+          image: "https://images.unsplash.com/photo-1557683316-973673baf926?w=500&q=80",
+          driveLink: "https://drive.google.com"
+        }
+      ],
+      reviews: [
+        { id: "r1", name: ":3", stars: 5, text: "งานไวมากคับ น่ารักมาก >—<", date: "7 Dec 2026" },
+        { id: "r2", name: "M", stars: 5, text: "รองานไม่นานน งานสวยน่ารักงับบบ", date: "6 Dec 2026" }
       ]
     };
 
-    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || defaultData;
-    let activeCategory = "ทั้งหมด";
+    let state = JSON.parse(localStorage.getItem("lomnhao_pink_v1")) || defaultState;
+    if (!state.tracks || !state.tracks.length) state.tracks = defaultState.tracks;
+
+    let activeQueueFilter = "ทั้งหมด";
+    let activeGroupCategory = "ทั้งหมด";
     let isAdminLoggedIn = false;
-    let currentAudio = null;
-    let playingWorkId = null;
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.style.display = "block";
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2000);
-    }
-
-    function applyThemeAndShop() {
-      document.body.classList.toggle("dark", !!state.dark);
-      document.body.classList.remove("theme-pink", "theme-purple", "theme-mint");
-      if (state.theme && state.theme !== "default") {
-        document.body.classList.add(state.theme);
-      }
-      document.getElementById("shopName").textContent = state.shop.name;
-      document.getElementById("shopDesc").textContent = state.shop.desc;
-      document.getElementById("shopAvatar").src = state.shop.avatar;
-      document.getElementById("openTime").textContent = state.shop.openTime;
-      document.getElementById("closeTime").textContent = state.shop.closeTime;
-      document.getElementById("welcomeTitle").textContent = state.shop.welcomeTitle;
-      document.getElementById("welcomeBody").textContent = state.shop.welcomeBody;
-    }
-
-    function toggleDarkMode() {
-      state.dark = !state.dark;
-      saveState();
-      applyThemeAndShop();
-    }
-
-    function copyText(key) {
-      const val = state.shop[key] || "";
-      navigator.clipboard?.writeText(val);
-      showToast("คัดลอกข้อมูล " + key.toUpperCase() + ": " + val);
-    }
-
-    function switchPage(page) {
-      document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
-      document.getElementById("page-" + page)?.classList.add("active");
-      document.querySelectorAll(".nav-tab").forEach(tab => {
-        tab.classList.toggle("active", tab.dataset.page === page);
-      });
+      localStorage.setItem("lomnhao_pink_v1", JSON.stringify(state));
       renderAll();
     }
 
-    function toggleAudio(workId, url) {
-      if (!url) {
-        showToast("รายการนี้ยังไม่ได้ใส่ลิงก์เพลง");
-        return;
-      }
-      if (playingWorkId === workId && currentAudio) {
-        currentAudio.pause();
-        playingWorkId = null;
-        renderGroup();
-        return;
-      }
-      if (currentAudio) currentAudio.pause();
-      currentAudio = new Audio(url);
-      playingWorkId = workId;
-      currentAudio.play().catch(() => {
-        showToast("ไม่สามารถเล่นไฟล์เสียงนี้ได้ กรุณาตรวจสอบลิงก์ .mp3");
-        playingWorkId = null;
+    // ==================== SOFT SNOWFALL EFFECT ====================
+    (function initSnowfall() {
+      const canvas = document.getElementById("snowCanvas");
+      const ctx = canvas.getContext("2d");
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
       });
-      currentAudio.onended = () => {
-        playingWorkId = null;
-        renderGroup();
-      };
-      renderGroup();
+
+      const flakes = Array.from({ length: 55 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 3.2 + 1.4,
+        speedY: Math.random() * 0.7 + 0.35,
+        speedX: Math.random() * 0.4 - 0.2,
+        opacity: Math.random() * 0.55 + 0.35
+      }));
+
+      function drawSnow() {
+        ctx.clearRect(0, 0, width, height);
+        const isDark = document.body.classList.contains("dark-mode");
+        for (const f of flakes) {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = isDark
+            ? `rgba(255, 192, 224, ${f.opacity * 0.75})`
+            : `rgba(255, 255, 255, ${f.opacity + 0.2})`;
+          ctx.fill();
+
+          f.y += f.speedY;
+          f.x += f.speedX + Math.sin(f.y * 0.015) * 0.25;
+
+          if (f.y > height + 5) {
+            f.y = -5;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 5) f.x = -5;
+          if (f.x < -5) f.x = width + 5;
+        }
+        requestAnimationFrame(drawSnow);
+      }
+      drawSnow();
+    })();
+
+    // ==================== PASTEL MUSIC PLAYER ENGINE ====================
+    let currentTrackIndex = 0;
+    let isPlayingMusic = false;
+    let isRepeatMusic = true;
+    let synthTimer = null;
+    let synthElapsed = 0;
+    let audioCtx = null;
+    let noteStep = 0;
+
+    const melodies = [
+      // Gentle pastel music-box notes (C major / F major warm progression)
+      [523.25, 659.25, 783.99, 987.77, 880.00, 783.99, 659.25, 587.33,
+       523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 0],
+      [587.33, 739.99, 880.00, 1174.66, 987.77, 880.00, 739.99, 659.25,
+       587.33, 659.25, 739.99, 880.00, 739.99, 659.25, 587.33, 0]
+    ];
+
+    function formatSeconds(sec) {
+      if (!sec || isNaN(sec)) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
     }
 
-    function renderQueue() {
-      const box = document.getElementById("queueList");
-      if (!state.queues.length) {
-        box.innerHTML = `<div class="pill-card">ยังไม่มีคิวงานในขณะนี้</div>`;
+    function playMusicBoxNote(freq) {
+      if (!freq) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.65);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.68);
+      } catch (e) {}
+    }
+
+    function updateMusicUI() {
+      const track = state.tracks[currentTrackIndex] || state.tracks[0];
+      document.getElementById("musicTitle").textContent = track.title;
+      document.getElementById("musicCover").src = track.cover || defaultMusicCover;
+
+      const icon = document.getElementById("playPauseIcon");
+      icon.setAttribute("data-lucide", isPlayingMusic ? "pause" : "play");
+
+      const repeatBtn = document.getElementById("repeatBtn");
+      repeatBtn.style.opacity = isRepeatMusic ? "1" : "0.4";
+      lucide.createIcons();
+    }
+
+    function togglePlayMusic() {
+      const track = state.tracks[currentTrackIndex] || state.tracks[0];
+      const htmlAudio = document.getElementById("htmlAudioPlayer");
+
+      if (isPlayingMusic) {
+        isPlayingMusic = false;
+        htmlAudio.pause();
+        clearInterval(synthTimer);
+        updateMusicUI();
         return;
       }
-      box.innerHTML = state.queues.map(q => `
-        <div class="queue-item">
-          <div><strong>${q.name}</strong></div>
-          <span class="badge">${q.status}</span>
-        </div>
-      `).join("");
+
+      isPlayingMusic = true;
+      updateMusicUI();
+
+      if (track.type === "url" && track.url) {
+        clearInterval(synthTimer);
+        if (htmlAudio.src !== track.url) htmlAudio.src = track.url;
+        htmlAudio.play().catch(() => {
+          showToast("ไม่สามารถเล่นไฟล์เสียงนี้ได้ กรุณาตรวจสอบลิงก์ MP3");
+          isPlayingMusic = false;
+          updateMusicUI();
+        });
+      } else {
+        htmlAudio.pause();
+        const totalDur = track.duration || 168;
+        document.getElementById("musicDuration").textContent = formatSeconds(totalDur);
+        clearInterval(synthTimer);
+        synthTimer = setInterval(() => {
+          if (!isPlayingMusic) return;
+          const notes = melodies[track.melodyPreset || 0] || melodies[0];
+          playMusicBoxNote(notes[noteStep % notes.length]);
+          noteStep++;
+
+          synthElapsed += 0.55;
+          if (synthElapsed >= totalDur) {
+            synthElapsed = 0;
+            if (!isRepeatMusic) {
+              nextTrack();
+              return;
+            }
+          }
+          document.getElementById("musicCurrentTime").textContent = formatSeconds(synthElapsed);
+          document.getElementById("musicProgress").value = Math.min(100, (synthElapsed / totalDur) * 100);
+        }, 550);
+      }
     }
 
-    function renderGroup() {
-      const cats = ["ทั้งหมด", ...new Set(state.works.map(w => w.category).filter(Boolean))];
-      document.getElementById("categoryChips").innerHTML = cats.map(c => `
-        <button class="chip ${activeCategory === c ? "active" : ""}" onclick="setCategory('${c}')">${c}</button>
+    function seekMusic(pct) {
+      const track = state.tracks[currentTrackIndex] || state.tracks[0];
+      const htmlAudio = document.getElementById("htmlAudioPlayer");
+      if (track.type === "url" && htmlAudio.duration) {
+        htmlAudio.currentTime = (pct / 100) * htmlAudio.duration;
+      } else {
+        const totalDur = track.duration || 168;
+        synthElapsed = (pct / 100) * totalDur;
+        document.getElementById("musicCurrentTime").textContent = formatSeconds(synthElapsed);
+      }
+    }
+
+    function prevTrack() {
+      currentTrackIndex = (currentTrackIndex - 1 + state.tracks.length) % state.tracks.length;
+      synthElapsed = 0;
+      noteStep = 0;
+      document.getElementById("musicProgress").value = 0;
+      document.getElementById("musicCurrentTime").textContent = "0:00";
+      if (isPlayingMusic) {
+        isPlayingMusic = false;
+        togglePlayMusic();
+      } else {
+        updateMusicUI();
+      }
+    }
+
+    function nextTrack() {
+      currentTrackIndex = (currentTrackIndex + 1) % state.tracks.length;
+      synthElapsed = 0;
+      noteStep = 0;
+      document.getElementById("musicProgress").value = 0;
+      document.getElementById("musicCurrentTime").textContent = "0:00";
+      if (isPlayingMusic) {
+        isPlayingMusic = false;
+        togglePlayMusic();
+      } else {
+        updateMusicUI();
+      }
+    }
+
+    function toggleRepeatMusic() {
+      isRepeatMusic = !isRepeatMusic;
+      updateMusicUI();
+      showToast(isRepeatMusic ? "เปิดโหมดเล่นวนซ้ำแล้ว" : "ปิดโหมดเล่นวนซ้ำ");
+    }
+
+    const htmlAudioEl = document.getElementById("htmlAudioPlayer");
+    htmlAudioEl.addEventListener("timeupdate", () => {
+      if (htmlAudioEl.duration) {
+        document.getElementById("musicCurrentTime").textContent = formatSeconds(htmlAudioEl.currentTime);
+        document.getElementById("musicDuration").textContent = formatSeconds(htmlAudioEl.duration);
+        document.getElementById("musicProgress").value = (htmlAudioEl.currentTime / htmlAudioEl.duration) * 100;
+      }
+    });
+    htmlAudioEl.addEventListener("ended", () => {
+      if (isRepeatMusic) {
+        htmlAudioEl.currentTime = 0;
+        htmlAudioEl.play();
+      } else {
+        nextTrack();
+      }
+    });
+
+    // ==================== MAIN RENDERING ====================
+    function renderAll() {
+      document.getElementById("storeName").textContent = state.profile.name;
+      document.getElementById("storeBio").textContent = state.profile.bio;
+      document.getElementById("storeAvatar").src = state.profile.avatar || defaultAvatar;
+
+      const socials = [
+        { url: state.profile.fbUrl, label: "f", isText: true },
+        { url: state.profile.lineUrl, label: "LINE", isBadge: true },
+        { url: state.profile.discordUrl, icon: "gamepad-2" }
+      ];
+      document.getElementById("socialLinksContainer").innerHTML = socials.map(s => `
+        <a href="${s.url || '#'}" target="_blank" rel="noopener noreferrer"
+          class="w-9 h-9 rounded-full bg-[#8A4B6C] hover:bg-[#FF8EC7] text-white flex items-center justify-center shadow-xs hover:scale-105 transition">
+          ${s.isText ? `<span class="font-bold text-sm">${s.label}</span>` :
+            s.isBadge ? `<span class="bg-white text-[#8A4B6C] text-[9px] font-extrabold px-1.5 py-0.5 rounded-full">${s.label}</span>` :
+            `<i data-lucide="${s.icon}" class="w-4 h-4"></i>`}
+        </a>
       `).join("");
 
-      const filtered = activeCategory === "ทั้งหมด"
-        ? state.works
-        : state.works.filter(w => w.category === activeCategory);
+      document.getElementById("homeOpenTime").textContent = state.profile.openTime;
+      document.getElementById("homeCloseTime").textContent = state.profile.closeTime;
+      document.getElementById("homeWelcomeTitle").textContent = state.profile.welcomeTitle;
+      document.getElementById("homeWelcomeDesc").textContent = state.profile.welcomeDesc;
 
-      document.getElementById("workGrid").innerHTML = filtered.map(w => {
-        const cover = (w.images && w.images[0]) || "https://images.unsplash.com/photo-1557683316-973673baf926?w=600&auto=format&fit=crop&q=60";
-        const isPlaying = playingWorkId === w.id;
+      document.getElementById("homeButtonsList").innerHTML = state.homeButtons.map(btn => {
+        const isLink = btn.actionType === "link" && btn.url;
+        const clickAttr = isLink
+          ? `onclick="window.open('${btn.url}', '_blank')"`
+          : `onclick="switchTab('${btn.targetTab || 'queue'}')"`;
         return `
-          <div class="work-card">
-            <img src="${cover}" alt="${w.title}" onclick="openWorkModal(${w.id})" style="cursor:pointer;" />
-            <div style="font-size:12px;color:var(--accent);font-weight:600;">${w.category || "ทั่วไป"} • ${w.price || ""}</div>
-            <div style="font-weight:700;margin:4px 0;">${w.title}</div>
-            <div style="font-size:13px;color:var(--text-sub);margin-bottom:10px;">${w.desc || ""}</div>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;">
-              <button class="btn" onclick="openWorkModal(${w.id})">ดูรูป (${(w.images || []).length})</button>
-              ${w.audioUrl ? `<button class="btn" onclick="toggleAudio(${w.id}, '${w.audioUrl}')">${isPlaying ? "⏸ หยุดเพลง" : "▶ เล่นเพลง"}</button>` : ""}
-              ${w.extraLinkUrl ? `<a class="btn" href="${w.extraLinkUrl}" target="_blank" rel="noopener">🔗 ${w.extraLinkLabel || "ลิงก์ตัวอย่างเพิ่ม"}</a>` : ""}
+          <div ${clickAttr} class="card-outline rounded-[28px] px-4 py-3.5 flex items-center justify-between cursor-pointer group">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-11 h-11 rounded-2xl icon-box flex items-center justify-center shrink-0">
+                <i data-lucide="${btn.icon || 'link'}" class="w-5 h-5"></i>
+              </div>
+              <div class="text-left truncate">
+                <div class="text-[15px] font-medium truncate">${btn.title}</div>
+                <div class="text-xs text-[#9C6280] dark:text-pink-300/75 truncate mt-0.5">${btn.subtitle || ''}</div>
+              </div>
             </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[#C284A3] group-hover:translate-x-0.5 transition shrink-0"></i>
           </div>
         `;
       }).join("");
-    }
 
-    function setCategory(cat) {
-      activeCategory = cat;
-      renderGroup();
-    }
-
-    function openWorkModal(id) {
-      const w = state.works.find(item => item.id === id);
-      if (!w) return;
-      const imgs = (w.images && w.images.length) ? w.images : [];
-      document.getElementById("workModalContent").innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <h3>${w.title}</h3>
-          <button class="btn" onclick="closeModal('workModal')">ปิด</button>
-        </div>
-        <div style="color:var(--accent);font-weight:700;margin-bottom:8px;">${w.category} • ${w.price}</div>
-        <p style="font-size:14px;color:var(--text-sub);margin-bottom:12px;">${w.desc || ""}</p>
-        ${imgs.map(url => `<img src="${url}" style="width:100%;border-radius:14px;margin-bottom:10px;" />`).join("")}
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
-          ${w.audioUrl ? `<button class="btn btn-primary" onclick="toggleAudio(${w.id}, '${w.audioUrl}')">${playingWorkId === w.id ? "⏸ หยุดเพลงประกอบ" : "▶ เล่นเพลงประกอบ"}</button>` : ""}
-          ${w.extraLinkUrl ? `<a class="btn btn-primary" href="${w.extraLinkUrl}" target="_blank" rel="noopener">🔗 ${w.extraLinkLabel || "เปิดลิงก์ตัวอย่างเพิ่มเติม"}</a>` : ""}
-        </div>
-      `;
-      document.getElementById("workModal").classList.add("open");
-    }
-
-    function renderCredit() {
-      document.getElementById("creditList").innerHTML = state.credits.map(c => `
-        <div class="pill-card">
-          <div style="font-weight:700;margin-bottom:4px;">${c.name}</div>
-          <div style="font-size:14px;color:var(--text-sub);">${c.text}</div>
-        </div>
-      `).join("");
-    }
-
-    function openAdminModal() {
-      document.getElementById("adminModal").classList.add("open");
-      if (isAdminLoggedIn) {
-        showAdminPanel();
-      }
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
-
-    function loginAdmin() {
-      const pass = document.getElementById("adminPassInput").value;
-      if (pass === state.pass) {
-        isAdminLoggedIn = true;
-        showAdminPanel();
-      } else {
-        showToast("รหัสผ่านไม่ถูกต้อง (ค่าเริ่มต้นคือ 1234)");
-      }
-    }
-
-    function showAdminPanel() {
-      document.getElementById("adminLoginBox").style.display = "none";
-      document.getElementById("adminPanelBox").style.display = "block";
-      document.getElementById("inpShopName").value = state.shop.name;
-      document.getElementById("inpShopDesc").value = state.shop.desc;
-      document.getElementById("inpShopAvatar").value = state.shop.avatar;
-      document.getElementById("inpOpenTime").value = state.shop.openTime;
-      document.getElementById("inpCloseTime").value = state.shop.closeTime;
-      document.getElementById("inpTheme").value = state.theme || "default";
-      resetImageFields([""]);
-      renderAdminLists();
-    }
-
-    function switchAdminTab(tab, btn) {
-      ["shop", "queue", "group", "credit"].forEach(t => {
-        document.getElementById("admin-tab-" + t).style.display = t === tab ? "block" : "none";
-      });
-      btn.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-    }
-
-    function saveShopSettings() {
-      state.shop.name = document.getElementById("inpShopName").value || state.shop.name;
-      state.shop.desc = document.getElementById("inpShopDesc").value;
-      state.shop.avatar = document.getElementById("inpShopAvatar").value || state.shop.avatar;
-      state.shop.openTime = document.getElementById("inpOpenTime").value;
-      state.shop.closeTime = document.getElementById("inpCloseTime").value;
-      state.theme = document.getElementById("inpTheme").value;
-      saveState();
-      applyThemeAndShop();
-      showToast("บันทึกข้อมูลร้านและธีมแล้ว");
-    }
-
-    function addQueueItem() {
-      const name = document.getElementById("inpQueueName").value.trim();
-      const status = document.getElementById("inpQueueStatus").value;
-      if (!name) return;
-      state.queues.push({ id: Date.now(), name, status });
-      document.getElementById("inpQueueName").value = "";
-      saveState();
-      renderAll();
-      showToast("เพิ่มคิวงานแล้ว");
-    }
-
-    function deleteQueueItem(id) {
-      state.queues = state.queues.filter(q => q.id !== id);
-      saveState();
-      renderAll();
-    }
-
-    function resetImageFields(urls = [""]) {
-      const container = document.getElementById("workImagesContainer");
-      container.innerHTML = "";
-      urls.forEach(u => addImageField(u));
-    }
-
-    function addImageField(val = "") {
-      const container = document.getElementById("workImagesContainer");
-      const wrap = document.createElement("div");
-      wrap.style.display = "flex";
-      wrap.style.gap = "6px";
-      wrap.style.marginBottom = "6px";
-      wrap.innerHTML = `
-        <input type="text" class="work-img-input" placeholder="ลิงก์รูปภาพ (https://...)" value="${val}" style="margin:0;" />
-        <button type="button" class="btn" onclick="this.parentElement.remove()">ลบ</button>
-      `;
-      container.appendChild(wrap);
-    }
-
-    function addWorkItem() {
-      const title = document.getElementById("inpWorkTitle").value.trim();
-      if (!title) return;
-      const images = [...document.querySelectorAll(".work-img-input")]
-        .map(el => el.value.trim())
-        .filter(Boolean);
-
-      state.works.push({
-        id: Date.now(),
-        title,
-        category: document.getElementById("inpWorkCat").value.trim() || "ทั่วไป",
-        price: document.getElementById("inpWorkPrice").value.trim(),
-        desc: document.getElementById("inpWorkDesc").value.trim(),
-        images,
-        extraLinkLabel: document.getElementById("inpExtraLinkLabel").value.trim(),
-        extraLinkUrl: document.getElementById("inpExtraLinkUrl").value.trim(),
-        audioUrl: document.getElementById("inpAudioUrl").value.trim()
-      });
-
-      document.getElementById("inpWorkTitle").value = "";
-      document.getElementById("inpWorkDesc").value = "";
-      document.getElementById("inpExtraLinkLabel").value = "";
-      document.getElementById("inpExtraLinkUrl").value = "";
-      document.getElementById("inpAudioUrl").value = "";
-      resetImageFields([""]);
-
-      saveState();
-      renderAll();
-      showToast("เพิ่มรายการใน Group แล้ว");
-    }
-
-    function deleteWorkItem(id) {
-      state.works = state.works.filter(w => w.id !== id);
-      saveState();
-      renderAll();
-    }
-
-    function addCreditItem() {
-      const name = document.getElementById("inpCreditName").value.trim();
-      const text = document.getElementById("inpCreditText").value.trim();
-      if (!name || !text) return;
-      state.credits.unshift({ id: Date.now(), name, text });
-      document.getElementById("inpCreditName").value = "";
-      document.getElementById("inpCreditText").value = "";
-      saveState();
-      renderAll();
-      showToast("เพิ่มรีวิวแล้ว");
-    }
-
-    function deleteCreditItem(id) {
-      state.credits = state.credits.filter(c => c.id !== id);
-      saveState();
-      renderAll();
-    }
-
-    function renderAdminLists() {
-      document.getElementById("adminQueueList").innerHTML = state.queues.map(q => `
-        <div class="queue-item">
-          <span>${q.name} (${q.status})</span>
-          <button class="btn" onclick="deleteQueueItem(${q.id})">ลบ</button>
-        </div>
-      `).join("");
-
-      document.getElementById("adminWorkList").innerHTML = state.works.map(w => `
-        <div class="queue-item">
-          <span>${w.title} • รูป ${(w.images || []).length} รูป ${w.audioUrl ? "• มีเพลง" : ""}</span>
-          <button class="btn" onclick="deleteWorkItem(${w.id})">ลบ</button>
-        </div>
-      `).join("");
-
-      document.getElementById("adminCreditList").innerHTML = state.credits.map(c => `
-        <div class="queue-item">
-          <span>${c.name}: ${c.text}</span>
-          <button class="btn" onclick="deleteCreditItem(${c.id})">ลบ</button>
-        </div>
-      `).join("");
-    }
-
-    function renderAll() {
-      applyThemeAndShop();
+      updateMusicUI();
       renderQueue();
       renderGroup();
       renderCredit();
-      if (isAdminLoggedIn) renderAdminLists();
+      lucide.createIcons();
     }
 
+    function renderQueue() {
+      const filters = ["ทั้งหมด", ...state.statuses.map(s => s.label)];
+      document.getElementById("queueStatusFilters").innerHTML = filters.map(f => `
+        <button onclick="activeQueueFilter='${f}'; renderQueue()"
+          class="px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition ${
+            activeQueueFilter === f
+              ? 'bg-[#FF8EC7] text-white shadow-xs'
+              : 'card-outline text-[#8A4B6C] dark:text-pink-200'
+          }">${f}</button>
+      `).join("");
+
+      const qSearch = (document.getElementById("queueSearchInput").value || "").toLowerCase();
+      const filtered = state.queues.filter(q => {
+        const matchTab = activeQueueFilter === "ทั้งหมด" || q.status === activeQueueFilter;
+        const matchText = q.customer.toLowerCase().includes(qSearch) || q.detail.toLowerCase().includes(qSearch);
+        return matchTab && matchText;
+      });
+
+      document.getElementById("queueListContainer").innerHTML = filtered.length
+        ? filtered.map((q, idx) => {
+            const st = state.statuses.find(s => s.label === q.status) || { color: "#FFE8F3", text: "#8A4B6C" };
+            return `
+              <div class="card-outline rounded-[24px] p-4 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs text-[#B57897]">คิวที่ #${idx + 1} • ${q.date}</div>
+                  <div class="font-medium text-sm mt-0.5">${q.customer}</div>
+                  <div class="text-xs text-[#9C6280] dark:text-pink-300/80">${q.detail}</div>
+                </div>
+                <span style="background:${st.color}; color:${st.text}"
+                  class="px-3.5 py-1 rounded-full text-xs font-medium shrink-0 border border-pink-200/60">
+                  ${q.status}
+                </span>
+              </div>
+            `;
+          }).join("")
+        : `<div class="card-outline rounded-3xl p-8 text-center text-xs text-[#B57897]">ไม่พบรายการคิวงาน</div>`;
+    }
+
+    function renderGroup() {
+      const cats = ["ทั้งหมด", ...new Set(state.groups.map(g => g.category).filter(Boolean))];
+      document.getElementById("groupCategoriesBar").innerHTML = cats.map(c => `
+        <button onclick="activeGroupCategory='${c}'; renderGroup()"
+          class="px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition ${
+            activeGroupCategory === c
+              ? 'bg-[#FF8EC7] text-white shadow-xs'
+              : 'card-outline text-[#8A4B6C] dark:text-pink-200'
+          }">${c}</button>
+      `).join("");
+
+      const items = state.groups.filter(g => activeGroupCategory === "ทั้งหมด" || g.category === activeGroupCategory);
+      document.getElementById("groupItemCount").textContent = items.length;
+
+      document.getElementById("groupGridContainer").innerHTML = items.map(item => `
+        <div class="card-outline rounded-[26px] p-2.5 flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-square rounded-[20px] overflow-hidden bg-[#FFF0F7] dark:bg-[#3A1B2E]">
+              <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" />
+              ${item.tag ? `<span class="absolute top-2 right-2 bg-white/95 text-[#6D3854] text-[10px] font-medium px-2.5 py-0.5 rounded-full shadow-xs border border-[#FFD6EB]">${item.tag}</span>` : ''}
+            </div>
+            <div class="px-1.5 pt-2.5">
+              <div class="text-xs font-medium truncate">${item.title}</div>
+              <div class="text-lg font-bold mt-0.5 text-[#C24B85] dark:text-pink-300">${item.price}฿</div>
+            </div>
+          </div>
+          <div class="mt-2.5">
+            ${item.driveLink
+              ? `<a href="${item.driveLink}" target="_blank" rel="noopener noreferrer"
+                   class="block w-full py-2 text-center rounded-full bg-[#FFD6EA] hover:bg-[#ffc4e1] text-[#6D3854] text-xs font-medium transition">
+                   Example
+                 </a>`
+              : `<button onclick="showToast('ยังไม่ได้ใส่ลิงก์ Drive สำหรับรายการนี้')"
+                   class="w-full py-2 rounded-full bg-pink-50 text-pink-300 text-xs font-medium">
+                   Example
+                 </button>`}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderCredit() {
+      const total = state.reviews.length;
+      const avg = total ? (state.reviews.reduce((sum, r) => sum + Number(r.stars), 0) / total).toFixed(1) : "5.0";
+
+      document.getElementById("homeAvgRating").textContent = avg;
+      document.getElementById("homeReviewCount").textContent = total;
+      document.getElementById("creditBigScore").textContent = avg;
+      document.getElementById("creditTotalCount").textContent = total;
+
+      document.getElementById("creditBarsContainer").innerHTML = [5, 4, 3, 2, 1].map(star => {
+        const count = state.reviews.filter(r => Number(r.stars) === star).length;
+        const pct = total ? Math.round((count / total) * 100) : 0;
+        return `
+          <div class="flex items-center gap-2">
+            <span class="w-3 text-[#9C6280]">${star}</span>
+            <div class="flex-1 h-2 rounded-full bg-[#FFE8F3] dark:bg-[#421F34] overflow-hidden">
+              <div class="h-full bg-[#FF8EC7] rounded-full" style="width:${pct}%"></div>
+            </div>
+            <span class="w-5 text-right text-[#9C6280]">${count}</span>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("reviewsListContainer").innerHTML = state.reviews.map(r => `
+        <div class="card-outline rounded-[24px] p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-[#FFD6EA] text-[#6D3854] font-bold text-xs flex items-center justify-center">
+                ${(r.name || "U").charAt(0)}
+              </div>
+              <span class="text-sm font-medium">${r.name}</span>
+            </div>
+            <span class="text-xs font-medium text-[#FF7EB9]">♥ ${r.stars}</span>
+          </div>
+          <p class="text-sm">${r.text}</p>
+          <div class="text-right text-[11px] text-[#B57897]">${r.date}</div>
+        </div>
+      `).join("");
+    }
+
+    function switchTab(tab) {
+      ["home", "queue", "group", "credit"].forEach(t => {
+        document.getElementById(`page-${t}`).classList.toggle("hidden", t !== tab);
+      });
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle("text-[#6D3854]", active);
+        btn.classList.toggle("dark:text-pink-200", active);
+        btn.classList.toggle("font-medium", active);
+        btn.classList.toggle("text-[#C284A3]", !active);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function scrollCategories(val) {
+      document.getElementById("groupCategoriesBar").scrollBy({ left: val, behavior: "smooth" });
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+      const icon = document.getElementById("themeIcon");
+      icon.setAttribute("data-lucide", document.body.classList.contains("dark-mode") ? "sun" : "moon");
+      lucide.createIcons();
+    }
+
+    // Review Modal
+    function openReviewModal() {
+      document.getElementById("reviewModal").classList.replace("hidden", "flex");
+    }
+    function closeReviewModal() {
+      document.getElementById("reviewModal").classList.replace("flex", "hidden");
+    }
+    function submitReview() {
+      const name = document.getElementById("revName").value.trim() || "ลูกค้า";
+      const stars = Number(document.getElementById("revStars").value);
+      const text = document.getElementById("revText").value.trim();
+      if (!text) return showToast("กรุณาพิมพ์ข้อความรีวิวก่อนส่งครับ");
+      const today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+      state.reviews.unshift({ id: Date.now().toString(), name, stars, text, date: today });
+      document.getElementById("revName").value = "";
+      document.getElementById("revText").value = "";
+      closeReviewModal();
+      saveState();
+      showToast("ขอบคุณสำหรับรีวิวค้าบ ♥");
+    }
+
+    // Admin Modal Logic
+    function openAdminModal(defaultTab) {
+      document.getElementById("adminModal").classList.replace("hidden", "flex");
+      if (isAdminLoggedIn) {
+        renderAdminPanel();
+        if (defaultTab) switchAdminTab(defaultTab);
+      }
+    }
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.replace("flex", "hidden");
+    }
+    function checkAdminLogin() {
+      if (document.getElementById("adminPassInput").value === state.password) {
+        isAdminLoggedIn = true;
+        document.getElementById("adminLoginBox").classList.add("hidden");
+        document.getElementById("adminDashboardBox").classList.remove("hidden");
+        renderAdminPanel();
+        showToast("เข้าสู่ระบบหลังบ้านสำเร็จ");
+      } else {
+        showToast("รหัสผ่านไม่ถูกต้อง (รหัสเริ่มต้นคือ 1234)");
+      }
+    }
+
+    function switchAdminTab(tab) {
+      ["home", "music", "queue", "group", "credit"].forEach(t => {
+        document.getElementById(`atab-${t}`).classList.toggle("hidden", t !== tab);
+      });
+      document.querySelectorAll(".atab-btn").forEach(btn => {
+        const active = btn.dataset.atab === tab;
+        btn.className = active
+          ? "atab-btn px-3.5 py-1.5 rounded-full bg-[#FF8EC7] text-white font-medium whitespace-nowrap"
+          : "atab-btn px-3.5 py-1.5 rounded-full bg-white dark:bg-[#3A1B2E] text-[#8A4B6C] dark:text-pink-200 whitespace-nowrap";
+      });
+    }
+
+    // File Upload Helpers (Avatar, Music Cover, MP3 Audio)
+    function uploadStoreAvatar(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        state.profile.avatar = e.target.result;
+        document.getElementById("admStoreAvatar").value = e.target.result;
+        document.getElementById("admAvatarPreview").src = e.target.result;
+        saveState();
+        showToast("เปลี่ยนรูปโปรไฟล์ร้านเรียบร้อยแล้ว ♥");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function uploadMusicCover(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById("mCoverUrl").value = e.target.result;
+        showToast("อัปโหลดรูปปกเพลงเรียบร้อย");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function uploadAudioFile(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById("mAudioUrl").value = e.target.result;
+        showToast("อัปโหลดไฟล์เสียงเรียบร้อย");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function toggleMusicSourceInput() {
+      const isUrl = document.getElementById("mType").value === "url";
+      document.getElementById("mUrlBox").classList.toggle("hidden", !isUrl);
+    }
+
+    function addNewTrack() {
+      const title = document.getElementById("mTitle").value.trim() || "melody ♡";
+      const type = document.getElementById("mType").value;
+      const url = document.getElementById("mAudioUrl").value.trim();
+      const cover = document.getElementById("mCoverUrl").value.trim() || defaultMusicCover;
+
+      state.tracks.push({
+        id: "t" + Date.now(),
+        title,
+        type,
+        melodyPreset: state.tracks.length % 2,
+        duration: 165,
+        cover,
+        url
+      });
+
+      document.getElementById("mTitle").value = "";
+      document.getElementById("mAudioUrl").value = "";
+      document.getElementById("mCoverUrl").value = "";
+      saveState();
+      renderAdminPanel();
+      showToast("เพิ่มเพลงใหม่ลงเครื่องเล่นแล้ว");
+    }
+
+    function selectTrackAdmin(idx) {
+      currentTrackIndex = idx;
+      synthElapsed = 0;
+      noteStep = 0;
+      isPlayingMusic = false;
+      togglePlayMusic();
+      renderAdminPanel();
+    }
+
+    function renderAdminPanel() {
+      // Tab 1: Profile & Avatar
+      document.getElementById("admStoreName").value = state.profile.name;
+      document.getElementById("admStoreAvatar").value = state.profile.avatar;
+      document.getElementById("admAvatarPreview").src = state.profile.avatar || defaultAvatar;
+      document.getElementById("admStoreBio").value = state.profile.bio;
+      document.getElementById("admOpenTime").value = state.profile.openTime;
+      document.getElementById("admCloseTime").value = state.profile.closeTime;
+      document.getElementById("admWelcomeTitle").value = state.profile.welcomeTitle;
+      document.getElementById("admWelcomeDesc").value = state.profile.welcomeDesc;
+      document.getElementById("admFbUrl").value = state.profile.fbUrl;
+      document.getElementById("admLineUrl").value = state.profile.lineUrl;
+      document.getElementById("admDiscordUrl").value = state.profile.discordUrl;
+
+      const iconOptions = ["list-checks", "heart", "layout-template", "image", "link", "sparkles", "shopping-bag", "message-circle"];
+      document.getElementById("admHomeButtonsContainer").innerHTML = state.homeButtons.map((btn, idx) => `
+        <div class="p-3.5 rounded-2xl bg-[#FFF9FC] dark:bg-[#26121E] border border-[#FFBCE6] dark:border-[#693351] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-[#9C6280]">ปุ่มที่ ${idx + 1}</span>
+            <button onclick="deleteHomeButton(${idx})" class="text-xs text-rose-500 hover:underline">ลบปุ่ม</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div>
+              <label class="text-[11px] text-[#9C6280]">หัวข้อปุ่ม</label>
+              <input type="text" value="${btn.title}" onchange="updateHomeBtn(${idx}, 'title', this.value)"
+                class="w-full px-2.5 py-1.5 rounded-lg border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+            </div>
+            <div>
+              <label class="text-[11px] text-[#9C6280]">ข้อความย่อยด้านล่าง</label>
+              <input type="text" value="${btn.subtitle || ''}" onchange="updateHomeBtn(${idx}, 'subtitle', this.value)"
+                class="w-full px-2.5 py-1.5 rounded-lg border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+            </div>
+            <div>
+              <label class="text-[11px] text-[#9C6280]">ไอคอน</label>
+              <select onchange="updateHomeBtn(${idx}, 'icon', this.value)"
+                class="w-full px-2.5 py-1.5 rounded-lg border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs">
+                ${iconOptions.map(ic => `<option value="${ic}" ${btn.icon === ic ? 'selected' : ''}>${ic}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+            <div>
+              <label class="text-[11px] text-[#9C6280]">รูปแบบการกด</label>
+              <select onchange="updateHomeBtn(${idx}, 'actionType', this.value)"
+                class="w-full px-2.5 py-1.5 rounded-lg border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs">
+                <option value="link" ${btn.actionType === 'link' ? 'selected' : ''}>เด้งไปที่ลิงก์ URL</option>
+                <option value="tab" ${btn.actionType === 'tab' ? 'selected' : ''}>เปิดหน้าในเว็บ</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              ${btn.actionType === 'tab'
+                ? `<label class="text-[11px] text-[#9C6280]">เลือกหน้าในเว็บ</label>
+                   <select onchange="updateHomeBtn(${idx}, 'targetTab', this.value)"
+                     class="w-full px-2.5 py-1.5 rounded-lg border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs">
+                     <option value="queue" ${btn.targetTab === 'queue' ? 'selected' : ''}>หน้าเช็คคิว (Queue)</option>
+                     <option value="group" ${btn.targetTab === 'group' ? 'selected' : ''}>หน้าตัวอย่างงาน (Group)</option>
+                     <option value="credit" ${btn.targetTab === 'credit' ? 'selected' : ''}>หน้ารีวิว (Credit)</option>
+                   </select>`
+                : `<label class="text-[11px] font-medium text-[#C24B85] dark:text-pink-300">ช่องใส่ลิงก์ปลายทาง (URL)</label>
+                   <input type="url" value="${btn.url || ''}" placeholder="https://drive.google.com/... หรือลิงก์อื่นๆ"
+                     onchange="updateHomeBtn(${idx}, 'url', this.value)"
+                     class="w-full px-2.5 py-1.5 rounded-lg border border-[#FF8EC7] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />`
+              }
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      // Tab 2: Tracks List
+      document.getElementById("admTracksList").innerHTML = state.tracks.map((tr, idx) => `
+        <div class="p-3 rounded-2xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#321727] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="${tr.cover || defaultMusicCover}" class="w-10 h-10 rounded-xl object-cover shrink-0" />
+            <div class="truncate">
+              <div class="font-medium text-xs truncate">${tr.title}</div>
+              <div class="text-[11px] text-[#9C6280]">${tr.type === 'url' ? 'ไฟล์เสียง MP3/URL' : 'กล่องดนตรีพาสเทล'}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="selectTrackAdmin(${idx})" class="px-3 py-1 rounded-full bg-[#FFD6EA] text-[#6D3854] text-xs font-medium">เล่น</button>
+            ${state.tracks.length > 1 ? `<button onclick="state.tracks.splice(${idx}, 1); saveState(); renderAdminPanel();" class="text-xs text-rose-500 px-2">ลบ</button>` : ''}
+          </div>
+        </div>
+      `).join("");
+
+      // Tab 3: Statuses & Queues
+      document.getElementById("admStatusList").innerHTML = state.statuses.map((s, idx) => `
+        <div class="flex items-center gap-2">
+          <input type="text" value="${s.label}" onchange="renameStatus(${idx}, this.value)"
+            class="flex-1 px-3 py-1.5 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+          <input type="color" value="${s.color}" onchange="state.statuses[${idx}].color=this.value; saveState(); renderAdminPanel();"
+            class="w-8 h-8 rounded-lg cursor-pointer border-0" />
+          <button onclick="state.statuses.splice(${idx}, 1); saveState(); renderAdminPanel();" class="text-xs text-rose-500 px-2">ลบ</button>
+        </div>
+      `).join("");
+
+      document.getElementById("newQStatus").innerHTML = state.statuses.map(s => `<option value="${s.label}">${s.label}</option>`).join("");
+
+      document.getElementById("admQueueList").innerHTML = state.queues.map((q, idx) => `
+        <div class="p-3 rounded-2xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#321727] flex flex-wrap items-center justify-between gap-2">
+          <div class="font-medium text-xs">${q.customer} — ${q.detail}</div>
+          <div class="flex items-center gap-1.5">
+            <input type="text" value="${q.status}" onchange="state.queues[${idx}].status=this.value; saveState();"
+              class="w-28 px-2.5 py-1 rounded-lg border border-[#FFBCE6] dark:border-[#693351] bg-[#FFF9FC] dark:bg-[#3A1B2E] text-xs" />
+            <button onclick="state.queues.splice(${idx}, 1); saveState(); renderAdminPanel();" class="text-xs text-rose-500 px-2">ลบ</button>
+          </div>
+        </div>
+      `).join("");
+
+      // Tab 4: Group
+      document.getElementById("admGroupList").innerHTML = state.groups.map((g, idx) => `
+        <div class="p-3 rounded-2xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#321727] flex items-center justify-between gap-2">
+          <div class="truncate">
+            <div class="font-medium text-xs truncate">${g.title} (${g.price}฿)</div>
+            <div class="text-[11px] text-[#C24B85] truncate">${g.driveLink || 'ยังไม่ใส่ลิงก์ Drive'}</div>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            <button onclick="editGroupItem(${idx})" class="px-2.5 py-1 rounded-lg bg-[#FFF0F7] dark:bg-[#3A1B2E] text-xs">แก้ไข</button>
+            <button onclick="state.groups.splice(${idx}, 1); saveState(); renderAdminPanel();" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs">ลบ</button>
+          </div>
+        </div>
+      `).join("");
+
+      // Tab 5: Reviews
+      document.getElementById("admReviewList").innerHTML = state.reviews.map((r, idx) => `
+        <div class="p-3 rounded-2xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#321727] flex items-center justify-between gap-2">
+          <div>
+            <div class="font-medium text-xs">${r.name} (♥ ${r.stars})</div>
+            <div class="text-xs text-[#9C6280]">${r.text}</div>
+          </div>
+          <button onclick="state.reviews.splice(${idx}, 1); saveState(); renderAdminPanel();" class="text-xs text-rose-500 px-2">ลบ</button>
+        </div>
+      `).join("");
+    }
+
+    function saveHomeGeneral() {
+      state.profile.name = document.getElementById("admStoreName").value;
+      state.profile.avatar = document.getElementById("admStoreAvatar").value || defaultAvatar;
+      state.profile.bio = document.getElementById("admStoreBio").value;
+      state.profile.openTime = document.getElementById("admOpenTime").value;
+      state.profile.closeTime = document.getElementById("admCloseTime").value;
+      state.profile.welcomeTitle = document.getElementById("admWelcomeTitle").value;
+      state.profile.welcomeDesc = document.getElementById("admWelcomeDesc").value;
+      state.profile.fbUrl = document.getElementById("admFbUrl").value;
+      state.profile.lineUrl = document.getElementById("admLineUrl").value;
+      state.profile.discordUrl = document.getElementById("admDiscordUrl").value;
+      saveState();
+      showToast("บันทึกข้อมูลโปรไฟล์และหน้าแรกเรียบร้อย ♥");
+    }
+
+    function updateHomeBtn(idx, field, val) {
+      state.homeButtons[idx][field] = val;
+      saveState();
+      if (field === "actionType") renderAdminPanel();
+      showToast("อัปเดตปุ่มลิงก์แล้ว");
+    }
+
+    function addHomeButton() {
+      state.homeButtons.push({
+        id: "btn-" + Date.now(),
+        icon: "link",
+        title: "ปุ่มลิงก์ใหม่",
+        subtitle: "จิ้มเพื่อเปิดลิงก์",
+        actionType: "link",
+        targetTab: "group",
+        url: "https://drive.google.com"
+      });
+      saveState();
+      renderAdminPanel();
+      showToast("เพิ่มปุ่มใหม่แล้ว ใส่ลิงก์ URL ได้เลย");
+    }
+
+    function deleteHomeButton(idx) {
+      state.homeButtons.splice(idx, 1);
+      saveState();
+      renderAdminPanel();
+      showToast("ลบปุ่มเรียบร้อย");
+    }
+
+    function renameStatus(idx, newLabel) {
+      const oldLabel = state.statuses[idx].label;
+      state.statuses[idx].label = newLabel;
+      state.queues.forEach(q => { if (q.status === oldLabel) q.status = newLabel; });
+      saveState();
+      renderAdminPanel();
+    }
+
+    function addCustomStatus() {
+      state.statuses.push({ id: "s" + Date.now(), label: "สถานะใหม่", color: "#FFE8F3", text: "#9D2B63" });
+      saveState();
+      renderAdminPanel();
+    }
+
+    function addNewQueue() {
+      const customer = document.getElementById("newQCustomer").value.trim();
+      const detail = document.getElementById("newQDetail").value.trim();
+      const status = document.getElementById("newQStatus").value;
+      if (!customer) return showToast("กรุณาใส่ชื่อลูกค้า");
+      const today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+      state.queues.push({ id: "q" + Date.now(), customer, detail, status, date: today });
+      document.getElementById("newQCustomer").value = "";
+      document.getElementById("newQDetail").value = "";
+      saveState();
+      renderAdminPanel();
+      showToast("เพิ่มคิวงานเรียบร้อย");
+    }
+
+    function editGroupItem(idx) {
+      const g = state.groups[idx];
+      document.getElementById("editGroupId").value = g.id;
+      document.getElementById("gTitle").value = g.title;
+      document.getElementById("gPrice").value = g.price;
+      document.getElementById("gCategory").value = g.category;
+      document.getElementById("gTag").value = g.tag;
+      document.getElementById("gImage").value = g.image;
+      document.getElementById("gDriveLink").value = g.driveLink || "";
+    }
+
+    function saveGroupItem() {
+      const id = document.getElementById("editGroupId").value;
+      const item = {
+        id: id || "g" + Date.now(),
+        title: document.getElementById("gTitle").value || "รายการใหม่",
+        price: document.getElementById("gPrice").value || "99",
+        category: document.getElementById("gCategory").value || "ทั่วไป",
+        tag: document.getElementById("gTag").value,
+        image: document.getElementById("gImage").value || "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500&q=80",
+        driveLink: document.getElementById("gDriveLink").value.trim()
+      };
+      if (id) {
+        const idx = state.groups.findIndex(g => g.id === id);
+        if (idx > -1) state.groups[idx] = item;
+      } else {
+        state.groups.unshift(item);
+      }
+      ["editGroupId", "gTitle", "gPrice", "gCategory", "gTag", "gImage", "gDriveLink"].forEach(fid => {
+        document.getElementById(fid).value = "";
+      });
+      saveState();
+      renderAdminPanel();
+      showToast("บันทึกรายการผลงานเรียบร้อย");
+    }
+
+    // Init
     renderAll();
   </script>
 </body>
