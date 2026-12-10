@@ -12,178 +12,201 @@
   <style>
     * { font-family: 'Prompt', sans-serif; box-sizing: border-box; }
     body {
-      background: linear-gradient(180deg, #FDEFFA 0%, #FFE5F1 55%, #FFD9E8 100%);
-      color: #4A2538;
-      min-height: 100vh;
-      overflow-x: hidden;
+      background: linear-gradient(180deg, #FDEFFA 0%, #FFE5EE 50%, #FFD9E8 100%);
+      background-attachment: fixed;
+      color: #6D3854;
       transition: background 0.3s ease, color 0.3s ease;
     }
     body.dark-mode {
-      background: linear-gradient(180deg, #1E111A 0%, #281522 55%, #1A0E16 100%);
+      background: linear-gradient(180deg, #24121D 0%, #2F1726 50%, #1D0E17 100%);
+      background-attachment: fixed;
       color: #FCE7F3;
     }
-    .pink-card {
+    .card-outline {
       background: rgba(255, 255, 255, 0.88);
-      border: 1.5px solid #FFBCE6;
       backdrop-filter: blur(10px);
-      box-shadow: 0 6px 20px -6px rgba(255, 142, 198, 0.22);
-      transition: all 0.2s ease;
+      border: 1.5px solid #FFBCE6;
+      box-shadow: 0 4px 16px rgba(255, 142, 199, 0.12);
+      transition: all 0.22s ease;
     }
-    .pink-card:hover {
-      border-color: #FF8EC6;
-      transform: translateY(-1px);
+    .card-outline:hover {
+      border-color: #FF8EC7;
+      transform: translateY(-1.5px);
+      box-shadow: 0 8px 22px rgba(255, 142, 199, 0.2);
     }
-    body.dark-mode .pink-card {
-      background: rgba(46, 23, 38, 0.85);
-      border-color: #6B2D52;
-      box-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.45);
+    body.dark-mode .card-outline {
+      background: rgba(48, 23, 38, 0.88);
+      border-color: #693351;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
     }
-    .icon-pill {
-      background: #FDE2E7;
-      color: #B84A7C;
+    body.dark-mode .card-outline:hover {
+      border-color: #F472B6;
     }
-    body.dark-mode .icon-pill {
-      background: #4A203A;
+    .icon-box {
+      background: #FFE8F3;
+      color: #8A4B6C;
+    }
+    body.dark-mode .icon-box {
+      background: #421F34;
       color: #F9A8D4;
+      border: 1px solid #693351;
+    }
+    input[type="range"].pink-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 999px;
+      background: #FAD1E6;
+      outline: none;
+    }
+    body.dark-mode input[type="range"].pink-slider {
+      background: #572943;
+    }
+    input[type="range"].pink-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2px solid #FF9EC9;
+      box-shadow: 0 2px 6px rgba(138, 75, 108, 0.28);
+      cursor: pointer;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* Snow Canvas */
-    #snowCanvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-    }
   </style>
 </head>
-<body class="pb-32 antialiased relative">
+<body class="min-h-screen pb-32 antialiased relative overflow-x-hidden">
 
-  <!-- Snowfall Background -->
-  <canvas id="snowCanvas"></canvas>
+  <canvas id="snowCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-  <!-- Sync Status Indicator + Top Buttons -->
-  <div class="max-w-xl mx-auto px-5 pt-6 flex items-center justify-between relative z-10">
+  <!-- Toast Notification Box -->
+  <div id="toastBox" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 transition-all duration-300">
+    <div class="bg-[#6D3854] text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 border border-[#FFBCE6]">
+      <span class="w-2 h-2 rounded-full bg-[#FF8EC7]"></span>
+      <span id="toastText">บันทึกเรียบร้อย</span>
+    </div>
+  </div>
+
+  <!-- Top Controls -->
+  <div class="relative z-10 max-w-xl mx-auto px-5 pt-6 flex items-center justify-between">
     <button onclick="toggleDarkMode()" title="สลับโหมดมืด/สว่าง"
-      class="w-10 h-10 rounded-full pink-card flex items-center justify-center active:scale-95">
-      <i data-lucide="moon" id="themeIcon" class="w-4 h-4 text-pink-500"></i>
+      class="w-10 h-10 rounded-full card-outline flex items-center justify-center shadow-sm active:scale-95 text-[#8A4B6C] dark:text-pink-300">
+      <i data-lucide="moon" id="themeIcon" class="w-4 h-4"></i>
     </button>
 
-    <div id="syncBadge" class="px-3 py-1 rounded-full pink-card text-[11px] flex items-center gap-1.5 text-pink-600 dark:text-pink-300">
+    <!-- Live Sync Status Indicator -->
+    <div id="syncStatusBadge" class="px-3 py-1 rounded-full card-outline text-[11px] font-medium flex items-center gap-1.5 text-[#9C6280] dark:text-pink-300">
       <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-      <span id="syncText">โหมดออฟไลน์ (รอใส่ลิงก์ฐานข้อมูล)</span>
+      <span id="syncText">Local Mode</span>
     </div>
 
     <button onclick="openAdminModal()" title="ระบบหลังบ้าน (Admin)"
-      class="w-10 h-10 rounded-full pink-card flex items-center justify-center active:scale-95">
-      <i data-lucide="user" class="w-4 h-4 text-pink-500"></i>
+      class="w-10 h-10 rounded-full card-outline flex items-center justify-center shadow-sm active:scale-95 text-[#8A4B6C] dark:text-pink-300">
+      <i data-lucide="user" class="w-4 h-4"></i>
     </button>
   </div>
 
   <!-- Profile Header -->
-  <header class="max-w-xl mx-auto px-5 pt-2 pb-5 text-center relative z-10">
-    <div class="relative inline-block mb-3">
-      <div class="w-28 h-28 rounded-full p-1 bg-white dark:bg-pink-950 border-2 border-[#FFBCE6] shadow-md mx-auto overflow-hidden flex items-center justify-center">
-        <img id="storeAvatar" src="" alt="Store Avatar" class="w-full h-full object-cover rounded-full" />
+  <header class="relative z-10 max-w-xl mx-auto px-5 pt-2 pb-5 text-center">
+    <div class="relative inline-block mb-3 group">
+      <div class="w-28 h-28 rounded-full p-1 bg-white dark:bg-[#3A1B2E] border-2 border-[#FFBCE6] dark:border-[#833D64] shadow-md mx-auto overflow-hidden flex items-center justify-center">
+        <img id="storeAvatar" src="" alt="Store Avatar" class="w-full h-full object-cover rounded-full" onerror="this.src=defaultAvatar" />
       </div>
-      <button onclick="openAdminModal()" title="เปลี่ยนรูปร้าน"
-        class="absolute bottom-1 right-1 w-7 h-7 rounded-full bg-white dark:bg-pink-900 border border-[#FFBCE6] flex items-center justify-center shadow-sm hover:scale-110 transition">
-        <span class="text-pink-400 text-xs">♥</span>
+      <button onclick="openAdminModal('home')" title="เปลี่ยนรูปร้าน"
+        class="absolute bottom-1 right-1 w-7 h-7 rounded-full bg-white dark:bg-[#3A1B2E] border border-[#BAE6FD] dark:border-[#833D64] flex items-center justify-center shadow-sm hover:scale-110 transition">
+        <span class="text-[#7DD3FC] text-xs">♥</span>
       </button>
     </div>
-    <h1 id="storeName" class="text-xl font-bold tracking-wide uppercase">LOMNHAO STORE</h1>
-    <p id="storeBio" class="text-xs text-pink-700/75 dark:text-pink-200/75 mt-1">รับทำป้าย / ตารางชีต / เว็บสำเร็จรูป & งานออกแบบครบวงจร</p>
-
-    <!-- Social Links -->
+    <h1 id="storeName" class="text-xl font-bold tracking-wide uppercase text-[#6D3854] dark:text-pink-100">LOMNHAO STORE</h1>
+    <p id="storeBio" class="text-xs text-[#9C6280] dark:text-pink-300/80 mt-1">รับทำป้าย / ตารางชีต / เว็บสำเร็จรูป & งานออกแบบครบวงจร</p>
     <div id="socialLinksContainer" class="flex items-center justify-center gap-3 mt-4"></div>
   </header>
 
-  <!-- Main Content -->
-  <main class="max-w-xl mx-auto px-4 relative z-10">
-
+  <!-- Main Content Area -->
+  <main class="relative z-10 max-w-xl mx-auto px-4">
     <!-- PAGE 1: HOME -->
     <section id="page-home" class="space-y-3.5">
-
-      <!-- Music Player Card (melody ♡) -->
-      <div class="pink-card rounded-[30px] p-3.5 flex items-center gap-3.5">
-        <div class="w-20 h-20 rounded-[22px] overflow-hidden bg-pink-100 border border-[#FFBCE6] shrink-0">
-          <img id="musicCover" src="" alt="Cover" class="w-full h-full object-cover" />
-        </div>
-        <div class="flex-1 min-w-0 pr-1">
-          <div class="text-center font-semibold text-sm text-[#83385C] dark:text-pink-200 truncate" id="musicTitle">
-            melody ♡
-          </div>
-          <!-- Player Controls -->
-          <div class="flex items-center justify-center gap-4 my-2">
-            <button onclick="prevTrack()" class="text-pink-400 hover:text-pink-600 transition">
-              <i data-lucide="skip-back" class="w-4 h-4"></i>
-            </button>
-            <button onclick="togglePlayMusic()"
-              class="w-10 h-10 rounded-full bg-[#FF9EC9] hover:bg-[#ff85bc] text-[#6B2145] flex items-center justify-center shadow-sm active:scale-95 transition">
-              <i data-lucide="play" id="playPauseIcon" class="w-4 h-4 fill-current"></i>
-            </button>
-            <button onclick="nextTrack()" class="text-pink-400 hover:text-pink-600 transition">
-              <i data-lucide="skip-forward" class="w-4 h-4"></i>
-            </button>
-            <button onclick="toggleLoop()" id="loopBtn" class="text-pink-400 hover:text-pink-600 transition">
-              <i data-lucide="repeat" class="w-4 h-4"></i>
-            </button>
-          </div>
-          <!-- Progress Bar -->
-          <div class="flex items-center gap-2 text-[11px] text-pink-700/70 dark:text-pink-200/70">
-            <span id="musicCurrentTime">0:00</span>
-            <input type="range" id="musicSeek" value="0" min="0" max="100" oninput="seekMusic(this.value)"
-              class="flex-1 h-1.5 bg-pink-100 rounded-lg appearance-none cursor-pointer accent-[#FF9EC9]" />
-            <span id="musicDuration">0:30</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Open / Close Hours -->
       <div class="grid grid-cols-2 gap-3">
-        <div class="pink-card rounded-[28px] px-4 py-3.5 flex items-center gap-3.5">
-          <div class="w-11 h-11 rounded-2xl icon-pill flex items-center justify-center shrink-0">
+        <div class="card-outline rounded-[28px] px-4 py-3.5 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl icon-box flex items-center justify-center shrink-0">
             <i data-lucide="sun" class="w-5 h-5"></i>
           </div>
           <div class="text-left">
-            <div class="text-xs text-pink-700/70 dark:text-pink-300/70">เปิด</div>
+            <div class="text-xs text-[#9C6280] dark:text-pink-300/75">เปิด</div>
             <div id="homeOpenTime" class="text-base font-medium leading-tight mt-0.5">10:00 น.</div>
           </div>
         </div>
-        <div class="pink-card rounded-[28px] px-4 py-3.5 flex items-center gap-3.5">
-          <div class="w-11 h-11 rounded-2xl icon-pill flex items-center justify-center shrink-0">
+        <div class="card-outline rounded-[28px] px-4 py-3.5 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl icon-box flex items-center justify-center shrink-0">
             <i data-lucide="moon" class="w-5 h-5"></i>
           </div>
           <div class="text-left">
-            <div class="text-xs text-pink-700/70 dark:text-pink-300/70">ปิด</div>
+            <div class="text-xs text-[#9C6280] dark:text-pink-300/75">ปิด</div>
             <div id="homeCloseTime" class="text-base font-medium leading-tight mt-0.5">00:00 น.</div>
           </div>
         </div>
       </div>
 
-      <!-- Welcome Card -->
-      <div class="pink-card rounded-[28px] px-6 py-5">
-        <h2 id="homeWelcomeTitle" class="text-base font-medium">Welcome ようこそ</h2>
-        <p id="homeWelcomeDesc" class="text-sm text-pink-900/80 dark:text-pink-100/80 mt-1.5">
+      <div class="card-outline rounded-[28px] px-6 py-5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="homeWelcomeTitle" class="text-base font-medium">Welcome ようこそ</h2>
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#FFE4F1] dark:bg-[#4D223B] text-[#C24B85] dark:text-pink-300 font-medium">
+            ❄ เปิดรับคิวงาน
+          </span>
+        </div>
+        <p id="homeWelcomeDesc" class="text-sm text-[#8A4B6C] dark:text-pink-200/90 mt-1.5">
           หากสนใจสั่งหรือสอบถามทักแชทได้เลยนะค้าบ
         </p>
       </div>
 
-      <!-- Home Action Buttons -->
+      <!-- PASTEL MUSIC PLAYER CARD -->
+      <div class="card-outline rounded-[30px] p-3.5 flex items-center gap-3.5 bg-white/95 dark:bg-[#321727]/95">
+        <div class="w-20 h-20 rounded-[20px] overflow-hidden border border-[#FFD6EB] dark:border-[#693351] shrink-0 bg-[#FFF0F7] shadow-xs">
+          <img id="musicCover" src="" alt="Track Cover" class="w-full h-full object-cover" onerror="this.src=defaultMusicCover" />
+        </div>
+        <div class="flex-1 min-w-0 pr-1">
+          <div class="flex items-center justify-center gap-1.5 text-sm font-semibold text-[#8A4B6C] dark:text-pink-200 truncate">
+            <span id="musicTitle" class="truncate">melody ♡</span>
+          </div>
+          <div class="flex items-center justify-center gap-4 my-2">
+            <button onclick="prevTrack()" title="เพลงก่อนหน้า" class="text-[#9E5A7B] dark:text-pink-300 hover:scale-110 transition active:scale-95">
+              <i data-lucide="skip-back" class="w-4 h-4"></i>
+            </button>
+            <button onclick="togglePlayMusic()" id="playPauseBtn" title="เล่น / หยุดเพลง"
+              class="w-10 h-10 rounded-full bg-[#FF9EC9] hover:bg-[#ff8bc0] text-[#6D3854] flex items-center justify-center shadow-sm hover:scale-105 transition active:scale-95">
+              <i data-lucide="play" id="playPauseIcon" class="w-4 h-4 fill-current"></i>
+            </button>
+            <button onclick="nextTrack()" title="เพลงถัดไป" class="text-[#D48CB0] dark:text-pink-400/75 hover:text-[#9E5A7B] hover:scale-110 transition active:scale-95">
+              <i data-lucide="skip-forward" class="w-4 h-4"></i>
+            </button>
+            <button onclick="toggleRepeatMusic()" id="repeatBtn" title="เล่นวนซ้ำ"
+              class="text-[#FF9EC9] hover:scale-110 transition active:scale-95">
+              <i data-lucide="repeat" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="flex items-center gap-2 text-[11px] font-medium text-[#9E5A7B] dark:text-pink-300/80">
+            <span id="musicCurrentTime" class="w-8 text-right tabular-nums">0:00</span>
+            <input type="range" id="musicProgress" min="0" max="100" value="0" oninput="seekMusic(this.value)"
+              class="pink-slider flex-1 cursor-pointer" />
+            <span id="musicDuration" class="w-9 tabular-nums">2:48</span>
+          </div>
+        </div>
+      </div>
+
       <div id="homeButtonsList" class="space-y-3"></div>
 
-      <!-- Customer Review Summary Card -->
-      <div onclick="switchTab('credit')" class="pink-card rounded-[28px] px-6 py-5 cursor-pointer">
+      <div onclick="switchTab('credit')" class="card-outline rounded-[28px] px-6 py-5 cursor-pointer">
         <div class="flex items-center gap-2 text-base font-medium">
-          <i data-lucide="heart" class="w-4 h-4 text-pink-500"></i>
+          <i data-lucide="heart" class="w-4 h-4 text-[#FF7EB9] fill-[#FF7EB9]"></i>
           <span>รีวิวจากลูกค้า</span>
         </div>
         <div class="mt-3 flex items-baseline justify-between">
           <div>
-            <span id="homeAvgRating" class="text-3xl font-semibold">5.0</span><span class="text-sm text-pink-700/70 ml-0.5">/5</span>
+            <span id="homeAvgRating" class="text-3xl font-semibold">5.0</span><span class="text-sm text-[#9C6280] dark:text-pink-300/75 ml-0.5">/5</span>
           </div>
-          <span class="text-xs text-pink-600 dark:text-pink-300 flex items-center gap-1">
+          <span class="text-xs text-[#9C6280] dark:text-pink-300/75 flex items-center gap-1">
             ดูรีวิวทั้งหมด (<span id="homeReviewCount">0</span>) <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
           </span>
         </div>
@@ -194,12 +217,12 @@
     <section id="page-queue" class="hidden space-y-4">
       <div class="px-1">
         <h2 class="text-xl font-bold">Check Queue</h2>
-        <p class="text-xs text-pink-700/75 dark:text-pink-200/75 mt-0.5">ตรวจเช็กสถานะคิวงานปัจจุบัน</p>
+        <p class="text-xs text-[#9C6280] dark:text-pink-300/80 mt-0.5">ตรวจเช็กสถานะคิวงานปัจจุบัน</p>
       </div>
-      <div class="pink-card rounded-full px-4 py-2.5 flex items-center gap-2.5">
-        <i data-lucide="search" class="w-4 h-4 text-pink-400"></i>
+      <div class="card-outline rounded-full px-4 py-2.5 flex items-center gap-2.5">
+        <i data-lucide="search" class="w-4 h-4 text-[#C284A3]"></i>
         <input type="text" id="queueSearchInput" oninput="renderQueue()" placeholder="ค้นหาชื่อลูกค้า / รายละเอียดงาน..."
-          class="w-full bg-transparent text-sm focus:outline-none" />
+          class="w-full bg-transparent text-sm focus:outline-none placeholder-[#C284A3]/70" />
       </div>
       <div id="queueStatusFilters" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
       <div id="queueListContainer" class="space-y-2.5"></div>
@@ -208,19 +231,19 @@
     <!-- PAGE 3: GROUP -->
     <section id="page-group" class="hidden space-y-4">
       <div class="px-1">
-        <h2 class="text-xl font-bold">รวมตัวอย่างงาน & เรทราคา</h2>
-        <p class="text-xs text-pink-700/75 dark:text-pink-200/75 mt-0.5">สนใจรายการไหนกดดูตัวอย่างได้เลย</p>
+        <h2 id="groupPageTitle" class="text-xl font-bold">รวมตัวอย่างงาน & เรทราคา</h2>
+        <p id="groupPageSubtitle" class="text-xs text-[#9C6280] dark:text-pink-300/80 mt-0.5">สนใจรายการไหนกดดูตัวอย่างได้เลย</p>
       </div>
       <div class="flex items-center gap-2">
-        <button onclick="scrollCategories(-150)" class="w-8 h-8 rounded-full pink-card flex items-center justify-center shrink-0">
+        <button onclick="scrollCategories(-150)" class="w-8 h-8 rounded-full card-outline flex items-center justify-center shrink-0">
           <i data-lucide="chevron-left" class="w-4 h-4"></i>
         </button>
         <div id="groupCategoriesBar" class="flex gap-2 overflow-x-auto no-scrollbar py-1 flex-1"></div>
-        <button onclick="scrollCategories(150)" class="w-8 h-8 rounded-full pink-card flex items-center justify-center shrink-0">
+        <button onclick="scrollCategories(150)" class="w-8 h-8 rounded-full card-outline flex items-center justify-center shrink-0">
           <i data-lucide="chevron-right" class="w-4 h-4"></i>
         </button>
       </div>
-      <div class="text-xs text-pink-700/75 px-1"><span id="groupItemCount">0</span> Items</div>
+      <div class="text-xs text-[#9C6280] dark:text-pink-300/80 px-1"><span id="groupItemCount">0</span> Items</div>
       <div id="groupGridContainer" class="grid grid-cols-2 gap-3"></div>
     </section>
 
@@ -228,66 +251,65 @@
     <section id="page-credit" class="hidden space-y-4">
       <div class="px-1">
         <h2 class="text-xl font-bold">จิ้มคำว่า ‘เขียนรีวิว’ เพื่อรีวิวค้าบ</h2>
-        <p class="text-xs text-pink-700/75 dark:text-pink-200/75 mt-0.5">Thanks for your review! It means a lot. ♡</p>
+        <p class="text-xs text-[#9C6280] dark:text-pink-300/80 mt-0.5">Thanks for your review! It means a lot. ♡</p>
       </div>
-      <div class="pink-card rounded-[28px] p-5 flex items-center gap-5">
-        <div class="text-center shrink-0 pr-3 border-r border-pink-200 dark:border-pink-800">
+      <div class="card-outline rounded-[28px] p-5 flex items-center gap-5">
+        <div class="text-center shrink-0 pr-3 border-r border-[#FFD6EB] dark:border-[#693351]">
           <div id="creditBigScore" class="text-4xl font-bold">5.0</div>
-          <div class="text-sm tracking-widest mt-1 text-pink-500">♥♥♥♥♥</div>
-          <div class="text-[11px] text-pink-700/70 mt-1">รีวิวทั้งหมด <span id="creditTotalCount">0</span> รายการ</div>
+          <div class="text-sm tracking-widest mt-1 text-[#FF7EB9]">♥♥♥♥♥</div>
+          <div class="text-[11px] text-[#9C6280] dark:text-pink-300/80 mt-1">รีวิวทั้งหมด <span id="creditTotalCount">0</span> รายการ</div>
         </div>
         <div id="creditBarsContainer" class="flex-1 space-y-1.5 text-xs"></div>
       </div>
-
       <button onclick="openReviewModal()"
-        class="w-full py-3 rounded-full bg-[#FFBCE6] hover:bg-[#ffa6de] text-[#4A2538] font-semibold text-sm transition shadow-sm">
+        class="w-full py-3 rounded-full bg-[#FFD6EA] hover:bg-[#ffc4e1] text-[#6D3854] font-medium text-sm transition shadow-sm">
         เขียนรีวิว
       </button>
-
       <div id="reviewsListContainer" class="space-y-3"></div>
     </section>
-
   </main>
 
   <!-- Floating Bottom Nav -->
   <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md">
-    <div class="pink-card rounded-full px-4 py-2.5 shadow-lg flex items-center justify-around">
-      <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center gap-0.5 text-pink-600 dark:text-pink-300 font-semibold">
+    <div class="card-outline rounded-full px-4 py-2.5 shadow-lg flex items-center justify-around">
+      <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center gap-0.5 text-[#6D3854] dark:text-pink-200 font-medium">
         <i data-lucide="home" class="w-5 h-5"></i>
         <span class="text-[11px]">Home</span>
       </button>
-      <button onclick="switchTab('queue')" data-tab="queue" class="nav-btn flex flex-col items-center gap-0.5 text-pink-400/70">
+      <button onclick="switchTab('queue')" data-tab="queue" class="nav-btn flex flex-col items-center gap-0.5 text-[#C284A3]">
         <i data-lucide="list-checks" class="w-5 h-5"></i>
         <span class="text-[11px]">Queue</span>
       </button>
-      <button onclick="switchTab('group')" data-tab="group" class="nav-btn flex flex-col items-center gap-0.5 text-pink-400/70">
+      <button onclick="switchTab('group')" data-tab="group" class="nav-btn flex flex-col items-center gap-0.5 text-[#C284A3]">
         <i data-lucide="layout-grid" class="w-5 h-5"></i>
         <span class="text-[11px]">Group</span>
       </button>
-      <button onclick="switchTab('credit')" data-tab="credit" class="nav-btn flex flex-col items-center gap-0.5 text-pink-400/70">
+      <button onclick="switchTab('credit')" data-tab="credit" class="nav-btn flex flex-col items-center gap-0.5 text-[#C284A3]">
         <i data-lucide="heart" class="w-5 h-5"></i>
         <span class="text-[11px]">Credit</span>
       </button>
     </div>
   </nav>
 
+  <audio id="htmlAudioPlayer" preload="metadata"></audio>
+
   <!-- Write Review Modal -->
   <div id="reviewModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white dark:bg-[#281522] border border-[#FFBCE6] rounded-3xl max-w-md w-full p-5 space-y-4">
+    <div class="bg-[#FFF9FC] dark:bg-[#2C1523] border border-[#FFBCE6] dark:border-[#693351] rounded-3xl max-w-md w-full p-5 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-bold text-base">เขียนรีวิวให้ร้านค้า ♡</h3>
-        <button onclick="closeReviewModal()" class="p-1.5 rounded-full hover:bg-pink-50 dark:hover:bg-pink-900">
+        <h3 class="font-bold text-base">เขียนรีวิวให้ร้านค้า</h3>
+        <button onclick="closeReviewModal()" class="p-1.5 rounded-full hover:bg-pink-100 dark:hover:bg-pink-950">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
       <div>
-        <label class="text-xs text-pink-700/80 block mb-1">ชื่อของคุณ</label>
+        <label class="text-xs text-[#9C6280] block mb-1">ชื่อของคุณ</label>
         <input type="text" id="revName" placeholder="เช่น :3 หรือชื่อเล่น"
-          class="w-full px-3.5 py-2 rounded-xl border border-pink-200 dark:border-pink-800 bg-pink-50/40 dark:bg-pink-950 text-sm" />
+          class="w-full px-3.5 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-sm" />
       </div>
       <div>
-        <label class="text-xs text-pink-700/80 block mb-1">ให้คะแนนหัวใจ (1 - 5)</label>
-        <select id="revStars" class="w-full px-3.5 py-2 rounded-xl border border-pink-200 dark:border-pink-800 bg-pink-50/40 dark:bg-pink-950 text-sm">
+        <label class="text-xs text-[#9C6280] block mb-1">ให้คะแนนหัวใจ (1 - 5)</label>
+        <select id="revStars" class="w-full px-3.5 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-sm">
           <option value="5">♥♥♥♥♥ (5 ดวง)</option>
           <option value="4">♥♥♥♥ (4 ดวง)</option>
           <option value="3">♥♥♥ (3 ดวง)</option>
@@ -296,11 +318,11 @@
         </select>
       </div>
       <div>
-        <label class="text-xs text-pink-700/80 block mb-1">ข้อความรีวิว</label>
+        <label class="text-xs text-[#9C6280] block mb-1">ข้อความรีวิว</label>
         <textarea id="revText" rows="3" placeholder="งานไวมากคับ น่ารักมาก >—<"
-          class="w-full px-3.5 py-2 rounded-xl border border-pink-200 dark:border-pink-800 bg-pink-50/40 dark:bg-pink-950 text-sm"></textarea>
+          class="w-full px-3.5 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-sm"></textarea>
       </div>
-      <button onclick="submitReview()" id="submitReviewBtn" class="w-full py-2.5 rounded-full bg-[#FF9EC9] text-[#4A2538] font-semibold text-sm">
+      <button onclick="submitReview()" class="w-full py-2.5 rounded-full bg-[#FF8EC7] text-white font-medium text-sm shadow-sm">
         ส่งรีวิว
       </button>
     </div>
@@ -308,190 +330,285 @@
 
   <!-- ADMIN MODAL -->
   <div id="adminModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden items-center justify-center p-3">
-    <div class="bg-white dark:bg-[#23121E] border border-[#FFBCE6] rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="px-5 py-4 border-b border-pink-100 dark:border-pink-900 flex items-center justify-between">
+    <div class="bg-[#FFF9FC] dark:bg-[#26121E] border border-[#FFBCE6] dark:border-[#693351] rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-[#FFD6EB] dark:border-[#572943] flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FF8EC7]"></span>
           <h3 class="font-bold text-base">ระบบหลังบ้าน LOMNHAO STORE</h3>
         </div>
-        <button onclick="closeAdminModal()" class="p-1.5 rounded-full hover:bg-pink-50 dark:hover:bg-pink-900">
+        <button onclick="closeAdminModal()" class="p-1.5 rounded-full hover:bg-pink-100 dark:hover:bg-pink-950">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <!-- Admin Login -->
+      <!-- Admin Login View -->
       <div id="adminLoginBox" class="p-6 space-y-4 text-center">
-        <p class="text-sm">กรอกรหัสผ่านผู้ดูแลระบบ (รหัสเริ่มต้น: <b>1234</b>)</p>
-        <input type="password" id="adminPassInput" placeholder="••••"
-          class="max-w-xs mx-auto w-full text-center px-4 py-2.5 rounded-xl border border-pink-200 dark:border-pink-800 bg-pink-50/40 dark:bg-pink-950 text-base" />
+        <p class="text-sm text-[#8A4B6C] dark:text-pink-200">กรอกรหัสผ่านผู้ดูแลระบบ (รหัสเริ่มต้น: <b>1234</b>)</p>
+        <input type="password" id="adminPassInput" onkeydown="if(event.key==='Enter') checkAdminLogin()" placeholder="••••"
+          class="max-w-xs mx-auto w-full text-center px-4 py-2.5 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-base" />
         <div>
-          <button onclick="checkAdminLogin()" class="px-8 py-2.5 rounded-full bg-[#FF9EC9] text-[#4A2538] text-sm font-semibold">
+          <button onclick="checkAdminLogin()" class="px-8 py-2.5 rounded-full bg-[#FF8EC7] text-white text-sm font-medium shadow-sm">
             เข้าสู่ระบบหลังบ้าน
           </button>
         </div>
       </div>
 
-      <!-- Admin Dashboard -->
+      <!-- Admin Dashboard Content -->
       <div id="adminDashboardBox" class="hidden flex-1 flex flex-col overflow-hidden">
-        <div class="flex gap-1.5 px-4 py-2.5 bg-pink-50/70 dark:bg-pink-950/60 border-b border-pink-100 dark:border-pink-900 overflow-x-auto no-scrollbar text-xs shrink-0">
-          <button onclick="switchAdminTab('home')" data-atab="home" class="atab-btn px-3.5 py-1.5 rounded-full bg-[#FF9EC9] text-[#4A2538] font-semibold whitespace-nowrap">1. รูปร้าน & ปุ่มลิงก์</button>
-          <button onclick="switchAdminTab('music')" data-atab="music" class="atab-btn px-3.5 py-1.5 rounded-full bg-white dark:bg-pink-950 whitespace-nowrap">2. เครื่องเล่นเพลง</button>
-          <button onclick="switchAdminTab('queue')" data-atab="queue" class="atab-btn px-3.5 py-1.5 rounded-full bg-white dark:bg-pink-950 whitespace-nowrap">3. คิวงาน & คำสถานะ</button>
-          <button onclick="switchAdminTab('group')" data-atab="group" class="atab-btn px-3.5 py-1.5 rounded-full bg-white dark:bg-pink-950 whitespace-nowrap">4. ตัวอย่างงาน & Drive</button>
-          <button onclick="switchAdminTab('credit')" data-atab="credit" class="atab-btn px-3.5 py-1.5 rounded-full bg-white dark:bg-pink-950 whitespace-nowrap">5. รีวิว</button>
-          <button onclick="switchAdminTab('system')" data-atab="system" class="atab-btn px-3.5 py-1.5 rounded-full bg-white dark:bg-pink-950 whitespace-nowrap">6. ฐานข้อมูล & รหัสผ่าน</button>
+        <div class="flex gap-1.5 px-4 py-2.5 bg-[#FFF0F7] dark:bg-[#321727] border-b border-[#FFD6EB] dark:border-[#572943] overflow-x-auto no-scrollbar text-xs shrink-0">
+          <button onclick="switchAdminTab('home')" data-atab="home" class="atab-btn px-3.5 py-1.5 rounded-full bg-[#FF8EC7] text-white font-medium whitespace-nowrap">1. รูปร้าน & หน้าแรก</button>
+          <button onclick="switchAdminTab('music')" data-atab="music" class="atab-btn px-3.5 py-1.5 rounded-full bg-white dark:bg-[#3A1B2E] text-[#8A4B6C] dark:text-pink-200 whitespace-nowrap">2. เครื่องเล่นเพลง</button>
+          <button onclick="switchAdminTab('queue')" data-atab="queue" class="atab-btn px-3.5 py-1.5 rounded-full bg-white dark:bg-[#3A1B2E] text-[#8A4B6C] dark:text-pink-200 whitespace-nowrap">3. คิวงาน & คำสถานะ</button>
+          <button onclick="switchAdminTab('group')" data-atab="group" class="atab-btn px-3.5 py-1.5 rounded-full bg-white dark:bg-[#3A1B2E] text-[#8A4B6C] dark:text-pink-200 whitespace-nowrap">4. ตัวอย่างงาน & Drive</button>
+          <button onclick="switchAdminTab('system')" data-atab="system" class="atab-btn px-3.5 py-1.5 rounded-full bg-white dark:bg-[#3A1B2E] text-[#8A4B6C] dark:text-pink-200 whitespace-nowrap">5. Cloud Sync & รหัสผ่าน</button>
         </div>
 
         <div class="p-5 overflow-y-auto space-y-5 flex-1 text-sm">
 
-          <!-- TAB 1: PROFILE & HOME BUTTONS -->
-          <div id="atab-home" class="space-y-4">
-            <div class="p-4 rounded-2xl bg-pink-50/50 dark:bg-pink-950/40 space-y-3 border border-pink-200 dark:border-pink-900">
-              <h4 class="font-semibold text-sm">เปลี่ยนรูปร้าน & ข้อมูลหน้าแรก</h4>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="text-xs text-pink-700/70">อัปโหลดรูปร้านจากเครื่อง</label>
-                  <input type="file" accept="image/*" onchange="uploadStoreAvatar(event)" class="w-full mt-1 text-xs" />
-                </div>
-                <div>
-                  <label class="text-xs text-pink-700/70">หรือใส่ลิงก์รูปร้าน (URL)</label>
-                  <input type="text" id="admStoreAvatar" class="w-full mt-1 px-3 py-1.5 rounded-xl border border-pink-200 dark:border-pink-800 bg-white dark:bg-pink-950 text-xs" />
-                </div>
-                <div>
-                  <label class="text-xs text-pink-700/70">ชื่อร้าน</label>
-                  <input type="text" id="admStoreName" class="w-full mt-1 px-3 py-1.5 rounded-xl border border-pink-200 dark:border-pink-800 bg-white dark:bg-pink-950 text-xs" />
-                </div>
-                <div>
-                  <label class="text-xs text-pink-700/70">คำโปรยใต้ชื่อร้าน</label>
-                  <input type="text" id="admStoreBio" class="w-full mt-1 px-3 py-1.5 rounded-xl border border-pink-200 dark:border-pink-800 bg-white dark:bg-pink-950 text-xs" />
-                </div>
-                <div>
-                  <label class="text-xs text-pink-700/70">เวลาเปิด</label>
-                  <input type="text" id="admOpenTime" class="w-full mt-1 px-3 py-1.5 rounded-xl border border-pink-200 dark:border-pink-800 bg-white dark:bg-pink-950 text-xs" />
-                </div>
-                <div>
-                  <label class="text-xs text-pink-700/70">เวลาปิด</label>
-                  <input type="text" id="admCloseTime" class="w-full mt-1 px-3 py-1.5 rounded-xl border border-pink-200 dark:border-pink-800 bg-white dark:bg-pink-950 text-xs" />
-                </div>
-                <div>
-                  <label class="text-xs text-pink-700/70">หัวข้อการ์ดต้อนรับ</label>
-                  <input type="text" id="admWelcomeTitle" class="w-full mt-1 px-3 py-1.5 rounded-xl border border-pink-200 dark:border-pink-800 bg-white dark:bg-pink-950 text-xs" />
-                </div>
-                <div>
-                  <label class="text-xs text-pink-700/70">ข้อความต้อนรับ</label>
-                  <input type="text" id="admWelcomeDesc" class="w-full mt-1 px-3 py-1.5 rounded-xl border border-pink-200 dark:border-pink-800 bg-white dark:bg-pink-950 text-xs" />
-                </div>
-                <div>
-                  <label class="text-xs text-pink-700/70">ลิงก์ Facebook</label>
-                  <input type="text" id="admFbUrl" class="w-full mt-1 px-3 py-1.5 rounded-xl border border-pink-200 dark:border-pink-800 bg-white dark:bg-pink-950 text-xs" />
-                </div>
-                <div>
-                  <label class="text-xs text-pink-700/70">ลิงก์ LINE</label>
-                  <input type="text" id="admLineUrl" class="w-full mt-1 px-3 py-1.5 rounded-xl border border-pink-200 dark:border-pink-800 bg-white dark:bg-pink-950 text-xs" />
-                </div>
-                <div class="sm:col-span-2">
-                  <label class="text-xs text-pink-700/70">ลิงก์ Discord</label>
-                  <input type="text" id="admDiscordUrl" class="w-full mt-1 px-3 py-1.5 rounded-xl border border-pink-200 dark:border-pink-800 bg-white dark:bg-pink-950 text-xs" />
+          <!-- TAB 1: HOME -->
+          <div id="atab-home" class="space-y-5">
+            <div class="p-4 rounded-2xl bg-[#FFF0F7] dark:bg-[#321727] space-y-3 border border-[#FFBCE6] dark:border-[#693351]">
+              <h4 class="font-semibold text-sm">เปลี่ยนรูปร้าน & ข้อมูลโปรไฟล์</h4>
+              <div class="flex flex-col sm:flex-row items-center gap-4">
+                <img id="admAvatarPreview" src="" alt="Preview" class="w-20 h-20 rounded-full object-cover border-2 border-[#FF8EC7] bg-white shrink-0" />
+                <div class="flex-1 w-full space-y-2">
+                  <label class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FF8EC7] text-white text-xs font-medium cursor-pointer hover:bg-[#ff79bd] transition">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                    <span>เลือกรูปโปรไฟล์ร้านจากเครื่อง</span>
+                    <input type="file" accept="image/*" onchange="uploadStoreAvatar(this)" class="hidden" />
+                  </label>
+                  <div>
+                    <label class="text-[11px] text-[#9C6280] block">หรือวางลิงก์รูปโปรไฟล์ (URL)</label>
+                    <input type="text" id="admStoreAvatar" oninput="document.getElementById('admAvatarPreview').src=this.value||defaultAvatar"
+                      class="w-full mt-0.5 px-3 py-1.5 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                  </div>
                 </div>
               </div>
-              <button onclick="saveHomeGeneral()" class="px-5 py-2 rounded-full bg-[#FF9EC9] text-[#4A2538] text-xs font-semibold">
-                บันทึกข้อมูลหน้าแรกขึ้นคลาวด์
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <div>
+                  <label class="text-xs text-[#9C6280]">ชื่อร้าน</label>
+                  <input type="text" id="admStoreName" class="w-full mt-1 px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E]" />
+                </div>
+                <div>
+                  <label class="text-xs text-[#9C6280]">คำโปรยใต้ชื่อร้าน</label>
+                  <input type="text" id="admStoreBio" class="w-full mt-1 px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E]" />
+                </div>
+                <div>
+                  <label class="text-xs text-[#9C6280]">เวลาเปิด</label>
+                  <input type="text" id="admOpenTime" class="w-full mt-1 px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E]" />
+                </div>
+                <div>
+                  <label class="text-xs text-[#9C6280]">เวลาปิด</label>
+                  <input type="text" id="admCloseTime" class="w-full mt-1 px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E]" />
+                </div>
+                <div>
+                  <label class="text-xs text-[#9C6280]">หัวข้อการ์ดต้อนรับ</label>
+                  <input type="text" id="admWelcomeTitle" class="w-full mt-1 px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E]" />
+                </div>
+                <div>
+                  <label class="text-xs text-[#9C6280]">ข้อความการ์ดต้อนรับ</label>
+                  <input type="text" id="admWelcomeDesc" class="w-full mt-1 px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E]" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                <div>
+                  <label class="text-xs text-[#9C6280]">ลิงก์ Facebook</label>
+                  <input type="text" id="admFbUrl" class="w-full mt-1 px-3 py-1.5 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                </div>
+                <div>
+                  <label class="text-xs text-[#9C6280]">ลิงก์ LINE</label>
+                  <input type="text" id="admLineUrl" class="w-full mt-1 px-3 py-1.5 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                </div>
+                <div>
+                  <label class="text-xs text-[#9C6280]">ลิงก์ Discord</label>
+                  <input type="text" id="admDiscordUrl" class="w-full mt-1 px-3 py-1.5 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                </div>
+              </div>
+              <button onclick="saveHomeGeneral()" class="px-5 py-2 rounded-full bg-[#FF8EC7] text-white text-xs font-medium shadow-sm">
+                บันทึกข้อมูลโปรไฟล์ & หน้าแรก
               </button>
             </div>
 
-            <div class="p-4 rounded-2xl bg-pink-50/50 dark:bg-pink-950/40 space-y-3 border border-pink-200 dark:border-pink-900">
-              <div class="flex items-center justify-between">
-                <h4 class="font-semibold text-sm">จัดการปุ่มเมนูหน้าแรก & ใส่ลิงก์</h4>
-                <button onclick="addHomeButton()" class="px-3 py-1 rounded-full bg-[#FF9EC9] text-[#4A2538] text-xs font-semibold">+ เพิ่มปุ่ม</button>
+            <div class="p-4 rounded-2xl bg-white dark:bg-[#321727] space-y-3 border border-[#FFBCE6] dark:border-[#693351]">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h4 class="font-semibold text-sm">จัดการปุ่มเมนูหน้าแรก</h4>
+                  <p class="text-xs text-[#9C6280]">แก้ไขหัวข้อ ข้อความย่อย ไอคอน และลิงก์ปลายทาง</p>
+                </div>
+                <button onclick="addHomeButton()" class="px-3.5 py-1.5 rounded-full bg-[#FF8EC7] text-white text-xs font-medium shrink-0">
+                  + เพิ่มปุ่มใหม่
+                </button>
               </div>
-              <div id="admHomeButtonsContainer" class="space-y-2.5"></div>
+              <div id="admHomeButtonsContainer" class="space-y-3"></div>
             </div>
           </div>
 
-          <!-- TAB 2: MUSIC PLAYER -->
+          <!-- TAB 2: MUSIC -->
           <div id="atab-music" class="hidden space-y-4">
-            <div class="p-4 rounded-2xl bg-pink-50/50 dark:bg-pink-950/40 space-y-3 border border-pink-200 dark:border-pink-900">
-              <h4 class="font-semibold text-sm">เพิ่มเพลงในเครื่องเล่น melody ♡</h4>
+            <div class="p-4 rounded-2xl bg-[#FFF0F7] dark:bg-[#321727] space-y-3 border border-[#FFBCE6] dark:border-[#693351]">
+              <h4 class="font-semibold text-sm">เพิ่มเพลงใหม่ลงเครื่องเล่นหน้าเว็บ</h4>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <input type="text" id="mTitle" placeholder="ชื่อเพลง (เช่น melody ♡)" class="px-3 py-2 rounded-xl border border-pink-200 dark:border-pink-800 bg-white dark:bg-pink-950 text-xs" />
-                <input type="url" id="mCover" placeholder="ลิงก์รูปปกเพลง (URL)" class="px-3 py-2 rounded-xl border border-pink-200 dark:border-pink-800 bg-white dark:bg-pink-950 text-xs" />
-                <input type="url" id="mAudioUrl" placeholder="ลิงก์ไฟล์เพลง .mp3 (เว้นว่างเพื่อใช้เสียงกล่องดนตรี)" class="sm:col-span-2 px-3 py-2 rounded-xl border border-pink-200 dark:border-pink-800 bg-white dark:bg-pink-950 text-xs" />
+                <div>
+                  <label class="text-xs text-[#9C6280]">ชื่อเพลง</label>
+                  <input type="text" id="mTitle" placeholder="เช่น melody ♡" class="w-full mt-1 px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                </div>
+                <div>
+                  <label class="text-xs text-[#9C6280]">รูปแบบเสียงเพลง</label>
+                  <select id="mType" onchange="toggleMusicSourceInput()" class="w-full mt-1 px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs">
+                    <option value="synth">ทำนองกล่องดนตรีพาสเทลในตัว</option>
+                    <option value="url">ใส่ลิงก์ไฟล์เพลง (.mp3 / Audio URL)</option>
+                  </select>
+                </div>
+                <div id="mUrlBox" class="hidden sm:col-span-2">
+                  <label class="text-xs text-[#9C6280]">ลิงก์ไฟล์เสียง MP3 หรืออัปโหลดไฟล์เสียง</label>
+                  <div class="flex gap-2 mt-1">
+                    <input type="url" id="mAudioUrl" placeholder="https://example.com/song.mp3" class="flex-1 px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                    <label class="px-3 py-2 rounded-xl bg-[#FFD6EA] text-[#6D3854] text-xs font-medium cursor-pointer shrink-0">
+                      อัปโหลด MP3
+                      <input type="file" accept="audio/*" onchange="uploadAudioFile(this)" class="hidden" />
+                    </label>
+                  </div>
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="text-xs text-[#9C6280]">รูปปกเพลง (URL หรืออัปโหลด)</label>
+                  <div class="flex gap-2 mt-1">
+                    <input type="text" id="mCoverUrl" placeholder="วางลิงก์รูปปกเพลง..." class="flex-1 px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                    <label class="px-3 py-2 rounded-xl bg-[#FFD6EA] text-[#6D3854] text-xs font-medium cursor-pointer shrink-0">
+                      เลือกรูปปก
+                      <input type="file" accept="image/*" onchange="uploadMusicCover(this)" class="hidden" />
+                    </label>
+                  </div>
+                </div>
               </div>
-              <button onclick="addMusicTrack()" class="px-5 py-2 rounded-full bg-[#FF9EC9] text-[#4A2538] text-xs font-semibold">+ เพิ่มเพลง</button>
+              <button onclick="addNewTrack()" class="px-5 py-2 rounded-full bg-[#FF8EC7] text-white text-xs font-medium shadow-sm">
+                + เพิ่มเพลงในเพลย์ลิสต์
+              </button>
             </div>
-            <div id="admMusicList" class="space-y-2"></div>
+            <div class="space-y-2">
+              <h4 class="font-semibold text-xs text-[#9C6280]">รายการเพลงทั้งหมด</h4>
+              <div id="admTracksList" class="space-y-2"></div>
+            </div>
           </div>
 
           <!-- TAB 3: QUEUE -->
-          <div id="atab-queue" class="hidden space-y-4">
-            <div class="p-4 rounded-2xl bg-pink-50/50 dark:bg-pink-950/40 space-y-3 border border-pink-200 dark:border-pink-900">
+          <div id="atab-queue" class="hidden space-y-5">
+            <div class="p-4 rounded-2xl bg-[#FFF0F7] dark:bg-[#321727] space-y-3 border border-[#FFBCE6] dark:border-[#693351]">
               <div class="flex items-center justify-between">
                 <h4 class="font-semibold text-sm">แก้ไขคำสถานะคิวงาน</h4>
-                <button onclick="addCustomStatus()" class="px-3 py-1 rounded-full bg-[#FF9EC9] text-[#4A2538] text-xs font-semibold">+ เพิ่มสถานะ</button>
+                <button onclick="addCustomStatus()" class="px-3 py-1 rounded-full bg-[#FF8EC7] text-white text-xs">+ เพิ่มสถานะ</button>
               </div>
               <div id="admStatusList" class="space-y-2"></div>
             </div>
-
-            <div class="p-4 rounded-2xl bg-pink-50/50 dark:bg-pink-950/40 space-y-3 border border-pink-200 dark:border-pink-900">
+            <div class="p-4 rounded-2xl bg-white dark:bg-[#321727] space-y-3 border border-[#FFBCE6] dark:border-[#693351]">
               <h4 class="font-semibold text-sm">เพิ่มคิวงานใหม่</h4>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <input type="text" id="newQCustomer" placeholder="ชื่อลูกค้า" class="px-3 py-2 rounded-xl border border-pink-200 dark:border-pink-800 bg-white dark:bg-pink-950 text-xs" />
-                <input type="text" id="newQDetail" placeholder="รายละเอียดงาน" class="px-3 py-2 rounded-xl border border-pink-200 dark:border-pink-800 bg-white dark:bg-pink-950 text-xs" />
-                <select id="newQStatus" class="px-3 py-2 rounded-xl border border-pink-200 dark:border-pink-800 bg-white dark:bg-pink-950 text-xs"></select>
+                <input type="text" id="newQCustomer" placeholder="ชื่อลูกค้า" class="px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-[#FFF9FC] dark:bg-[#3A1B2E] text-xs" />
+                <input type="text" id="newQDetail" placeholder="รายละเอียดงาน" class="px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-[#FFF9FC] dark:bg-[#3A1B2E] text-xs" />
+                <select id="newQStatus" class="px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-[#FFF9FC] dark:bg-[#3A1B2E] text-xs"></select>
               </div>
-              <button onclick="addNewQueue()" class="px-5 py-2 rounded-full bg-[#FF9EC9] text-[#4A2538] text-xs font-semibold">+ เพิ่มคิวงาน</button>
+              <button onclick="addNewQueue()" class="px-5 py-2 rounded-full bg-[#FF8EC7] text-white text-xs font-medium">+ เพิ่มคิวงาน</button>
             </div>
             <div id="admQueueList" class="space-y-2"></div>
           </div>
 
-          <!-- TAB 4: GROUP & DRIVE -->
+          <!-- TAB 4: GROUP -->
           <div id="atab-group" class="hidden space-y-4">
-            <div class="p-4 rounded-2xl bg-pink-50/50 dark:bg-pink-950/40 space-y-3 border border-pink-200 dark:border-pink-900">
+            <div class="p-4 rounded-2xl bg-[#FFF0F7] dark:bg-[#321727] space-y-3 border border-[#FFBCE6] dark:border-[#693351]">
               <h4 class="font-semibold text-sm">เพิ่ม / แก้ไขรายการตัวอย่างงาน</h4>
               <input type="hidden" id="editGroupId" />
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <input type="text" id="gTitle" placeholder="ชื่องาน / ชื่อกลุ่ม" class="px-3 py-2 rounded-xl border border-pink-200 dark:border-pink-800 bg-white dark:bg-pink-950 text-xs" />
-                <input type="text" id="gPrice" placeholder="ราคา (เช่น 99)" class="px-3 py-2 rounded-xl border border-pink-200 dark:border-pink-800 bg-white dark:bg-pink-950 text-xs" />
-                <input type="text" id="gCategory" placeholder="หมวดหมู่ (เช่น ป้าย, ชีต)" class="px-3 py-2 rounded-xl border border-pink-200 dark:border-pink-800 bg-white dark:bg-pink-950 text-xs" />
-                <input type="text" id="gTag" placeholder="ป้ายมุมขวา (เช่น ยังอัพอยู่)" class="px-3 py-2 rounded-xl border border-pink-200 dark:border-pink-800 bg-white dark:bg-pink-950 text-xs" />
-                <input type="url" id="gImage" placeholder="ลิงก์รูปปก (URL)" class="sm:col-span-2 px-3 py-2 rounded-xl border border-pink-200 dark:border-pink-800 bg-white dark:bg-pink-950 text-xs" />
-                <input type="url" id="gDriveLink" placeholder="ลิงก์ Google Drive (สำหรับปุ่ม Example)" class="sm:col-span-2 px-3 py-2 rounded-xl border border-pink-300 dark:border-pink-800 bg-white dark:bg-pink-950 text-xs" />
+                <input type="text" id="gTitle" placeholder="ชื่องาน / ชื่อกลุ่ม" class="px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                <input type="text" id="gPrice" placeholder="ราคา (เช่น 99)" class="px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                <input type="text" id="gCategory" placeholder="หมวดหมู่ (เช่น ป้าย, ชีต, ตูน)" class="px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                <input type="text" id="gTag" placeholder="ป้ายมุมขวา (เช่น ยังอัพอยู่)" class="px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                <div class="sm:col-span-2 flex gap-2">
+                  <input type="text" id="gImage" placeholder="ลิงก์รูปภาพปก (URL) หรือเลือกรูปจากเครื่อง" class="flex-1 px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                  <label class="px-3 py-2 rounded-xl bg-[#FFD6EA] text-[#6D3854] text-xs font-medium cursor-pointer shrink-0">
+                    เลือกรูปปก
+                    <input type="file" accept="image/*" onchange="uploadGroupCover(this)" class="hidden" />
+                  </label>
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="text-xs font-medium text-[#C24B85] dark:text-pink-300">ลิงก์ตัวอย่างงาน Google Drive (สำหรับปุ่ม Example)</label>
+                  <input type="url" id="gDriveLink" placeholder="https://drive.google.com/..." class="w-full mt-1 px-3 py-2 rounded-xl border border-[#FF8EC7] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                </div>
               </div>
-              <button onclick="saveGroupItem()" class="px-5 py-2 rounded-full bg-[#FF9EC9] text-[#4A2538] text-xs font-semibold">บันทึกรายการ</button>
+              <button onclick="saveGroupItem()" class="px-5 py-2 rounded-full bg-[#FF8EC7] text-white text-xs font-medium">บันทึกรายการ</button>
             </div>
             <div id="admGroupList" class="space-y-2"></div>
           </div>
 
-          <!-- TAB 5: REVIEWS -->
-          <div id="atab-credit" class="hidden space-y-2">
-            <div id="admReviewList" class="space-y-2"></div>
-          </div>
-
-          <!-- TAB 6: DATABASE SYNC & PASSWORD -->
-          <div id="atab-system" class="hidden space-y-4">
-            <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 space-y-3 border border-emerald-200 dark:border-emerald-800">
-              <h4 class="font-semibold text-sm text-emerald-800 dark:text-emerald-300">เชื่อมต่อฐานข้อมูลออนไลน์ (ให้ทุกเครื่องเห็นอัปเดตตรงกัน)</h4>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                วางลิงก์ <b>Firebase Realtime Database URL</b> (เช่น <code>https://your-shop-default-rtdb.asia-southeast1.firebasedatabase.app</code>) ด้านล่างนี้ เมื่อบันทึกแล้วข้อมูลทั้งหมดและรีวิวของลูกค้าจะซิงก์ตรงกันทุกเครื่องแบบเรียลไทม์ครับ
+          <!-- TAB 5: CLOUD SYNC, PASSWORD & SYSTEM -->
+          <div id="atab-system" class="hidden space-y-5">
+            <!-- Cloud Sync Box -->
+            <div class="p-4 rounded-2xl bg-[#FFF0F7] dark:bg-[#321727] space-y-3 border-2 border-[#FF8EC7]">
+              <div class="flex items-center justify-between">
+                <h4 class="font-semibold text-sm flex items-center gap-2 text-[#C24B85] dark:text-pink-300">
+                  <i data-lucide="cloud" class="w-4 h-4"></i>
+                  <span>เชื่อมต่อ Cloud Sync (อัปเดตข้อมูลตรงกันทุกเครื่อง)</span>
+                </h4>
+              </div>
+              <p class="text-xs text-[#8A4B6C] dark:text-pink-200/80">
+                วาง <b>Firebase Realtime Database URL</b> เพื่อซิงค์คิวงาน รูปร้าน ลิงก์ และรีวิวให้ลูกค้าทุกคนเห็นอัปเดตอัตโนมัติ
               </p>
-              <input type="url" id="admFirebaseUrl" placeholder="https://ชื่อโปรเจกต์-default-rtdb.firebaseio.com"
-                class="w-full px-3.5 py-2 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-white dark:bg-pink-950 text-xs" />
+              <div>
+                <input type="url" id="firebaseUrlInput" placeholder="https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app"
+                  class="w-full px-3 py-2 rounded-xl border border-[#FF8EC7] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+              </div>
               <div class="flex flex-wrap gap-2">
-                <button onclick="saveFirebaseConfig()" class="px-5 py-2 rounded-full bg-emerald-600 text-white text-xs font-semibold">
-                  เชื่อมต่อ & อัปโหลดข้อมูลขึ้นคลาวด์ทันที
+                <button onclick="connectFirebaseSync()" class="px-4 py-2 rounded-full bg-[#FF8EC7] text-white text-xs font-medium shadow-sm">
+                  บันทึก & เชื่อมต่อ Cloud Sync
+                </button>
+                <button onclick="forcePushCloud()" class="px-4 py-2 rounded-full bg-white dark:bg-[#3A1B2E] border border-[#FFBCE6] text-xs font-medium">
+                  อัปโหลดข้อมูลขึ้น Cloud ทันที
                 </button>
               </div>
             </div>
 
-            <div class="p-4 rounded-2xl bg-pink-50/50 dark:bg-pink-950/40 space-y-3 border border-pink-200 dark:border-pink-900">
-              <h4 class="font-semibold text-sm">เปลี่ยนรหัสผ่านระบบหลังบ้าน</h4>
-              <div class="flex gap-2">
-                <input type="text" id="admNewPass" placeholder="กรอกรหัสผ่านใหม่"
-                  class="flex-1 px-3.5 py-2 rounded-xl border border-pink-200 dark:border-pink-800 bg-white dark:bg-pink-950 text-xs" />
-                <button onclick="changeAdminPassword()" class="px-5 py-2 rounded-full bg-[#FF9EC9] text-[#4A2538] text-xs font-semibold">
-                  เปลี่ยนรหัสผ่าน
+            <!-- Change Password -->
+            <div class="p-4 rounded-2xl bg-white dark:bg-[#321727] space-y-3 border border-[#FFBCE6] dark:border-[#693351]">
+              <h4 class="font-semibold text-sm flex items-center gap-2">
+                <i data-lucide="key-round" class="w-4 h-4 text-[#FF8EC7]"></i>
+                <span>เปลี่ยนรหัสผ่านเข้าสู่ระบบหลังบ้าน</span>
+              </h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="text-xs text-[#9C6280]">รหัสผ่านเดิม</label>
+                  <input type="password" id="oldAdminPass" placeholder="กรอกรหัสผ่านเดิม"
+                    class="w-full mt-1 px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                </div>
+                <div>
+                  <label class="text-xs text-[#9C6280]">รหัสผ่านใหม่</label>
+                  <input type="password" id="newAdminPass" placeholder="ตั้งรหัสผ่านใหม่"
+                    class="w-full mt-1 px-3 py-2 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+                </div>
+              </div>
+              <button onclick="changeAdminPassword()" class="px-5 py-2 rounded-full bg-[#FF8EC7] text-white text-xs font-medium shadow-sm">
+                บันทึกรหัสผ่านใหม่
+              </button>
+            </div>
+
+            <!-- Export / Import -->
+            <div class="p-4 rounded-2xl bg-white dark:bg-[#321727] space-y-3 border border-[#FFBCE6] dark:border-[#693351]">
+              <h4 class="font-semibold text-sm">สำรองข้อมูล & รีเซ็ตระบบ</h4>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="exportStoreJson()" class="px-4 py-2 rounded-full bg-[#FFD6EA] text-[#6D3854] text-xs font-medium">
+                  Export ไฟล์สำรองข้อมูล (.json)
+                </button>
+                <label class="px-4 py-2 rounded-full bg-[#FFF0F7] border border-[#FFBCE6] text-[#6D3854] text-xs font-medium cursor-pointer">
+                  Import กู้คืนข้อมูล (.json)
+                  <input type="file" accept=".json" onchange="importStoreJson(this)" class="hidden" />
+                </label>
+                <button onclick="resetToDefaultStore()" class="px-4 py-2 rounded-full bg-rose-50 text-rose-600 border border-rose-200 text-xs font-medium">
+                  รีเซ็ตค่าเริ่มต้นทั้งหมด
                 </button>
               </div>
+            </div>
+
+            <!-- Reviews Management -->
+            <div class="p-4 rounded-2xl bg-white dark:bg-[#321727] space-y-2 border border-[#FFBCE6] dark:border-[#693351]">
+              <h4 class="font-semibold text-sm">จัดการรีวิวลูกค้า</h4>
+              <div id="admReviewList" class="space-y-2 pt-1"></div>
             </div>
           </div>
 
@@ -500,36 +617,65 @@
     </div>
   </div>
 
-  <!-- Hidden HTML5 Audio Element -->
-  <audio id="bgAudio" crossorigin="anonymous"></audio>
-
   <script>
-    // =========================================================================
-    // ใส่ลิงก์ Firebase Realtime Database URL ของคุณตรงนี้เพื่อให้ทุกเครื่องซิงก์ทันที
-    // ตัวอย่าง: const DEFAULT_FIREBASE_URL = "https://lomnhao-store-default-rtdb.asia-southeast1.firebasedatabase.app";
-    // =========================================================================
-    const DEFAULT_FIREBASE_URL = "";
+    // ใส่ Firebase Realtime Database URL ของคุณตรงนี้เพื่อให้ลูกค้าทุกเครื่องเชื่อมต่ออัตโนมัติทันทีที่เปิดเว็บ
+    const HARDCODED_FIREBASE_URL = "";
 
     const defaultAvatar = "data:image/svg+xml;utf8," + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-        <rect width="200" height="200" fill="#FDE2E7"/>
-        <circle cx="100" cy="108" r="52" fill="#FFF0F5"/>
-        <path d="M62 75 Q52 20 75 22 Q92 24 88 72" fill="#4A2538"/>
-        <path d="M138 75 Q148 20 125 22 Q108 24 112 72" fill="#4A2538"/>
-        <path d="M52 105 C52 62 148 62 148 105 L148 145 L52 145 Z" fill="#3B1D2E"/>
-        <circle cx="100" cy="112" r="36" fill="#FFF5F8"/>
-        <circle cx="85" cy="110" r="9" fill="none" stroke="#4A2538" stroke-width="2.5"/>
-        <circle cx="115" cy="110" r="9" fill="none" stroke="#4A2538" stroke-width="2.5"/>
-        <line x1="94" y1="110" x2="106" y2="110" stroke="#4A2538" stroke-width="2.5"/>
-        <circle cx="85" cy="110" r="2.5" fill="#4A2538"/>
-        <circle cx="115" cy="110" r="2.5" fill="#4A2538"/>
-        <path d="M96 123 Q100 127 104 123" fill="none" stroke="#EC4899" stroke-width="2.5" stroke-linecap="round"/>
+        <rect width="200" height="200" fill="#FFE8F3"/>
+        <circle cx="100" cy="108" r="52" fill="#FFD1E6"/>
+        <path d="M62 75 Q52 20 75 22 Q92 24 88 72" fill="#6D3854"/>
+        <path d="M138 75 Q148 20 125 22 Q108 24 112 72" fill="#6D3854"/>
+        <path d="M52 105 C52 62 148 62 148 105 L148 145 L52 145 Z" fill="#4A253A"/>
+        <circle cx="100" cy="112" r="36" fill="#FFF5F9"/>
+        <circle cx="85" cy="110" r="9" fill="none" stroke="#8A4B6C" stroke-width="2.5"/>
+        <circle cx="115" cy="110" r="9" fill="none" stroke="#8A4B6C" stroke-width="2.5"/>
+        <line x1="94" y1="110" x2="106" y2="110" stroke="#8A4B6C" stroke-width="2.5"/>
+        <circle cx="85" cy="110" r="2.5" fill="#6D3854"/>
+        <circle cx="115" cy="110" r="2.5" fill="#6D3854"/>
+        <circle cx="75" cy="119" r="4" fill="#FF9EC9" opacity="0.6"/>
+        <circle cx="125" cy="119" r="4" fill="#FF9EC9" opacity="0.6"/>
+        <path d="M96 123 Q100 127 104 123" fill="none" stroke="#FF5C9D" stroke-width="2.5" stroke-linecap="round"/>
         <path d="M65 165 Q100 140 135 165 L145 200 L55 200 Z" fill="#FFBCE6"/>
       </svg>
     `);
 
+    const defaultMusicCover = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+        <defs>
+          <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFF0F7"/>
+            <stop offset="100%" stop-color="#FFD9EC"/>
+          </linearGradient>
+        </defs>
+        <rect width="200" height="200" fill="url(#bgGrad)"/>
+        <path d="M55 68 Q35 15 68 20 Q88 25 84 68" fill="#FFFFFF" stroke="#F4B8D8" stroke-width="3"/>
+        <path d="M145 68 Q165 15 132 20 Q112 25 116 68" fill="#FFFFFF" stroke="#F4B8D8" stroke-width="3"/>
+        <circle cx="100" cy="108" r="54" fill="#FFFFFF" stroke="#F4B8D8" stroke-width="3"/>
+        <circle cx="100" cy="115" r="40" fill="#FFF7FA"/>
+        <path d="M62 110 C62 72 138 72 138 110 C130 92 115 95 100 105 C85 95 70 92 62 110 Z" fill="#F9E8F0"/>
+        <path d="M88 64 L100 72 L88 80 Z" fill="#FFB3D9"/>
+        <path d="M112 64 L100 72 L112 80 Z" fill="#FFB3D9"/>
+        <circle cx="100" cy="72" r="4" fill="#FF8EC7"/>
+        <path d="M78 118 Q85 123 92 118" fill="none" stroke="#8A4B6C" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M108 118 Q115 123 122 118" fill="none" stroke="#8A4B6C" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="77" cy="126" rx="7" ry="4" fill="#FF9EC9" opacity="0.55"/>
+        <ellipse cx="123" cy="126" rx="7" ry="4" fill="#FF9EC9" opacity="0.55"/>
+        <path d="M97 130 Q100 133 103 130" fill="none" stroke="#C26D96" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    `);
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      document.getElementById("toastText").textContent = msg;
+      box.classList.remove("opacity-0");
+      setTimeout(() => box.classList.add("opacity-0"), 2400);
+    }
+
     const defaultState = {
       password: "1234",
+      updatedAt: 0,
       profile: {
         name: "LOMNHAO STORE",
         bio: "รับทำป้าย / ตารางชีต / เว็บสำเร็จรูป & งานออกแบบครบวงจร",
@@ -542,13 +688,9 @@
         lineUrl: "https://line.me",
         discordUrl: "https://discord.com"
       },
-      playlist: [
-        {
-          id: "m1",
-          title: "melody ♡",
-          cover: defaultAvatar,
-          audioUrl: "" // เว้นว่างจะเล่นทำนองกล่องดนตรีพาสเทลอัตโนมัติ
-        }
+      tracks: [
+        { id: "t1", title: "melody ♡", type: "synth", melodyPreset: 0, duration: 168, cover: defaultMusicCover, url: "" },
+        { id: "t2", title: "sakura snow music box ❄", type: "synth", melodyPreset: 1, duration: 145, cover: defaultMusicCover, url: "" }
       ],
       homeButtons: [
         { id: "btn-1", icon: "list-checks", title: "Check Queue", subtitle: "ตรวจคิวงาน", actionType: "tab", targetTab: "queue", url: "" },
@@ -557,35 +699,20 @@
         { id: "btn-4", icon: "image", title: "เลือกตูน/บล็อก/ของตกแต่ง", subtitle: "แคปแจ้งตามขั้นตอน", actionType: "link", targetTab: "group", url: "https://drive.google.com" }
       ],
       statuses: [
-        { id: "s1", label: "รอคิว", color: "#FEF3C7", text: "#92400E" },
-        { id: "s2", label: "ร่างภาพ", color: "#FCE7F3", text: "#9D174D" },
-        { id: "s3", label: "เช็คงาน", color: "#FFE4E6", text: "#BE123C" },
-        { id: "s4", label: "ลงสี", color: "#F3E8FF", text: "#6B21A8" },
+        { id: "s1", label: "รอคิว", color: "#FFE8F3", text: "#9D2B63" },
+        { id: "s2", label: "ร่างภาพ", color: "#FCE7F3", text: "#831843" },
+        { id: "s3", label: "เช็คงาน", color: "#F3E8FF", text: "#6B21A8" },
+        { id: "s4", label: "ลงสี", color: "#FFE4E6", text: "#9F1239" },
         { id: "s5", label: "เสร็จแล้ว", color: "#DCFCE7", text: "#166534" }
       ],
       queues: [
         { id: "q1", customer: "คุณมายด์", detail: "ป้ายบัญชี + ป้ายรีวิว", status: "ลงสี", date: "10 Dec 2026" },
-        { id: "q2", customer: "คุณพีช", detail: "ตารางชีตเช็คคิวพาสเทล", status: "เช็คงาน", date: "10 Dec 2026" }
+        { id: "q2", customer: "คุณพีช", detail: "ตารางชีตเช็คคิวพาสเทล", status: "เช็คงาน", date: "10 Dec 2026" },
+        { id: "q3", customer: "คุณนัท", detail: "เว็บหน้าร้านสำเร็จรูป", status: "รอคิว", date: "10 Dec 2026" }
       ],
       groups: [
-        {
-          id: "g1",
-          title: "ป้ายบัญชีพาสเทล",
-          price: "99",
-          category: "ป้าย",
-          tag: "พร้อมส่ง",
-          image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500&q=80",
-          driveLink: "https://drive.google.com"
-        },
-        {
-          id: "g2",
-          title: "ตารางชีตเช็คสต็อก",
-          price: "159",
-          category: "ชีต",
-          tag: "ขายดี",
-          image: "https://images.unsplash.com/photo-1557683316-973673baf926?w=500&q=80",
-          driveLink: "https://drive.google.com"
-        }
+        { id: "g1", title: "JubyJellToon", price: "99", category: "ตูน", tag: "ยังอัพอยู่", image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500&q=80", driveLink: "https://drive.google.com" },
+        { id: "g2", title: "Flavour Lab", price: "389", category: "บล็อก", tag: "ยังอัพอยู่", image: "https://images.unsplash.com/photo-1557683316-973673baf926?w=500&q=80", driveLink: "https://drive.google.com" }
       ],
       reviews: [
         { id: "r1", name: ":3", stars: 5, text: "งานไวมากคับ น่ารักมาก >—<", date: "7 Dec 2026" },
@@ -593,172 +720,284 @@
       ]
     };
 
-    let state = JSON.parse(localStorage.getItem("lomnhao_pink_v1")) || defaultState;
-    let firebaseUrl = (localStorage.getItem("lomnhao_fb_url") || DEFAULT_FIREBASE_URL).replace(/\/$/, "");
+    let state = JSON.parse(localStorage.getItem("lomnhao_pink_v2")) || JSON.parse(JSON.stringify(defaultState));
+    if (!state.tracks || !state.tracks.length) state.tracks = JSON.parse(JSON.stringify(defaultState.tracks));
+
     let activeQueueFilter = "ทั้งหมด";
     let activeGroupCategory = "ทั้งหมด";
     let isAdminLoggedIn = false;
 
-    // Cloud Sync Functions (Firebase REST + Real-time Polling)
-    function updateSyncUI(status, text) {
+    // ==================== CLOUD REAL-TIME SYNC ENGINE ====================
+    function getFirebaseBaseUrl() {
+      const saved = localStorage.getItem("lomnhao_firebase_url") || HARDCODED_FIREBASE_URL;
+      return saved ? saved.replace(/\/+$/, "") : "";
+    }
+
+    function updateSyncIndicator(status, label) {
       const dot = document.getElementById("syncDot");
-      const txt = document.getElementById("syncText");
-      txt.textContent = text;
-      dot.className = status === "online"
-        ? "w-2 h-2 rounded-full bg-emerald-400 animate-pulse"
-        : status === "syncing"
-        ? "w-2 h-2 rounded-full bg-sky-400 animate-ping"
-        : "w-2 h-2 rounded-full bg-amber-400";
+      const text = document.getElementById("syncText");
+      text.textContent = label;
+      dot.className = "w-2 h-2 rounded-full " + (
+        status === "online" ? "bg-emerald-400 animate-pulse" :
+        status === "syncing" ? "bg-sky-400 animate-ping" :
+        status === "error" ? "bg-rose-500" : "bg-amber-400"
+      );
     }
 
-    async function loadFromCloud() {
-      if (!firebaseUrl) {
-        updateSyncUI("offline", "โหมดเครื่องนี้ (ตั้งค่าซิงก์ในหลังบ้าน)");
-        return;
-      }
+    async function pushToCloud() {
+      const baseUrl = getFirebaseBaseUrl();
+      if (!baseUrl) return;
       try {
-        const res = await fetch(`${firebaseUrl}/storeData.json`);
-        if (!res.ok) throw new Error("Fetch failed");
-        const cloudData = await res.json();
-        if (cloudData) {
-          state = { ...defaultState, ...cloudData };
-          if (!Array.isArray(state.reviews)) state.reviews = Object.values(state.reviews || {});
-          if (!Array.isArray(state.queues)) state.queues = Object.values(state.queues || {});
-          if (!Array.isArray(state.groups)) state.groups = Object.values(state.groups || {});
-          if (!Array.isArray(state.homeButtons)) state.homeButtons = Object.values(state.homeButtons || {});
-          if (!Array.isArray(state.statuses)) state.statuses = Object.values(state.statuses || {});
-          if (!Array.isArray(state.playlist)) state.playlist = Object.values(state.playlist || {});
-          localStorage.setItem("lomnhao_pink_v1", JSON.stringify(state));
-          renderAll();
-          if (isAdminLoggedIn) renderAdminPanel();
-        }
-        updateSyncUI("online", "ออนไลน์ • ซิงก์ทุกเครื่องแล้ว");
-      } catch (e) {
-        updateSyncUI("offline", "เชื่อมต่อคลาวด์ไม่สำเร็จ");
-      }
-    }
-
-    async function saveState() {
-      localStorage.setItem("lomnhao_pink_v1", JSON.stringify(state));
-      renderAll();
-      if (!firebaseUrl) return;
-      updateSyncUI("syncing", "กำลังอัปเดตขึ้นคลาวด์...");
-      try {
-        await fetch(`${firebaseUrl}/storeData.json`, {
+        updateSyncIndicator("syncing", "กำลังอัปเดต...");
+        const res = await fetch(`${baseUrl}/storeData.json`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(state)
         });
-        updateSyncUI("online", "ออนไลน์ • ซิงก์ทุกเครื่องแล้ว");
-      } catch (e) {
-        updateSyncUI("offline", "บันทึกคลาวด์ไม่สำเร็จ");
+        if (!res.ok) throw new Error("Sync failed");
+        updateSyncIndicator("online", "Live Sync");
+      } catch (err) {
+        updateSyncIndicator("error", "Sync Error");
       }
     }
 
-    // =========================================================================
-    // MUSIC PLAYER (รองรับทั้งไฟล์ MP3 และกล่องดนตรีสังเคราะห์ในตัว)
-    // =========================================================================
-    let currentTrackIdx = 0;
-    let isPlaying = false;
-    let isLoop = true;
-    let synthInterval = null;
-    let synthStep = 0;
-    let audioCtx = null;
-    const bgAudio = document.getElementById("bgAudio");
-
-    function playMusicBoxNote() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      const melody = [523.25, 659.25, 783.99, 1046.50, 987.77, 783.99, 659.25, 587.33];
-      const freq = melody[synthStep % melody.length];
-      synthStep++;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.55);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.6);
-
-      const sec = synthStep % 30;
-      document.getElementById("musicCurrentTime").textContent = `0:${sec < 10 ? '0' + sec : sec}`;
-      document.getElementById("musicSeek").value = Math.round((sec / 30) * 100);
-    }
-
-    function renderMusicPlayer() {
-      const track = state.playlist[currentTrackIdx] || state.playlist[0];
-      if (!track) return;
-      document.getElementById("musicTitle").textContent = track.title || "melody ♡";
-      document.getElementById("musicCover").src = track.cover || defaultAvatar;
-      const icon = document.getElementById("playPauseIcon");
-      icon.setAttribute("data-lucide", isPlaying ? "pause" : "play");
-    }
-
-    function togglePlayMusic() {
-      const track = state.playlist[currentTrackIdx] || state.playlist[0];
-      isPlaying = !isPlaying;
-      if (isPlaying) {
-        if (track && track.audioUrl) {
-          if (bgAudio.src !== track.audioUrl) bgAudio.src = track.audioUrl;
-          bgAudio.loop = isLoop;
-          bgAudio.play().catch(() => {});
-        } else {
-          document.getElementById("musicDuration").textContent = "0:30";
-          playMusicBoxNote();
-          synthInterval = setInterval(playMusicBoxNote, 650);
+    async function pullFromCloud(silent = true) {
+      const baseUrl = getFirebaseBaseUrl();
+      if (!baseUrl) {
+        updateSyncIndicator("local", "Local Mode");
+        return;
+      }
+      try {
+        const res = await fetch(`${baseUrl}/storeData.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("Fetch failed");
+        const cloudData = await res.json();
+        if (cloudData && cloudData.profile) {
+          // อัปเดตเฉพาะเมื่อข้อมูลบน Cloud ใหม่กว่าในเครื่อง
+          if ((cloudData.updatedAt || 0) > (state.updatedAt || 0)) {
+            state = cloudData;
+            localStorage.setItem("lomnhao_pink_v2", JSON.stringify(state));
+            renderAll();
+            if (isAdminLoggedIn) renderAdminPanel();
+            if (!silent) showToast("ดึงข้อมูลล่าสุดจาก Cloud เรียบร้อย ♥");
+          }
+          updateSyncIndicator("online", "Live Sync");
+        } else if (cloudData === null) {
+          // หากฐานข้อมูลยังว่าง ให้ส่งข้อมูลเริ่มต้นขึ้นไปสร้างครั้งแรก
+          state.updatedAt = Date.now();
+          await pushToCloud();
         }
-      } else {
-        bgAudio.pause();
-        clearInterval(synthInterval);
+      } catch (err) {
+        updateSyncIndicator("error", "Offline");
       }
-      renderMusicPlayer();
+    }
+
+    function saveState() {
+      state.updatedAt = Date.now();
+      localStorage.setItem("lomnhao_pink_v2", JSON.stringify(state));
+      renderAll();
+      pushToCloud();
+    }
+
+    // ตรวจสอบข้อมูลอัปเดตจาก Cloud อัตโนมัติทุกๆ 5 วินาที และทันทีที่สลับกลับมาหน้าแท็บ
+    setInterval(() => pullFromCloud(true), 5000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) pullFromCloud(true);
+    });
+
+    function connectFirebaseSync() {
+      const url = document.getElementById("firebaseUrlInput").value.trim().replace(/\/+$/, "");
+      if (!url) {
+        localStorage.removeItem("lomnhao_firebase_url");
+        updateSyncIndicator("local", "Local Mode");
+        return showToast("ยกเลิกการเชื่อมต่อ Cloud Sync แล้ว");
+      }
+      localStorage.setItem("lomnhao_firebase_url", url);
+      showToast("กำลังเชื่อมต่อและซิงค์ข้อมูล...");
+      pullFromCloud(false);
+    }
+
+    function forcePushCloud() {
+      if (!getFirebaseBaseUrl()) return showToast("กรุณาใส่ Firebase URL และกดบันทึกก่อนครับ");
+      state.updatedAt = Date.now();
+      localStorage.setItem("lomnhao_pink_v2", JSON.stringify(state));
+      pushToCloud();
+      showToast("อัปโหลดข้อมูลขึ้น Cloud เรียบร้อย ♥");
+    }
+
+    // ==================== SOFT SNOWFALL EFFECT ====================
+    (function initSnowfall() {
+      const canvas = document.getElementById("snowCanvas");
+      const ctx = canvas.getContext("2d");
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+      const flakes = Array.from({ length: 58 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 3.2 + 1.4,
+        speedY: Math.random() * 0.7 + 0.35,
+        speedX: Math.random() * 0.4 - 0.2,
+        opacity: Math.random() * 0.55 + 0.35
+      }));
+      function drawSnow() {
+        ctx.clearRect(0, 0, width, height);
+        const isDark = document.body.classList.contains("dark-mode");
+        for (const f of flakes) {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = isDark ? `rgba(255, 192, 224, ${f.opacity * 0.75})` : `rgba(255, 255, 255, ${f.opacity + 0.2})`;
+          ctx.fill();
+          f.y += f.speedY;
+          f.x += f.speedX + Math.sin(f.y * 0.015) * 0.25;
+          if (f.y > height + 5) { f.y = -5; f.x = Math.random() * width; }
+          if (f.x > width + 5) f.x = -5;
+          if (f.x < -5) f.x = width + 5;
+        }
+        requestAnimationFrame(drawSnow);
+      }
+      drawSnow();
+    })();
+
+    // ==================== MUSIC PLAYER ====================
+    let currentTrackIndex = 0;
+    let isPlayingMusic = false;
+    let isRepeatMusic = true;
+    let synthTimer = null;
+    let synthElapsed = 0;
+    let audioCtx = null;
+    let noteStep = 0;
+
+    const melodies = [
+      [523.25, 659.25, 783.99, 987.77, 880.00, 783.99, 659.25, 587.33, 523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 0],
+      [587.33, 739.99, 880.00, 1174.66, 987.77, 880.00, 739.99, 659.25, 587.33, 659.25, 739.99, 880.00, 739.99, 659.25, 587.33, 0]
+    ];
+
+    function formatSeconds(sec) {
+      if (!sec || isNaN(sec)) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    function playMusicBoxNote(freq) {
+      if (!freq) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.65);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.68);
+      } catch (e) {}
+    }
+
+    function updateMusicUI() {
+      const track = state.tracks[currentTrackIndex] || state.tracks[0];
+      document.getElementById("musicTitle").textContent = track.title;
+      document.getElementById("musicCover").src = track.cover || defaultMusicCover;
+      document.getElementById("playPauseIcon").setAttribute("data-lucide", isPlayingMusic ? "pause" : "play");
+      document.getElementById("repeatBtn").style.opacity = isRepeatMusic ? "1" : "0.4";
       lucide.createIcons();
     }
 
-    function nextTrack() {
-      bgAudio.pause();
-      clearInterval(synthInterval);
-      currentTrackIdx = (currentTrackIdx + 1) % state.playlist.length;
-      if (isPlaying) { isPlaying = false; togglePlayMusic(); }
-      else { renderMusicPlayer(); lucide.createIcons(); }
-    }
-
-    function prevTrack() {
-      bgAudio.pause();
-      clearInterval(synthInterval);
-      currentTrackIdx = (currentTrackIdx - 1 + state.playlist.length) % state.playlist.length;
-      if (isPlaying) { isPlaying = false; togglePlayMusic(); }
-      else { renderMusicPlayer(); lucide.createIcons(); }
-    }
-
-    function toggleLoop() {
-      isLoop = !isLoop;
-      bgAudio.loop = isLoop;
-      document.getElementById("loopBtn").classList.toggle("text-pink-600", isLoop);
-    }
-
-    function seekMusic(val) {
-      if (bgAudio.duration) {
-        bgAudio.currentTime = (val / 100) * bgAudio.duration;
+    function togglePlayMusic() {
+      const track = state.tracks[currentTrackIndex] || state.tracks[0];
+      const htmlAudio = document.getElementById("htmlAudioPlayer");
+      if (isPlayingMusic) {
+        isPlayingMusic = false;
+        htmlAudio.pause();
+        clearInterval(synthTimer);
+        updateMusicUI();
+        return;
+      }
+      isPlayingMusic = true;
+      updateMusicUI();
+      if (track.type === "url" && track.url) {
+        clearInterval(synthTimer);
+        if (htmlAudio.src !== track.url) htmlAudio.src = track.url;
+        htmlAudio.play().catch(() => {
+          showToast("ไม่สามารถเล่นไฟล์เสียงนี้ได้ กรุณาตรวจสอบลิงก์ MP3");
+          isPlayingMusic = false;
+          updateMusicUI();
+        });
+      } else {
+        htmlAudio.pause();
+        const totalDur = track.duration || 168;
+        document.getElementById("musicDuration").textContent = formatSeconds(totalDur);
+        clearInterval(synthTimer);
+        synthTimer = setInterval(() => {
+          if (!isPlayingMusic) return;
+          const notes = melodies[track.melodyPreset || 0] || melodies[0];
+          playMusicBoxNote(notes[noteStep % notes.length]);
+          noteStep++;
+          synthElapsed += 0.55;
+          if (synthElapsed >= totalDur) {
+            synthElapsed = 0;
+            if (!isRepeatMusic) { nextTrack(); return; }
+          }
+          document.getElementById("musicCurrentTime").textContent = formatSeconds(synthElapsed);
+          document.getElementById("musicProgress").value = Math.min(100, (synthElapsed / totalDur) * 100);
+        }, 550);
       }
     }
 
-    bgAudio.addEventListener("timeupdate", () => {
-      if (!bgAudio.duration) return;
-      const cur = Math.floor(bgAudio.currentTime);
-      const dur = Math.floor(bgAudio.duration);
-      const fmt = s => `${Math.floor(s / 60)}:${(s % 60) < 10 ? '0' + (s % 60) : (s % 60)}`;
-      document.getElementById("musicCurrentTime").textContent = fmt(cur);
-      document.getElementById("musicDuration").textContent = fmt(dur);
-      document.getElementById("musicSeek").value = Math.round((cur / dur) * 100);
+    function seekMusic(pct) {
+      const track = state.tracks[currentTrackIndex] || state.tracks[0];
+      const htmlAudio = document.getElementById("htmlAudioPlayer");
+      if (track.type === "url" && htmlAudio.duration) {
+        htmlAudio.currentTime = (pct / 100) * htmlAudio.duration;
+      } else {
+        const totalDur = track.duration || 168;
+        synthElapsed = (pct / 100) * totalDur;
+        document.getElementById("musicCurrentTime").textContent = formatSeconds(synthElapsed);
+      }
+    }
+
+    function prevTrack() {
+      currentTrackIndex = (currentTrackIndex - 1 + state.tracks.length) % state.tracks.length;
+      synthElapsed = 0; noteStep = 0;
+      document.getElementById("musicProgress").value = 0;
+      document.getElementById("musicCurrentTime").textContent = "0:00";
+      if (isPlayingMusic) { isPlayingMusic = false; togglePlayMusic(); } else { updateMusicUI(); }
+    }
+
+    function nextTrack() {
+      currentTrackIndex = (currentTrackIndex + 1) % state.tracks.length;
+      synthElapsed = 0; noteStep = 0;
+      document.getElementById("musicProgress").value = 0;
+      document.getElementById("musicCurrentTime").textContent = "0:00";
+      if (isPlayingMusic) { isPlayingMusic = false; togglePlayMusic(); } else { updateMusicUI(); }
+    }
+
+    function toggleRepeatMusic() {
+      isRepeatMusic = !isRepeatMusic;
+      updateMusicUI();
+      showToast(isRepeatMusic ? "เปิดโหมดเล่นวนซ้ำแล้ว" : "ปิดโหมดเล่นวนซ้ำ");
+    }
+
+    const htmlAudioEl = document.getElementById("htmlAudioPlayer");
+    htmlAudioEl.addEventListener("timeupdate", () => {
+      if (htmlAudioEl.duration) {
+        document.getElementById("musicCurrentTime").textContent = formatSeconds(htmlAudioEl.currentTime);
+        document.getElementById("musicDuration").textContent = formatSeconds(htmlAudioEl.duration);
+        document.getElementById("musicProgress").value = (htmlAudioEl.currentTime / htmlAudioEl.duration) * 100;
+      }
+    });
+    htmlAudioEl.addEventListener("ended", () => {
+      if (isRepeatMusic) { htmlAudioEl.currentTime = 0; htmlAudioEl.play(); } else { nextTrack(); }
     });
 
-    // =========================================================================
-    // RENDER ALL UI
-    // =========================================================================
+    // ==================== RENDERING ====================
     function renderAll() {
       document.getElementById("storeName").textContent = state.profile.name;
       document.getElementById("storeBio").textContent = state.profile.bio;
@@ -771,41 +1010,38 @@
       ];
       document.getElementById("socialLinksContainer").innerHTML = socials.map(s => `
         <a href="${s.url || '#'}" target="_blank" rel="noopener noreferrer"
-          class="w-9 h-9 rounded-full bg-[#4A2538] text-white flex items-center justify-center shadow-xs hover:scale-105 transition">
+          class="w-9 h-9 rounded-full bg-[#8A4B6C] hover:bg-[#FF8EC7] text-white flex items-center justify-center shadow-xs hover:scale-105 transition">
           ${s.isText ? `<span class="font-bold text-sm">${s.label}</span>` :
-            s.isBadge ? `<span class="bg-white text-[#4A2538] text-[9px] font-extrabold px-1.5 py-0.5 rounded-full">${s.label}</span>` :
+            s.isBadge ? `<span class="bg-white text-[#8A4B6C] text-[9px] font-extrabold px-1.5 py-0.5 rounded-full">${s.label}</span>` :
             `<i data-lucide="${s.icon}" class="w-4 h-4"></i>`}
         </a>
       `).join("");
-
-      renderMusicPlayer();
 
       document.getElementById("homeOpenTime").textContent = state.profile.openTime;
       document.getElementById("homeCloseTime").textContent = state.profile.closeTime;
       document.getElementById("homeWelcomeTitle").textContent = state.profile.welcomeTitle;
       document.getElementById("homeWelcomeDesc").textContent = state.profile.welcomeDesc;
 
-      document.getElementById("homeButtonsList").innerHTML = state.homeButtons.map(btn => {
+      document.getElementById("homeButtonsList").innerHTML = (state.homeButtons || []).map(btn => {
         const isLink = btn.actionType === "link" && btn.url;
-        const clickAttr = isLink
-          ? `onclick="window.open('${btn.url}', '_blank')"`
-          : `onclick="switchTab('${btn.targetTab || 'queue'}')"`;
+        const clickAttr = isLink ? `onclick="window.open('${btn.url}', '_blank')"` : `onclick="switchTab('${btn.targetTab || 'queue'}')"`;
         return `
-          <div ${clickAttr} class="pink-card rounded-[28px] px-4 py-3.5 flex items-center justify-between cursor-pointer group">
+          <div ${clickAttr} class="card-outline rounded-[28px] px-4 py-3.5 flex items-center justify-between cursor-pointer group">
             <div class="flex items-center gap-3.5 min-w-0">
-              <div class="w-11 h-11 rounded-2xl icon-pill flex items-center justify-center shrink-0">
+              <div class="w-11 h-11 rounded-2xl icon-box flex items-center justify-center shrink-0">
                 <i data-lucide="${btn.icon || 'link'}" class="w-5 h-5"></i>
               </div>
               <div class="text-left truncate">
                 <div class="text-[15px] font-medium truncate">${btn.title}</div>
-                <div class="text-xs text-pink-700/70 dark:text-pink-300/70 truncate mt-0.5">${btn.subtitle || ''}</div>
+                <div class="text-xs text-[#9C6280] dark:text-pink-300/75 truncate mt-0.5">${btn.subtitle || ''}</div>
               </div>
             </div>
-            <i data-lucide="chevron-right" class="w-4 h-4 text-pink-400 group-hover:translate-x-0.5 transition shrink-0"></i>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[#C284A3] group-hover:translate-x-0.5 transition shrink-0"></i>
           </div>
         `;
       }).join("");
 
+      updateMusicUI();
       renderQueue();
       renderGroup();
       renderCredit();
@@ -813,16 +1049,17 @@
     }
 
     function renderQueue() {
-      const filters = ["ทั้งหมด", ...state.statuses.map(s => s.label)];
+      const statuses = state.statuses || [];
+      const filters = ["ทั้งหมด", ...statuses.map(s => s.label)];
       document.getElementById("queueStatusFilters").innerHTML = filters.map(f => `
         <button onclick="activeQueueFilter='${f}'; renderQueue()"
           class="px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition ${
-            activeQueueFilter === f ? 'bg-[#FF9EC9] text-[#4A2538]' : 'pink-card'
+            activeQueueFilter === f ? 'bg-[#FF8EC7] text-white shadow-xs' : 'card-outline text-[#8A4B6C] dark:text-pink-200'
           }">${f}</button>
       `).join("");
 
       const qSearch = (document.getElementById("queueSearchInput").value || "").toLowerCase();
-      const filtered = state.queues.filter(q => {
+      const filtered = (state.queues || []).filter(q => {
         const matchTab = activeQueueFilter === "ทั้งหมด" || q.status === activeQueueFilter;
         const matchText = q.customer.toLowerCase().includes(qSearch) || q.detail.toLowerCase().includes(qSearch);
         return matchTab && matchText;
@@ -830,66 +1067,64 @@
 
       document.getElementById("queueListContainer").innerHTML = filtered.length
         ? filtered.map((q, idx) => {
-            const st = state.statuses.find(s => s.label === q.status) || { color: "#FCE7F3", text: "#9D174D" };
+            const st = statuses.find(s => s.label === q.status) || { color: "#FFE8F3", text: "#8A4B6C" };
             return `
-              <div class="pink-card rounded-[24px] p-4 flex items-center justify-between gap-3">
+              <div class="card-outline rounded-[24px] p-4 flex items-center justify-between gap-3">
                 <div>
-                  <div class="text-xs text-pink-500">คิวที่ #${idx + 1} • ${q.date}</div>
+                  <div class="text-xs text-[#B57897]">คิวที่ #${idx + 1} • ${q.date}</div>
                   <div class="font-medium text-sm mt-0.5">${q.customer}</div>
-                  <div class="text-xs text-pink-700/75 dark:text-pink-200/75">${q.detail}</div>
+                  <div class="text-xs text-[#9C6280] dark:text-pink-300/80">${q.detail}</div>
                 </div>
                 <span style="background:${st.color}; color:${st.text}"
-                  class="px-3.5 py-1 rounded-full text-xs font-medium shrink-0">
+                  class="px-3.5 py-1 rounded-full text-xs font-medium shrink-0 border border-pink-200/60">
                   ${q.status}
                 </span>
               </div>
             `;
           }).join("")
-        : `<div class="pink-card rounded-3xl p-8 text-center text-xs text-pink-500">ไม่พบรายการคิวงาน</div>`;
+        : `<div class="card-outline rounded-3xl p-8 text-center text-xs text-[#B57897]">ไม่พบรายการคิวงาน</div>`;
     }
 
     function renderGroup() {
-      const cats = ["ทั้งหมด", ...new Set(state.groups.map(g => g.category).filter(Boolean))];
+      const groups = state.groups || [];
+      const cats = ["ทั้งหมด", ...new Set(groups.map(g => g.category).filter(Boolean))];
       document.getElementById("groupCategoriesBar").innerHTML = cats.map(c => `
         <button onclick="activeGroupCategory='${c}'; renderGroup()"
           class="px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition ${
-            activeGroupCategory === c ? 'bg-[#FF9EC9] text-[#4A2538]' : 'pink-card'
+            activeGroupCategory === c ? 'bg-[#FF8EC7] text-white shadow-xs' : 'card-outline text-[#8A4B6C] dark:text-pink-200'
           }">${c}</button>
       `).join("");
 
-      const items = state.groups.filter(g => activeGroupCategory === "ทั้งหมด" || g.category === activeGroupCategory);
+      const items = groups.filter(g => activeGroupCategory === "ทั้งหมด" || g.category === activeGroupCategory);
       document.getElementById("groupItemCount").textContent = items.length;
 
       document.getElementById("groupGridContainer").innerHTML = items.map(item => `
-        <div class="pink-card rounded-[26px] p-2.5 flex flex-col justify-between">
+        <div class="card-outline rounded-[26px] p-2.5 flex flex-col justify-between">
           <div>
-            <div class="relative aspect-square rounded-[20px] overflow-hidden bg-pink-50">
+            <div class="relative aspect-square rounded-[20px] overflow-hidden bg-[#FFF0F7] dark:bg-[#3A1B2E]">
               <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" />
-              ${item.tag ? `<span class="absolute top-2 right-2 bg-white/95 text-[#4A2538] text-[10px] font-medium px-2.5 py-0.5 rounded-full shadow-xs">${item.tag}</span>` : ''}
+              ${item.tag ? `<span class="absolute top-2 right-2 bg-white/95 text-[#6D3854] text-[10px] font-medium px-2.5 py-0.5 rounded-full shadow-xs border border-[#FFD6EB]">${item.tag}</span>` : ''}
             </div>
             <div class="px-1.5 pt-2.5">
               <div class="text-xs font-medium truncate">${item.title}</div>
-              <div class="text-lg font-bold mt-0.5">${item.price}฿</div>
+              <div class="text-lg font-bold mt-0.5 text-[#C24B85] dark:text-pink-300">${item.price}฿</div>
             </div>
           </div>
           <div class="mt-2.5">
             ${item.driveLink
               ? `<a href="${item.driveLink}" target="_blank" rel="noopener noreferrer"
-                   class="block w-full py-2 text-center rounded-full bg-[#FDE2E7] hover:bg-[#FFBCE6] text-[#4A2538] text-xs font-medium transition">
-                   Example
-                 </a>`
-              : `<button onclick="alert('ยังไม่ได้ใส่ลิงก์ Drive สำหรับรายการนี้')"
-                   class="w-full py-2 rounded-full bg-pink-50 text-pink-300 text-xs font-medium">
-                   Example
-                 </button>`}
+                   class="block w-full py-2 text-center rounded-full bg-[#FFD6EA] hover:bg-[#ffc4e1] text-[#6D3854] text-xs font-medium transition">Example</a>`
+              : `<button onclick="showToast('ยังไม่ได้ใส่ลิงก์ Drive สำหรับรายการนี้')"
+                   class="w-full py-2 rounded-full bg-pink-50 text-pink-300 text-xs font-medium">Example</button>`}
           </div>
         </div>
       `).join("");
     }
 
     function renderCredit() {
-      const total = state.reviews.length;
-      const avg = total ? (state.reviews.reduce((sum, r) => sum + Number(r.stars), 0) / total).toFixed(1) : "5.0";
+      const reviews = state.reviews || [];
+      const total = reviews.length;
+      const avg = total ? (reviews.reduce((sum, r) => sum + Number(r.stars), 0) / total).toFixed(1) : "5.0";
 
       document.getElementById("homeAvgRating").textContent = avg;
       document.getElementById("homeReviewCount").textContent = total;
@@ -897,32 +1132,32 @@
       document.getElementById("creditTotalCount").textContent = total;
 
       document.getElementById("creditBarsContainer").innerHTML = [5, 4, 3, 2, 1].map(star => {
-        const count = state.reviews.filter(r => Number(r.stars) === star).length;
+        const count = reviews.filter(r => Number(r.stars) === star).length;
         const pct = total ? Math.round((count / total) * 100) : 0;
         return `
           <div class="flex items-center gap-2">
-            <span class="w-3 text-pink-700/70">${star}</span>
-            <div class="flex-1 h-2 rounded-full bg-pink-100 dark:bg-pink-950 overflow-hidden">
-              <div class="h-full bg-[#FF9EC9] rounded-full" style="width:${pct}%"></div>
+            <span class="w-3 text-[#9C6280]">${star}</span>
+            <div class="flex-1 h-2 rounded-full bg-[#FFE8F3] dark:bg-[#421F34] overflow-hidden">
+              <div class="h-full bg-[#FF8EC7] rounded-full" style="width:${pct}%"></div>
             </div>
-            <span class="w-5 text-right text-pink-700/70">${count}</span>
+            <span class="w-5 text-right text-[#9C6280]">${count}</span>
           </div>
         `;
       }).join("");
 
-      document.getElementById("reviewsListContainer").innerHTML = state.reviews.map(r => `
-        <div class="pink-card rounded-[24px] p-4 space-y-2">
+      document.getElementById("reviewsListContainer").innerHTML = reviews.map(r => `
+        <div class="card-outline rounded-[24px] p-4 space-y-2">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-full bg-[#FDE2E7] text-[#B84A7C] font-bold text-xs flex items-center justify-center">
+              <div class="w-8 h-8 rounded-full bg-[#FFD6EA] text-[#6D3854] font-bold text-xs flex items-center justify-center">
                 ${(r.name || "U").charAt(0)}
               </div>
               <span class="text-sm font-medium">${r.name}</span>
             </div>
-            <span class="text-xs font-medium text-pink-500">♥ ${r.stars}</span>
+            <span class="text-xs font-medium text-[#FF7EB9]">♥ ${r.stars}</span>
           </div>
           <p class="text-sm">${r.text}</p>
-          <div class="text-right text-[11px] text-pink-400">${r.date}</div>
+          <div class="text-right text-[11px] text-[#B57897]">${r.date}</div>
         </div>
       `).join("");
     }
@@ -933,10 +1168,10 @@
       });
       document.querySelectorAll(".nav-btn").forEach(btn => {
         const active = btn.dataset.tab === tab;
-        btn.classList.toggle("text-pink-600", active);
-        btn.classList.toggle("dark:text-pink-300", active);
-        btn.classList.toggle("font-semibold", active);
-        btn.classList.toggle("text-pink-400/70", !active);
+        btn.classList.toggle("text-[#6D3854]", active);
+        btn.classList.toggle("dark:text-pink-200", active);
+        btn.classList.toggle("font-medium", active);
+        btn.classList.toggle("text-[#C284A3]", !active);
       });
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -952,82 +1187,190 @@
       lucide.createIcons();
     }
 
-    // Customer Review Submission (ซิงก์ขึ้นคลาวด์ให้ทุกคนเห็น)
-    function openReviewModal() {
-      document.getElementById("reviewModal").classList.replace("hidden", "flex");
-    }
-    function closeReviewModal() {
-      document.getElementById("reviewModal").classList.replace("flex", "hidden");
-    }
-    async function submitReview() {
+    function openReviewModal() { document.getElementById("reviewModal").classList.replace("hidden", "flex"); }
+    function closeReviewModal() { document.getElementById("reviewModal").classList.replace("flex", "hidden"); }
+    function submitReview() {
       const name = document.getElementById("revName").value.trim() || "ลูกค้า";
       const stars = Number(document.getElementById("revStars").value);
       const text = document.getElementById("revText").value.trim();
-      if (!text) return alert("กรุณาพิมพ์ข้อความรีวิวก่อนส่งครับ");
-      const btn = document.getElementById("submitReviewBtn");
-      btn.textContent = "กำลังส่งรีวิว...";
-      btn.disabled = true;
-
+      if (!text) return showToast("กรุณาพิมพ์ข้อความรีวิวก่อนส่งครับ");
       const today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-      if (firebaseUrl) await loadFromCloud();
       state.reviews.unshift({ id: Date.now().toString(), name, stars, text, date: today });
-      await saveState();
-
-      btn.textContent = "ส่งรีวิว";
-      btn.disabled = false;
       document.getElementById("revName").value = "";
       document.getElementById("revText").value = "";
       closeReviewModal();
+      saveState();
+      showToast("ขอบคุณสำหรับรีวิวค้าบ ♥");
     }
 
-    // =========================================================================
-    // ADMIN PANEL FUNCTIONS
-    // =========================================================================
-    function openAdminModal() {
+    function openAdminModal(defaultTab) {
       document.getElementById("adminModal").classList.replace("hidden", "flex");
-      if (isAdminLoggedIn) renderAdminPanel();
+      if (isAdminLoggedIn) {
+        renderAdminPanel();
+        if (defaultTab) switchAdminTab(defaultTab);
+      }
     }
-    function closeAdminModal() {
-      document.getElementById("adminModal").classList.replace("flex", "hidden");
-    }
+    function closeAdminModal() { document.getElementById("adminModal").classList.replace("flex", "hidden"); }
     function checkAdminLogin() {
       if (document.getElementById("adminPassInput").value === state.password) {
         isAdminLoggedIn = true;
         document.getElementById("adminLoginBox").classList.add("hidden");
         document.getElementById("adminDashboardBox").classList.remove("hidden");
         renderAdminPanel();
+        showToast("เข้าสู่ระบบหลังบ้านสำเร็จ");
       } else {
-        alert("รหัสผ่านไม่ถูกต้อง (รหัสเริ่มต้นคือ 1234)");
+        showToast("รหัสผ่านไม่ถูกต้อง (รหัสเริ่มต้นคือ 1234)");
       }
     }
 
     function switchAdminTab(tab) {
-      ["home", "music", "queue", "group", "credit", "system"].forEach(t => {
+      ["home", "music", "queue", "group", "system"].forEach(t => {
         document.getElementById(`atab-${t}`).classList.toggle("hidden", t !== tab);
       });
       document.querySelectorAll(".atab-btn").forEach(btn => {
         const active = btn.dataset.atab === tab;
         btn.className = active
-          ? "atab-btn px-3.5 py-1.5 rounded-full bg-[#FF9EC9] text-[#4A2538] font-semibold whitespace-nowrap"
-          : "atab-btn px-3.5 py-1.5 rounded-full bg-white dark:bg-pink-950 whitespace-nowrap";
+          ? "atab-btn px-3.5 py-1.5 rounded-full bg-[#FF8EC7] text-white font-medium whitespace-nowrap"
+          : "atab-btn px-3.5 py-1.5 rounded-full bg-white dark:bg-[#3A1B2E] text-[#8A4B6C] dark:text-pink-200 whitespace-nowrap";
       });
+      lucide.createIcons();
     }
 
-    function uploadStoreAvatar(e) {
-      const file = e.target.files[0];
+    function changeAdminPassword() {
+      const oldPass = document.getElementById("oldAdminPass").value.trim();
+      const newPass = document.getElementById("newAdminPass").value.trim();
+      if (oldPass !== state.password) return showToast("รหัสผ่านเดิมไม่ถูกต้องครับ");
+      if (newPass.length < 4) return showToast("กรุณาตั้งรหัสผ่านใหม่อย่างน้อย 4 ตัวอักษร");
+      state.password = newPass;
+      document.getElementById("oldAdminPass").value = "";
+      document.getElementById("newAdminPass").value = "";
+      saveState();
+      showToast("เปลี่ยนรหัสผ่านหลังบ้านเรียบร้อยแล้ว ♥");
+    }
+
+    function exportStoreJson() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
+      const a = document.createElement("a");
+      a.setAttribute("href", dataStr);
+      a.setAttribute("download", "lomnhao-store-backup.json");
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast("ดาวน์โหลดไฟล์สำรองข้อมูลเรียบร้อย");
+    }
+
+    function importStoreJson(input) {
+      const file = input.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = ev => {
-        state.profile.avatar = ev.target.result;
-        document.getElementById("admStoreAvatar").value = ev.target.result;
-        saveState();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && parsed.profile) {
+            state = parsed;
+            saveState();
+            renderAdminPanel();
+            showToast("กู้คืนข้อมูลจากไฟล์สำเร็จ ♥");
+          } else { showToast("ไฟล์สำรองข้อมูลไม่ถูกต้อง"); }
+        } catch (err) { showToast("ไม่สามารถอ่านไฟล์ JSON ได้"); }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetToDefaultStore() {
+      state = JSON.parse(JSON.stringify(defaultState));
+      saveState();
+      renderAdminPanel();
+      showToast("รีเซ็ตข้อมูลกลับเป็นค่าเริ่มต้นเรียบร้อยแล้ว");
+    }
+
+    // Image Compressor (ช่วยย่อขนาดรูปที่อัปโหลดจากเครื่องเพื่อให้ซิงค์ขึ้น Cloud ได้รวดเร็ว)
+    function compressImageFile(file, maxWidth, callback) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          let w = img.width, h = img.height;
+          if (w > maxWidth) { h = Math.round(h * (maxWidth / w)); w = maxWidth; }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL("image/jpeg", 0.82));
+        };
+        img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
 
+    function uploadStoreAvatar(input) {
+      const file = input.files[0];
+      if (!file) return;
+      compressImageFile(file, 360, dataUrl => {
+        state.profile.avatar = dataUrl;
+        document.getElementById("admStoreAvatar").value = dataUrl;
+        document.getElementById("admAvatarPreview").src = dataUrl;
+        saveState();
+        showToast("เปลี่ยนรูปโปรไฟล์ร้านเรียบร้อยแล้ว ♥");
+      });
+    }
+
+    function uploadGroupCover(input) {
+      const file = input.files[0];
+      if (!file) return;
+      compressImageFile(file, 500, dataUrl => {
+        document.getElementById("gImage").value = dataUrl;
+        showToast("เลือกรูปปกผลงานเรียบร้อย");
+      });
+    }
+
+    function uploadMusicCover(input) {
+      const file = input.files[0];
+      if (!file) return;
+      compressImageFile(file, 300, dataUrl => {
+        document.getElementById("mCoverUrl").value = dataUrl;
+        showToast("อัปโหลดรูปปกเพลงเรียบร้อย");
+      });
+    }
+
+    function uploadAudioFile(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById("mAudioUrl").value = e.target.result;
+        showToast("อัปโหลดไฟล์เสียงเรียบร้อย");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function toggleMusicSourceInput() {
+      document.getElementById("mUrlBox").classList.toggle("hidden", document.getElementById("mType").value !== "url");
+    }
+
+    function addNewTrack() {
+      const title = document.getElementById("mTitle").value.trim() || "melody ♡";
+      const type = document.getElementById("mType").value;
+      const url = document.getElementById("mAudioUrl").value.trim();
+      const cover = document.getElementById("mCoverUrl").value.trim() || defaultMusicCover;
+      state.tracks.push({ id: "t" + Date.now(), title, type, melodyPreset: state.tracks.length % 2, duration: 165, cover, url });
+      document.getElementById("mTitle").value = "";
+      document.getElementById("mAudioUrl").value = "";
+      document.getElementById("mCoverUrl").value = "";
+      saveState();
+      renderAdminPanel();
+      showToast("เพิ่มเพลงใหม่ลงเครื่องเล่นแล้ว");
+    }
+
+    function selectTrackAdmin(idx) {
+      currentTrackIndex = idx; synthElapsed = 0; noteStep = 0; isPlayingMusic = false;
+      togglePlayMusic(); renderAdminPanel();
+    }
+
     function renderAdminPanel() {
+      document.getElementById("firebaseUrlInput").value = getFirebaseBaseUrl();
       document.getElementById("admStoreName").value = state.profile.name;
       document.getElementById("admStoreAvatar").value = state.profile.avatar;
+      document.getElementById("admAvatarPreview").src = state.profile.avatar || defaultAvatar;
       document.getElementById("admStoreBio").value = state.profile.bio;
       document.getElementById("admOpenTime").value = state.profile.openTime;
       document.getElementById("admCloseTime").value = state.profile.closeTime;
@@ -1036,65 +1379,82 @@
       document.getElementById("admFbUrl").value = state.profile.fbUrl;
       document.getElementById("admLineUrl").value = state.profile.lineUrl;
       document.getElementById("admDiscordUrl").value = state.profile.discordUrl;
-      document.getElementById("admFirebaseUrl").value = firebaseUrl;
 
       const iconOptions = ["list-checks", "heart", "layout-template", "image", "link", "sparkles", "shopping-bag", "message-circle"];
       document.getElementById("admHomeButtonsContainer").innerHTML = state.homeButtons.map((btn, idx) => `
-        <div class="p-3 rounded-2xl bg-white dark:bg-[#1E111A] border border-pink-200 dark:border-pink-900 space-y-2">
+        <div class="p-3.5 rounded-2xl bg-[#FFF9FC] dark:bg-[#26121E] border border-[#FFBCE6] dark:border-[#693351] space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-pink-500">ปุ่มที่ ${idx + 1}</span>
-            <button onclick="state.homeButtons.splice(${idx}, 1); saveState(); renderAdminPanel();" class="text-xs text-rose-500">ลบปุ่ม</button>
+            <span class="text-xs font-bold text-[#9C6280]">ปุ่มที่ ${idx + 1}</span>
+            <button onclick="deleteHomeButton(${idx})" class="text-xs text-rose-500 hover:underline">ลบปุ่ม</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <input type="text" value="${btn.title}" onchange="state.homeButtons[${idx}].title=this.value; saveState();" placeholder="หัวข้อปุ่ม"
-              class="px-2.5 py-1.5 rounded-lg border border-pink-200 dark:border-pink-800 bg-pink-50/30 dark:bg-pink-950 text-xs" />
-            <input type="text" value="${btn.subtitle || ''}" onchange="state.homeButtons[${idx}].subtitle=this.value; saveState();" placeholder="ข้อความย่อย"
-              class="px-2.5 py-1.5 rounded-lg border border-pink-200 dark:border-pink-800 bg-pink-50/30 dark:bg-pink-950 text-xs" />
-            <select onchange="state.homeButtons[${idx}].icon=this.value; saveState();"
-              class="px-2.5 py-1.5 rounded-lg border border-pink-200 dark:border-pink-800 bg-pink-50/30 dark:bg-pink-950 text-xs">
-              ${iconOptions.map(ic => `<option value="${ic}" ${btn.icon === ic ? 'selected' : ''}>${ic}</option>`).join("")}
-            </select>
+            <div>
+              <label class="text-[11px] text-[#9C6280]">หัวข้อปุ่ม</label>
+              <input type="text" value="${btn.title}" onchange="updateHomeBtn(${idx}, 'title', this.value)"
+                class="w-full px-2.5 py-1.5 rounded-lg border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+            </div>
+            <div>
+              <label class="text-[11px] text-[#9C6280]">ข้อความย่อยด้านล่าง</label>
+              <input type="text" value="${btn.subtitle || ''}" onchange="updateHomeBtn(${idx}, 'subtitle', this.value)"
+                class="w-full px-2.5 py-1.5 rounded-lg border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+            </div>
+            <div>
+              <label class="text-[11px] text-[#9C6280]">ไอคอน</label>
+              <select onchange="updateHomeBtn(${idx}, 'icon', this.value)"
+                class="w-full px-2.5 py-1.5 rounded-lg border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs">
+                ${iconOptions.map(ic => `<option value="${ic}" ${btn.icon === ic ? 'selected' : ''}>${ic}</option>`).join("")}
+              </select>
+            </div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <select onchange="state.homeButtons[${idx}].actionType=this.value; saveState(); renderAdminPanel();"
-              class="px-2.5 py-1.5 rounded-lg border border-pink-200 dark:border-pink-800 bg-pink-50/30 dark:bg-pink-950 text-xs">
-              <option value="link" ${btn.actionType === 'link' ? 'selected' : ''}>เด้งไปที่ลิงก์ URL</option>
-              <option value="tab" ${btn.actionType === 'tab' ? 'selected' : ''}>เปิดหน้าในเว็บ</option>
-            </select>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+            <div>
+              <label class="text-[11px] text-[#9C6280]">รูปแบบการกด</label>
+              <select onchange="updateHomeBtn(${idx}, 'actionType', this.value)"
+                class="w-full px-2.5 py-1.5 rounded-lg border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs">
+                <option value="link" ${btn.actionType === 'link' ? 'selected' : ''}>เด้งไปที่ลิงก์ URL</option>
+                <option value="tab" ${btn.actionType === 'tab' ? 'selected' : ''}>เปิดหน้าในเว็บ</option>
+              </select>
+            </div>
             <div class="sm:col-span-2">
               ${btn.actionType === 'tab'
-                ? `<select onchange="state.homeButtons[${idx}].targetTab=this.value; saveState();"
-                     class="w-full px-2.5 py-1.5 rounded-lg border border-pink-200 dark:border-pink-800 bg-pink-50/30 dark:bg-pink-950 text-xs">
-                     <option value="queue" ${btn.targetTab === 'queue' ? 'selected' : ''}>หน้า Queue</option>
-                     <option value="group" ${btn.targetTab === 'group' ? 'selected' : ''}>หน้า Group</option>
-                     <option value="credit" ${btn.targetTab === 'credit' ? 'selected' : ''}>หน้า Credit</option>
+                ? `<label class="text-[11px] text-[#9C6280]">เลือกหน้าในเว็บ</label>
+                   <select onchange="updateHomeBtn(${idx}, 'targetTab', this.value)"
+                     class="w-full px-2.5 py-1.5 rounded-lg border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs">
+                     <option value="queue" ${btn.targetTab === 'queue' ? 'selected' : ''}>หน้าเช็คคิว (Queue)</option>
+                     <option value="group" ${btn.targetTab === 'group' ? 'selected' : ''}>หน้าตัวอย่างงาน (Group)</option>
+                     <option value="credit" ${btn.targetTab === 'credit' ? 'selected' : ''}>หน้ารีวิว (Credit)</option>
                    </select>`
-                : `<input type="url" value="${btn.url || ''}" placeholder="https://..."
-                     onchange="state.homeButtons[${idx}].url=this.value; saveState();"
-                     class="w-full px-2.5 py-1.5 rounded-lg border border-pink-300 dark:border-pink-800 bg-pink-50/30 dark:bg-pink-950 text-xs" />`
+                : `<label class="text-[11px] font-medium text-[#C24B85] dark:text-pink-300">ช่องใส่ลิงก์ปลายทาง (URL)</label>
+                   <input type="url" value="${btn.url || ''}" placeholder="https://drive.google.com/..."
+                     onchange="updateHomeBtn(${idx}, 'url', this.value)"
+                     class="w-full px-2.5 py-1.5 rounded-lg border border-[#FF8EC7] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />`
               }
             </div>
           </div>
         </div>
       `).join("");
 
-      // Music List
-      document.getElementById("admMusicList").innerHTML = state.playlist.map((m, idx) => `
-        <div class="p-3 rounded-2xl border border-pink-200 dark:border-pink-900 flex items-center justify-between gap-2">
-          <div class="truncate">
-            <div class="font-medium text-xs">${m.title}</div>
-            <div class="text-[11px] text-pink-500 truncate">${m.audioUrl || 'เสียงกล่องดนตรีในตัว'}</div>
+      document.getElementById("admTracksList").innerHTML = state.tracks.map((tr, idx) => `
+        <div class="p-3 rounded-2xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#321727] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="${tr.cover || defaultMusicCover}" class="w-10 h-10 rounded-xl object-cover shrink-0" />
+            <div class="truncate">
+              <div class="font-medium text-xs truncate">${tr.title}</div>
+              <div class="text-[11px] text-[#9C6280]">${tr.type === 'url' ? 'ไฟล์เสียง MP3/URL' : 'กล่องดนตรีพาสเทล'}</div>
+            </div>
           </div>
-          ${state.playlist.length > 1 ? `<button onclick="state.playlist.splice(${idx}, 1); saveState(); renderAdminPanel();" class="text-xs text-rose-500">ลบ</button>` : ''}
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="selectTrackAdmin(${idx})" class="px-3 py-1 rounded-full bg-[#FFD6EA] text-[#6D3854] text-xs font-medium">เล่น</button>
+            ${state.tracks.length > 1 ? `<button onclick="state.tracks.splice(${idx}, 1); saveState(); renderAdminPanel();" class="text-xs text-rose-500 px-2">ลบ</button>` : ''}
+          </div>
         </div>
       `).join("");
 
-      // Statuses & Queues
       document.getElementById("admStatusList").innerHTML = state.statuses.map((s, idx) => `
         <div class="flex items-center gap-2">
           <input type="text" value="${s.label}" onchange="renameStatus(${idx}, this.value)"
-            class="flex-1 px-3 py-1.5 rounded-xl border border-pink-200 dark:border-pink-800 bg-white dark:bg-pink-950 text-xs" />
-          <input type="color" value="${s.color}" onchange="state.statuses[${idx}].color=this.value; saveState();"
+            class="flex-1 px-3 py-1.5 rounded-xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#3A1B2E] text-xs" />
+          <input type="color" value="${s.color}" onchange="state.statuses[${idx}].color=this.value; saveState(); renderAdminPanel();"
             class="w-8 h-8 rounded-lg cursor-pointer border-0" />
           <button onclick="state.statuses.splice(${idx}, 1); saveState(); renderAdminPanel();" class="text-xs text-rose-500 px-2">ลบ</button>
         </div>
@@ -1103,40 +1463,39 @@
       document.getElementById("newQStatus").innerHTML = state.statuses.map(s => `<option value="${s.label}">${s.label}</option>`).join("");
 
       document.getElementById("admQueueList").innerHTML = state.queues.map((q, idx) => `
-        <div class="p-3 rounded-2xl border border-pink-200 dark:border-pink-900 flex items-center justify-between gap-2">
-          <div class="text-xs font-medium">${q.customer} — ${q.detail}</div>
+        <div class="p-3 rounded-2xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#321727] flex flex-wrap items-center justify-between gap-2">
+          <div class="font-medium text-xs">${q.customer} — ${q.detail}</div>
           <div class="flex items-center gap-1.5">
             <input type="text" value="${q.status}" onchange="state.queues[${idx}].status=this.value; saveState();"
-              class="w-28 px-2.5 py-1 rounded-lg border border-pink-200 dark:border-pink-800 bg-pink-50/40 dark:bg-pink-950 text-xs" />
-            <button onclick="state.queues.splice(${idx}, 1); saveState(); renderAdminPanel();" class="text-xs text-rose-500">ลบ</button>
+              class="w-28 px-2.5 py-1 rounded-lg border border-[#FFBCE6] dark:border-[#693351] bg-[#FFF9FC] dark:bg-[#3A1B2E] text-xs" />
+            <button onclick="state.queues.splice(${idx}, 1); saveState(); renderAdminPanel();" class="text-xs text-rose-500 px-2">ลบ</button>
           </div>
         </div>
       `).join("");
 
-      // Group Items
       document.getElementById("admGroupList").innerHTML = state.groups.map((g, idx) => `
-        <div class="p-3 rounded-2xl border border-pink-200 dark:border-pink-900 flex items-center justify-between gap-2">
+        <div class="p-3 rounded-2xl border border-[#FFBCE6] dark:border-[#693351] bg-white dark:bg-[#321727] flex items-center justify-between gap-2">
           <div class="truncate">
             <div class="font-medium text-xs truncate">${g.title} (${g.price}฿)</div>
-            <div class="text-[11px] text-pink-500 truncate">${g.driveLink || 'ยังไม่ใส่ลิงก์ Drive'}</div>
+            <div class="text-[11px] text-[#C24B85] truncate">${g.driveLink || 'ยังไม่ใส่ลิงก์ Drive'}</div>
           </div>
           <div class="flex gap-1.5 shrink-0">
-            <button onclick="editGroupItem(${idx})" class="px-2.5 py-1 rounded-lg bg-pink-100 dark:bg-pink-900 text-xs">แก้ไข</button>
+            <button onclick="editGroupItem(${idx})" class="px-2.5 py-1 rounded-lg bg-[#FFF0F7] dark:bg-[#3A1B2E] text-xs">แก้ไข</button>
             <button onclick="state.groups.splice(${idx}, 1); saveState(); renderAdminPanel();" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs">ลบ</button>
           </div>
         </div>
       `).join("");
 
-      // Reviews
       document.getElementById("admReviewList").innerHTML = state.reviews.map((r, idx) => `
-        <div class="p-3 rounded-2xl border border-pink-200 dark:border-pink-900 flex items-center justify-between gap-2">
+        <div class="p-3 rounded-2xl border border-[#FFBCE6] dark:border-[#693351] bg-[#FFF9FC] dark:bg-[#26121E] flex items-center justify-between gap-2">
           <div>
             <div class="font-medium text-xs">${r.name} (♥ ${r.stars})</div>
-            <div class="text-xs text-pink-700/75">${r.text}</div>
+            <div class="text-xs text-[#9C6280]">${r.text}</div>
           </div>
-          <button onclick="state.reviews.splice(${idx}, 1); saveState(); renderAdminPanel();" class="text-xs text-rose-500">ลบ</button>
+          <button onclick="state.reviews.splice(${idx}, 1); saveState(); renderAdminPanel();" class="text-xs text-rose-500 px-2">ลบ</button>
         </div>
       `).join("");
+      lucide.createIcons();
     }
 
     function saveHomeGeneral() {
@@ -1151,52 +1510,47 @@
       state.profile.lineUrl = document.getElementById("admLineUrl").value;
       state.profile.discordUrl = document.getElementById("admDiscordUrl").value;
       saveState();
-      alert("บันทึกข้อมูลหน้าแรกเรียบร้อยแล้วครับ");
+      showToast("บันทึกข้อมูลโปรไฟล์และหน้าแรกเรียบร้อย ♥");
+    }
+
+    function updateHomeBtn(idx, field, val) {
+      state.homeButtons[idx][field] = val;
+      saveState();
+      if (field === "actionType") renderAdminPanel();
+      showToast("อัปเดตปุ่มลิงก์แล้ว");
     }
 
     function addHomeButton() {
-      state.homeButtons.push({ id: "btn-" + Date.now(), icon: "heart", title: "ปุ่มลิงก์ใหม่", subtitle: "จิ้มเพื่อเปิดลิงก์", actionType: "link", targetTab: "group", url: "https://drive.google.com" });
-      saveState();
-      renderAdminPanel();
+      state.homeButtons.push({ id: "btn-" + Date.now(), icon: "link", title: "ปุ่มลิงก์ใหม่", subtitle: "จิ้มเพื่อเปิดลิงก์", actionType: "link", targetTab: "group", url: "https://drive.google.com" });
+      saveState(); renderAdminPanel(); showToast("เพิ่มปุ่มใหม่แล้ว ใส่ลิงก์ URL ได้เลย");
     }
 
-    function addMusicTrack() {
-      const title = document.getElementById("mTitle").value.trim() || "melody ♡";
-      const cover = document.getElementById("mCover").value.trim() || defaultAvatar;
-      const audioUrl = document.getElementById("mAudioUrl").value.trim();
-      state.playlist.push({ id: "m" + Date.now(), title, cover, audioUrl });
-      document.getElementById("mTitle").value = "";
-      document.getElementById("mCover").value = "";
-      document.getElementById("mAudioUrl").value = "";
-      saveState();
-      renderAdminPanel();
+    function deleteHomeButton(idx) {
+      state.homeButtons.splice(idx, 1); saveState(); renderAdminPanel(); showToast("ลบปุ่มเรียบร้อย");
     }
 
     function renameStatus(idx, newLabel) {
       const oldLabel = state.statuses[idx].label;
       state.statuses[idx].label = newLabel;
       state.queues.forEach(q => { if (q.status === oldLabel) q.status = newLabel; });
-      saveState();
-      renderAdminPanel();
+      saveState(); renderAdminPanel();
     }
 
     function addCustomStatus() {
-      state.statuses.push({ id: "s" + Date.now(), label: "สถานะใหม่", color: "#FCE7F3", text: "#9D174D" });
-      saveState();
-      renderAdminPanel();
+      state.statuses.push({ id: "s" + Date.now(), label: "สถานะใหม่", color: "#FFE8F3", text: "#9D2B63" });
+      saveState(); renderAdminPanel();
     }
 
     function addNewQueue() {
       const customer = document.getElementById("newQCustomer").value.trim();
       const detail = document.getElementById("newQDetail").value.trim();
       const status = document.getElementById("newQStatus").value;
-      if (!customer) return alert("กรุณาใส่ชื่อลูกค้า");
+      if (!customer) return showToast("กรุณาใส่ชื่อลูกค้า");
       const today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
       state.queues.push({ id: "q" + Date.now(), customer, detail, status, date: today });
       document.getElementById("newQCustomer").value = "";
       document.getElementById("newQDetail").value = "";
-      saveState();
-      renderAdminPanel();
+      saveState(); renderAdminPanel(); showToast("เพิ่มคิวงานเรียบร้อย");
     }
 
     function editGroupItem(idx) {
@@ -1228,70 +1582,12 @@
         state.groups.unshift(item);
       }
       ["editGroupId", "gTitle", "gPrice", "gCategory", "gTag", "gImage", "gDriveLink"].forEach(fid => document.getElementById(fid).value = "");
-      saveState();
-      renderAdminPanel();
+      saveState(); renderAdminPanel(); showToast("บันทึกรายการผลงานเรียบร้อย");
     }
 
-    function saveFirebaseConfig() {
-      firebaseUrl = document.getElementById("admFirebaseUrl").value.trim().replace(/\/$/, "");
-      localStorage.setItem("lomnhao_fb_url", firebaseUrl);
-      saveState();
-      alert("บันทึกการเชื่อมต่อฐานข้อมูลเรียบร้อยแล้วครับ!");
-    }
-
-    function changeAdminPassword() {
-      const newPass = document.getElementById("admNewPass").value.trim();
-      if (!newPass) return alert("กรุณากรอกรหัสผ่านใหม่");
-      state.password = newPass;
-      document.getElementById("admNewPass").value = "";
-      saveState();
-      alert("เปลี่ยนรหัสผ่านสำเร็จแล้วครับ");
-    }
-
-    // =========================================================================
-    // SNOWFALL ANIMATION
-    // =========================================================================
-    const canvas = document.getElementById("snowCanvas");
-    const ctx = canvas.getContext("2d");
-    let flakes = [];
-    function resizeSnow() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener("resize", resizeSnow);
-    resizeSnow();
-    for (let i = 0; i < 45; i++) {
-      flakes.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 3.2 + 1.5,
-        d: Math.random() * 0.8 + 0.35
-      });
-    }
-    function drawSnow() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
-      ctx.beginPath();
-      for (let f of flakes) {
-        ctx.moveTo(f.x, f.y);
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      }
-      ctx.fill();
-      for (let f of flakes) {
-        f.y += f.d;
-        f.x += Math.sin(f.y * 0.015) * 0.4;
-        if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
-      }
-      requestAnimationFrame(drawSnow);
-    }
-    drawSnow();
-
-    // Init & Auto-sync every 15s
+    // Initialize App & Pull Latest Data from Cloud
     renderAll();
-    if (firebaseUrl) {
-      loadFromCloud();
-      setInterval(loadFromCloud, 15000);
-    }
+    pullFromCloud(true);
   </script>
 </body>
 </html>
